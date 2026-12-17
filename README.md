@@ -14,7 +14,7 @@ Buy, sell and rent property with verified agencies, real-time chat, smart alerts
 ![Hangfire](https://img.shields.io/badge/Hangfire-jobs-4B8BBE)
 ![PWA](https://img.shields.io/badge/PWA-Web%20Push-5A0FC8)
 
-[Features](#features) · [Architecture](#architecture) · [Getting started](#getting-started) · [Testing](#testing) · [Documentation](#documentation) · [بالعربية](#بالعربية)
+[Screenshots](#screenshots) · [Features](#features) · [Architecture](#architecture) · [Getting started](#getting-started) · [Testing](#testing) · [Documentation](#documentation) · [بالعربية](#بالعربية)
 
 </div>
 
@@ -25,6 +25,39 @@ Buy, sell and rent property with verified agencies, real-time chat, smart alerts
 **Dar** (دار, "home") is a full-stack property marketplace designed around how real estate actually works in Syria: listings priced in US dollars and Syrian pounds with a live exchange rate, phone-first sign-in with OTP, agencies and individual owners side by side, manual moderation before a listing goes live, and a right-to-left Arabic interface with a complete English version.
 
 The backend is an **ASP.NET Core 9** API organised with **Clean Architecture**. The frontend is an **Angular 21** application with **server-side rendering** for SEO and a service worker for offline support and push notifications.
+
+## Screenshots
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/home-ar.png" alt="Home page in Arabic"><p align="center"><b>Home</b> (Arabic, RTL)</p></td>
+    <td width="50%"><img src="docs/screenshots/home-en-dark.png" alt="Home page in English, dark theme"><p align="center"><b>Home</b> (English, dark theme)</p></td>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/search-ar.png" alt="Search with filters"><p align="center"><b>Search</b> with filters</p></td>
+    <td><img src="docs/screenshots/listing-ar.png" alt="Listing details"><p align="center"><b>Listing</b> with USD and SYP prices</p></td>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/chat-ar.png" alt="Real-time chat"><p align="center"><b>Real-time chat</b> with receipts and photos</p></td>
+    <td><img src="docs/screenshots/notifications-bell-ar.png" alt="Notification bell"><p align="center"><b>Notifications</b>, grouped and live</p></td>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/notification-settings-ar.png" alt="Notification settings"><p align="center"><b>Notification settings</b> per type and channel</p></td>
+    <td><img src="docs/screenshots/dashboard-listings-ar.png" alt="Owner dashboard"><p align="center"><b>Owner dashboard</b></p></td>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/admin-ar.png" alt="Admin overview"><p align="center"><b>Admin</b> overview</p></td>
+    <td>
+      <table><tr>
+        <td><img src="docs/screenshots/mobile-home-ar.png" alt="Mobile home"></td>
+        <td><img src="docs/screenshots/mobile-listing-ar.png" alt="Mobile listing"></td>
+      </tr></table>
+      <p align="center"><b>Mobile</b></p>
+    </td>
+  </tr>
+</table>
+
+> The demo data uses generated placeholder photos. Regenerate these screenshots with `node tests/e2e/screenshots.mjs`.
 
 ## Features
 
