@@ -1,0 +1,47 @@
+:host { display: grid; gap: 2rem; }
+
+.block { display: grid; gap: 0.875rem; }
+
+h2 { font-size: 1.25rem; font-weight: 700; }
+.sub { margin-block-start: -0.5rem; color: var(--muted); font-size: 0.875rem; }
+
+.grid {
+  display: grid;
+  gap: 0.625rem;
+  margin: 0;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  @media (min-width: 40rem) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+.fact {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-areas: "icon label" "icon value";
+  column-gap: 0.75rem;
+  align-items: center;
+  padding: 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-ctl);
+  background: var(--surface);
+
+  &.highlight { background: var(--primary-soft); border-color: transparent; }
+}
+
+.icon {
+  grid-area: icon;
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 0.625rem;
+  background: var(--surface-2);
+  color: var(--primary);
+
+  .highlight & { background: var(--surface); }
+}
+
+/* dt holds the icon and the label (only dt/dd are allowed in a dl); display: contents keeps both on the grid */
+dt { display: contents; }
+.label { grid-area: label; color: var(--muted); font-size: 0.75rem; }
+dd { grid-area: value; margin: 0; font-weight: 700; font-size: 0.9375rem; overflow-wrap: anywhere; }

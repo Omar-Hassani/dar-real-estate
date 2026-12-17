@@ -1,0 +1,12 @@
+<section class="container-page wrap">
+  <svg class="arch" viewBox="0 0 120 120" aria-hidden="true">
+    <path d="M30 108V58a30 30 0 0 1 60 0v50" />
+    <path d="M18 108h84" />
+    <text x="60" y="78" text-anchor="middle" class="num">404</text>
+  </svg>
+  <h1>{{ 'errors.notFound' | transloco }}</h1>
+  <div class="actions">
+    <a [routerLink]="'' | localize" class="btn-primary"><re-icon name="home" /> {{ 'nav.home' | transloco }}</a>
+    <a [routerLink]="'search' | localize" class="btn-ghost"><re-icon name="search" /> {{ 'nav.search' | transloco }}</a>
+  </div>
+</section>

@@ -1,0 +1,9 @@
+@if (count() > 0) {
+  <span class="rating" [attr.aria-label]="'components.rating.label' | transloco: { value: text(), count: count() }">
+    <re-icon name="star" [size]="15" class="star" />
+    <b class="num">{{ text() }}</b>
+    <span class="count tnum">({{ 'components.rating.count' | transloco: { count: count() } }})</span>
+  </span>
+} @else {
+  <span class="none">{{ 'components.rating.none' | transloco }}</span>
+}

@@ -1,0 +1,119 @@
+:host { display: block; }
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(60rem 30rem at 85% -10%, color-mix(in srgb, var(--primary) 14%, transparent), transparent 60%),
+    linear-gradient(180deg, var(--primary-soft), var(--bg));
+  border-block-end: 1px solid var(--line);
+}
+
+.pattern {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  color: color-mix(in srgb, var(--accent) 30%, transparent);
+  pointer-events: none;
+}
+
+.hero-body {
+  position: relative;
+  display: grid;
+  gap: 1rem;
+  padding-block: 2.5rem 2.25rem;
+
+  @media (min-width: 48rem) { padding-block: 4.5rem 3.5rem; }
+}
+
+h1 {
+  font-size: clamp(2rem, 6vw, 3.25rem);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  max-width: 18ch;
+}
+
+.hl {
+  color: var(--primary);
+  position: relative;
+  white-space: nowrap;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    inset-block-end: 0.08em;
+    height: 0.18em;
+    border-radius: 99px;
+    background: color-mix(in srgb, var(--accent) 45%, transparent);
+    z-index: -1;
+  }
+}
+
+.lead { font-size: 1.0625rem; color: var(--muted); max-width: 56ch; }
+
+.count {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: fit-content;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--verified);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--verified) 25%, transparent);
+}
+
+.search { margin-block-start: 0.75rem; max-width: 64rem; }
+
+.sections {
+  display: grid;
+  gap: 3rem;
+  padding-block: 2.5rem 1rem;
+
+  @media (min-width: 48rem) { gap: 4rem; padding-block: 3.5rem 1rem; }
+}
+
+.cta {
+  display: grid;
+  gap: 1rem;
+  align-items: center;
+  padding: 1.75rem;
+  border-radius: 1.25rem;
+  background: var(--primary);
+  color: var(--on-primary);
+
+  @media (min-width: 48rem) { grid-template-columns: 1fr auto; padding: 2.25rem 2.5rem; }
+
+  h2 { font-size: 1.5rem; font-weight: 700; }
+  p { opacity: 0.9; margin-block-start: 0.25rem; }
+}
+
+.cta-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.25rem;
+  border-radius: var(--radius-ctl);
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+
+  &:hover { filter: brightness(1.05); }
+}
+
+/* Grid children default to min-width:auto; a horizontally scrolling row would stretch the page on phones. */
+.sections > *, .hero-body > * { min-width: 0; }

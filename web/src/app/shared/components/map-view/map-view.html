@@ -1,0 +1,9 @@
+<div class="wrap">
+  <div #map class="map" [attr.aria-label]="'components.map.loading' | transloco"></div>
+  @if (!ready()) {
+    <div class="placeholder skeleton"><span>{{ 'components.map.loading' | transloco }}</span></div>
+  }
+  @if (circle() && ready()) {
+    <p class="note">{{ 'components.map.approximate' | transloco }}</p>
+  }
+</div>

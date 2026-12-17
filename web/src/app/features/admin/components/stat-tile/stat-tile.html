@@ -1,0 +1,16 @@
+@if (link(); as path) {
+  <a class="card tile" [class.attention]="attention()" [routerLink]="path | localize">
+    <ng-container [ngTemplateOutlet]="content" />
+  </a>
+} @else {
+  <div class="card tile" [class.attention]="attention()">
+    <ng-container [ngTemplateOutlet]="content" />
+  </div>
+}
+
+<ng-template #content>
+  <span class="icon"><re-icon [name]="icon()" [size]="18" /></span>
+  <span class="label">{{ label() }}</span>
+  <span class="value">{{ value() }}</span>
+  @if (hint(); as h) { <span class="hint">{{ h }}</span> }
+</ng-template>

@@ -1,0 +1,94 @@
+{
+  "fallbackTitle": {
+    "Sale": "{{type}} for sale",
+    "Rent": "{{type}} for rent"
+  },
+  "breadcrumb": "Breadcrumb",
+  "statusBanner": "This listing is not visible to visitors right now — status: {{status}}",
+  "meta": {
+    "reference": "Ref. {{ref}}",
+    "published": "Posted {{time}}",
+    "views": "{{count}} views"
+  },
+  "virtualTour": "Virtual tour of the property",
+  "report": "Report this listing",
+  "loadError": {
+    "title": "Couldn't load this listing",
+    "text": "Check your internet connection and try again."
+  },
+  "sections": {
+    "specs": "Specifications",
+    "services": "Utilities & ownership",
+    "servicesHint": "Worth knowing before you buy or rent: title deed type, hours of electricity and water source.",
+    "amenities": "Amenities",
+    "description": "Description",
+    "location": "Location",
+    "similar": "Similar properties"
+  },
+  "facts": {
+    "type": "Property type",
+    "offer": "Offer",
+    "area": "Area",
+    "plotArea": "Plot area",
+    "bedrooms": "Bedrooms",
+    "bathrooms": "Bathrooms",
+    "livingRooms": "Living rooms",
+    "floor": "Floor",
+    "totalFloors": "Floors",
+    "buildYear": "Year built",
+    "direction": "Facing",
+    "finishing": "Finishing",
+    "furnishing": "Furnishing",
+    "ownership": "Ownership",
+    "electricity": "State electricity",
+    "hoursPerDay": "{{count}} hours a day",
+    "powerBackup": "Backup power",
+    "water": "Water source",
+    "ground": "Ground",
+    "basement": "Basement",
+    "floorOf": "{{floor}} of {{total}}"
+  },
+  "description": {
+    "more": "Read more",
+    "less": "Show less",
+    "empty": "The advertiser hasn't added a description."
+  },
+  "location": {
+    "directions": "Directions on Google Maps",
+    "noMap": "The advertiser hasn't set the location on the map."
+  },
+  "advertiser": {
+    "title": "Advertiser",
+    "memberSince": "Member since {{year}}",
+    "allListings": "All listings by this advertiser"
+  },
+  "price": {
+    "indicatorHint": "Compared with similar properties in the same area",
+    "advance": "Advance payment: {{count}} months",
+    "rateNote": "The SYP price is approximate, at today's exchange rate."
+  },
+  "owner": {
+    "title": "Your listing",
+    "views": "Views",
+    "favorites": "Saved",
+    "edit": "Edit listing"
+  },
+  "contact": {
+    "showPhone": "Show phone number",
+    "call": "Call",
+    "whatsApp": "Chat on WhatsApp",
+    "whatsAppShort": "WhatsApp",
+    "message": "Message on Dar",
+    "messageShort": "Message",
+    "phoneRequired": "Verify your phone number first to message advertisers.",
+    "loginHint": "Sign in to see the advertiser's number and message them.",
+    "barLabel": "Contact the advertiser",
+    "whatsAppMessage": "Hello, I'm interested in your listing \"{{title}}\" (ref. {{ref}}) on Dar:\n{{url}}"
+  },
+  "safety": {
+    "title": "Safety tips",
+    "tip1": "Visit the property yourself before paying anything.",
+    "tip2": "Never transfer a deposit to someone you haven't met.",
+    "tip3": "Check the title deed at the land registry before buying."
+  }
+}

@@ -1,0 +1,51 @@
+@let unread = center.unread();
+<button type="button" class="icon-btn bell" (click)="toggle()" [attr.aria-expanded]="open()" aria-haspopup="dialog"
+        [attr.aria-label]="(unread ? 'notifications.bellUnread' : 'notifications.bell') | transloco: { count: unread }">
+  <re-icon name="bell" [size]="20" />
+  @if (unread) { <span class="badge num">{{ unread > 99 ? '99+' : unread }}</span> }
+</button>
+
+@if (open()) {
+  <div class="panel card" role="dialog" [attr.aria-label]="'notifications.title' | transloco">
+    <header class="panel-head">
+      <b>{{ 'notifications.title' | transloco }}</b>
+      @if (unread) {
+        <button type="button" class="link" (click)="markAll()">{{ 'notifications.markAll' | transloco }}</button>
+      }
+    </header>
+
+    @let list = center.recent();
+    <div class="items">
+      @if (list === null) {
+        @for (p of placeholders; track p) {
+          <div class="item skel" aria-hidden="true"><span class="skeleton ic"></span><span class="skeleton ln"></span></div>
+        }
+      } @else if (list.length === 0) {
+        <p class="empty"><re-icon name="bell" [size]="22" /> {{ 'notifications.empty' | transloco }}</p>
+      } @else {
+        <ul>
+          @for (n of list; track n.id) {
+            <li>
+              <button type="button" class="item" [class.unread]="!n.isRead" (click)="select(n)">
+                <span class="ic" [class]="'t-' + n.type"><re-icon [name]="icons[n.type]" [size]="17" /></span>
+                <span class="text">
+                  <b dir="auto">{{ n.title }}</b>
+                  @if (n.body) { <span class="body" dir="auto">{{ n.body }}</span> }
+                  <time class="time">{{ n.createdAt | relativeTime: language.lang() }}</time>
+                </span>
+                @if (!n.isRead) { <span class="dot" [attr.aria-label]="'notifications.unread' | transloco"></span> }
+              </button>
+            </li>
+          }
+        </ul>
+      }
+    </div>
+
+    <footer class="panel-foot">
+      <a [routerLink]="'dashboard/notifications' | localize" (click)="close()">{{ 'notifications.seeAll' | transloco }}</a>
+      <a [routerLink]="'dashboard/notifications/settings' | localize" (click)="close()" class="settings">
+        <re-icon name="settings" [size]="15" /> {{ 'notifications.settings' | transloco }}
+      </a>
+    </footer>
+  </div>
+}

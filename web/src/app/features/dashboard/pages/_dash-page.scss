@@ -1,0 +1,92 @@
+/* Shared by the dashboard pages. */
+:host { display: grid; gap: 1.25rem; min-width: 0; }
+
+.page-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+
+  h1 { font-size: clamp(1.375rem, 1.15rem + 0.9vw, 1.75rem); font-weight: 800; }
+  p { color: var(--muted); }
+}
+
+.section {
+  display: grid;
+  gap: 1rem;
+  padding: 1.25rem;
+
+  > h2 { font-size: 1.0625rem; font-weight: 700; }
+  > .sub { margin-block-start: -0.625rem; color: var(--muted); font-size: 0.8125rem; }
+}
+
+.field {
+  display: grid;
+  gap: 0.375rem;
+  min-width: 0;
+
+  > .label { font-size: 0.875rem; font-weight: 600; }
+  > .label small { color: var(--muted); font-weight: 400; }
+  input, textarea { width: 100%; }
+}
+
+.help { color: var(--muted); font-size: 0.75rem; }
+
+.row {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+}
+
+.actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.5rem; }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  height: 2.5rem;
+  padding-inline: 1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-ctl);
+  background: var(--surface);
+  color: var(--fg);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+
+  &:hover:not(:disabled) { border-color: var(--primary); color: var(--primary); }
+  &:disabled { opacity: 0.55; cursor: not-allowed; }
+  &:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+
+  &.primary {
+    border-color: var(--primary);
+    background: var(--primary);
+    color: var(--on-primary);
+    &:hover:not(:disabled) { background: var(--primary-hover); color: var(--on-primary); }
+  }
+
+  &.danger:hover:not(:disabled) { border-color: var(--danger); color: var(--danger); }
+  &.small { height: 2.125rem; padding-inline: 0.75rem; font-size: 0.8125rem; }
+}
+
+.banner {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.75rem;
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-ctl);
+  font-size: 0.875rem;
+
+  &.info { background: var(--primary-soft); re-icon { color: var(--primary); } }
+  &.warn { background: var(--accent-soft); color: var(--accent-ink); }
+  &.ok { background: color-mix(in srgb, var(--verified) 12%, transparent); color: var(--verified); }
+  &.danger { background: color-mix(in srgb, var(--danger) 12%, transparent); color: var(--danger); }
+}
+
+.more { justify-self: center; }

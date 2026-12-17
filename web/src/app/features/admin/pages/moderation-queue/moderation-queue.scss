@@ -1,0 +1,24 @@
+@use '../admin-page';
+
+.listing { display: flex; align-items: center; gap: 0.75rem; min-width: 18rem; }
+
+img, .no-photo {
+  flex: none;
+  width: 4.5rem;
+  height: 3.375rem;
+  border-radius: 0.5rem;
+  object-fit: cover;
+  background: var(--surface-2);
+}
+
+.no-photo { display: grid; place-items: center; color: var(--muted); }
+
+.text { display: grid; gap: 0.125rem; min-width: 0; b { font-weight: 700; } }
+
+.owner { display: inline-flex; align-items: center; gap: 0.25rem; margin-inline-end: 0.375rem; font-weight: 600; }
+
+.signals { display: flex; flex-wrap: wrap; gap: 0.25rem; min-width: 10rem; }
+
+.row-sk { height: 3.5rem; border-radius: 0.5rem; }
+
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

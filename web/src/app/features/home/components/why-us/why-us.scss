@@ -1,0 +1,39 @@
+.section { display: grid; gap: 1rem; }
+
+.head {
+  h2 { font-size: 1.375rem; font-weight: 700; }
+  p { color: var(--muted); }
+}
+
+.grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: 1fr;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+
+  @media (min-width: 40rem) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  @media (min-width: 64rem) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+.item {
+  padding: 1.25rem;
+  display: grid;
+  gap: 0.5rem;
+  align-content: start;
+
+  h3 { font-size: 1rem; font-weight: 700; }
+  p { color: var(--muted); font-size: 0.9rem; line-height: 1.65; }
+}
+
+.icon {
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 0.875rem;
+  display: grid;
+  place-items: center;
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  margin-block-end: 0.25rem;
+}

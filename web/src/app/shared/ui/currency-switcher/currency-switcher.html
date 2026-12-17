@@ -1,0 +1,9 @@
+<div class="seg" role="radiogroup" [attr.aria-label]="'currency.label' | transloco"
+     [attr.title]="rate() ? ('currency.rateHint' | transloco: { rate: rate() }) : null">
+  @for (option of options; track option) {
+    <button type="button" role="radio" [attr.aria-checked]="currency.currency() === option"
+            [class.on]="currency.currency() === option" (click)="currency.set(option)">
+      {{ 'currency.' + option | transloco }}
+    </button>
+  }
+</div>

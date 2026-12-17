@@ -1,0 +1,27 @@
+<div class="map-pane">
+  <re-map-view class="map" [markers]="markers()" [cluster]="true" [fitToMarkers]="fitToMarkers()"
+               [selectedId]="store.hoveredId() ?? store.selectedId()"
+               (boundsChange)="onBounds($event)" (markerClick)="onMarker($event)" />
+
+  <div class="controls">
+    <label class="move-toggle">
+      <p-checkbox [binary]="true" [ngModel]="store.updateOnMove()" (ngModelChange)="store.setUpdateOnMove($event)" inputId="update-on-move" />
+      <span>{{ 'search.map.updateOnMove' | transloco }}</span>
+    </label>
+    @if (store.hasBounds()) {
+      <button type="button" class="pill" (click)="store.clearBounds()">
+        <re-icon name="x" [size]="14" /> {{ 'search.map.clearArea' | transloco }}
+      </button>
+    }
+  </div>
+
+  @if (store.mapTruncated()) {
+    <p class="note">{{ 'components.map.truncated' | transloco: { count: store.mapPoints().length } }}</p>
+  }
+
+  @if (showPreview()) {
+    <div class="preview-wrap">
+      <re-map-preview [listingId]="store.selectedId()!" (closed)="store.select(null)" />
+    </div>
+  }
+</div>

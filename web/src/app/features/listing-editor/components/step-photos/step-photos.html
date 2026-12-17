@@ -1,0 +1,20 @@
+<header class="step-head">
+  <h2>{{ 'editor.photos.title' | transloco }}</h2>
+  <p>{{ 'editor.photos.subtitle' | transloco: { max: maxImages } }}</p>
+</header>
+
+@if (editor.listingId(); as id) {
+  <section class="card section">
+    <re-image-uploader [listingId]="id" [maxImages]="maxImages" [(media)]="media" />
+    @if (media().length === 0) {
+      <p class="required"><re-icon name="info" [size]="15" /> {{ 'editor.photos.required' | transloco }}</p>
+    }
+  </section>
+}
+
+<aside class="card section tips">
+  <h3><re-icon name="camera" [size]="17" /> {{ 'editor.photos.tipsTitle' | transloco }}</h3>
+  <ul>
+    @for (t of tips; track t) { <li>{{ 'editor.photos.' + t | transloco }}</li> }
+  </ul>
+</aside>

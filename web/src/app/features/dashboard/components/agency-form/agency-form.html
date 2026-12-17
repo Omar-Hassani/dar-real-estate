@@ -1,0 +1,72 @@
+<form [formGroup]="form" (ngSubmit)="submit()" class="form" novalidate>
+  <div class="row">
+    <label class="field">
+      <span class="label">{{ 'dashboard.agency.nameAr' | transloco }}</span>
+      <input pInputText formControlName="nameAr" dir="rtl" maxlength="200" [placeholder]="'dashboard.agency.nameArPlaceholder' | transloco" />
+      <re-field-error [control]="form.controls.nameAr" [serverError]="serverErrors()['nameAr']" />
+    </label>
+    <label class="field">
+      <span class="label">{{ 'dashboard.agency.nameEn' | transloco }}</span>
+      <input pInputText formControlName="nameEn" dir="ltr" maxlength="200" placeholder="Al-Yasmin Real Estate" />
+      <re-field-error [control]="form.controls.nameEn" [serverError]="serverErrors()['nameEn']" />
+    </label>
+  </div>
+
+  <div class="row">
+    <label class="field">
+      <span class="label">{{ 'dashboard.agency.descriptionAr' | transloco }} <small>({{ 'common.optional' | transloco }})</small></span>
+      <textarea pTextarea formControlName="descriptionAr" rows="4" dir="rtl" maxlength="2000"></textarea>
+      <re-field-error [control]="form.controls.descriptionAr" />
+    </label>
+    <label class="field">
+      <span class="label">{{ 'dashboard.agency.descriptionEn' | transloco }} <small>({{ 'common.optional' | transloco }})</small></span>
+      <textarea pTextarea formControlName="descriptionEn" rows="4" dir="ltr" maxlength="2000"></textarea>
+      <re-field-error [control]="form.controls.descriptionEn" />
+    </label>
+  </div>
+
+  <div class="row">
+    <label class="field">
+      <span class="label">{{ 'dashboard.agency.phone' | transloco }}</span>
+      <input pInputText formControlName="phoneNumber" dir="ltr" inputmode="tel" placeholder="0933 123 456" />
+      <re-field-error [control]="form.controls.phoneNumber" [serverError]="serverErrors()['phoneNumber']" />
+    </label>
+    <label class="field">
+      <span class="label">{{ 'dashboard.profile.whatsApp' | transloco }} <small>({{ 'common.optional' | transloco }})</small></span>
+      <input pInputText formControlName="whatsAppNumber" dir="ltr" inputmode="tel" placeholder="0933 123 456" />
+      <re-field-error [control]="form.controls.whatsAppNumber" [serverError]="serverErrors()['whatsAppNumber']" />
+    </label>
+    <label class="field">
+      <span class="label">{{ 'dashboard.profile.email' | transloco }} <small>({{ 'common.optional' | transloco }})</small></span>
+      <input pInputText formControlName="email" type="email" dir="ltr" />
+      <re-field-error [control]="form.controls.email" [serverError]="serverErrors()['email']" />
+    </label>
+  </div>
+
+  <label class="field license">
+    <span class="label">{{ 'dashboard.agency.license' | transloco }} <small>({{ 'common.optional' | transloco }})</small></span>
+    <input pInputText formControlName="licenseNumber" dir="ltr" maxlength="50" />
+    <span class="help">{{ 'dashboard.agency.licenseHelp' | transloco }}</span>
+    <re-field-error [control]="form.controls.licenseNumber" />
+  </label>
+
+  <div class="field">
+    <span class="label">{{ 'dashboard.agency.office' | transloco }}</span>
+    <re-location-selector formControlName="place" layout="row" [showNeighborhood]="false"
+                          [invalid]="form.controls.place.touched && form.controls.place.invalid" />
+    <re-field-error [control]="form.controls.place" [serverError]="serverErrors()['governorateId']" />
+  </div>
+  <label class="field">
+    <span class="label">{{ 'dashboard.agency.address' | transloco }} <small>({{ 'common.optional' | transloco }})</small></span>
+    <input pInputText formControlName="addressDetails" dir="auto" maxlength="500" />
+  </label>
+  <div class="field">
+    <span class="label">{{ 'dashboard.agency.map' | transloco }} <small>({{ 'common.optional' | transloco }})</small></span>
+    <div class="map"><re-map-picker formControlName="location" [fallbackCenter]="mapCenter()" /></div>
+    <re-field-error [serverError]="serverErrors()['location']" />
+  </div>
+
+  <div class="actions">
+    <p-button type="submit" [label]="(isNew() ? 'dashboard.agency.apply' : 'common.save') | transloco" [loading]="saving()" [disabled]="!isNew() && form.pristine" />
+  </div>
+</form>

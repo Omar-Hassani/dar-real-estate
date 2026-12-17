@@ -1,0 +1,56 @@
+{
+  "title": "Property search",
+  "resultsCount": "{{count}} properties",
+  "resultsIn": "{{count}} properties in {{place}}",
+  "titles": {
+    "base": "Properties",
+    "Sale": "Properties for sale",
+    "Rent": "Properties for rent",
+    "typeSale": "{{type}} for sale",
+    "typeRent": "{{type}} for rent",
+    "typeAny": "{{type}}",
+    "in": "{{what}} in {{place}}",
+    "allSyria": "Syria"
+  },
+  "seoDescription": "{{count}} listings: {{what}}. Prices in USD and Syrian pounds, photos and full details.",
+  "sort": "Sort",
+  "view": {
+    "label": "View",
+    "grid": "Grid",
+    "list": "List",
+    "map": "Map",
+    "split": "List + map"
+  },
+  "filtersButton": "Filters",
+  "saveSearch": "Save search",
+  "saveDialog": {
+    "title": "Save this search",
+    "name": "Search name",
+    "namePlaceholder": "e.g. Apartments for rent in Mezzeh",
+    "notify": "Notify me when new matching properties are posted",
+    "frequency": "How often",
+    "save": "Save",
+    "saved": "Search saved. You'll find it in your dashboard."
+  },
+  "map": {
+    "updateOnMove": "Update results as the map moves",
+    "searchHere": "Search this area",
+    "clearArea": "Clear map area",
+    "areaActive": "Results limited to the visible map area"
+  },
+  "loadMore": "Show more",
+  "nextPage": "Next page",
+  "endOfResults": "You've reached the end of the results",
+  "empty": {
+    "title": "No properties match your search",
+    "text": "Try a wider area, another price range, or fewer filters.",
+    "clear": "Clear filters",
+    "save": "Save the search and we'll notify you"
+  },
+  "error": "Couldn't load the results",
+  "preview": {
+    "open": "Open listing",
+    "close": "Close"
+  },
+  "nearMe": "Near me"
+}

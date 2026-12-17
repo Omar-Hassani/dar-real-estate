@@ -1,0 +1,33 @@
+<article class="container-page legal">
+  <header class="head">
+    <h1>{{ prefix() + '.title' | transloco }}</h1>
+    <p class="intro">{{ prefix() + '.intro' | transloco }}</p>
+    <p class="updated">{{ 'pages.legal.updated' | transloco: { date: updated() } }}</p>
+  </header>
+
+  <div class="layout">
+    <nav class="toc" [attr.aria-label]="'pages.legal.toc' | transloco">
+      <h2>{{ 'pages.legal.toc' | transloco }}</h2>
+      <ol>
+        @for (s of sections(); track s.id; let i = $index) {
+          <li><a [routerLink]="[]" [fragment]="s.id"><span class="num">{{ i + 1 }}.</span> {{ s.title }}</a></li>
+        }
+      </ol>
+    </nav>
+
+    <div class="content">
+      @for (s of sections(); track s.id; let i = $index) {
+        <section [id]="s.id" [attr.aria-labelledby]="s.id + '-title'">
+          <h2 [id]="s.id + '-title'"><span class="num">{{ i + 1 }}.</span> {{ s.title }}</h2>
+          @for (p of s.paragraphs; track $index) { <p>{{ p }}</p> }
+          @if (s.items?.length) {
+            <ul>
+              @for (item of s.items; track $index) { <li>{{ item }}</li> }
+            </ul>
+          }
+        </section>
+      }
+      <p class="note">{{ 'pages.legal.questions' | transloco }}</p>
+    </div>
+  </div>
+</article>

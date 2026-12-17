@@ -1,0 +1,16 @@
+{
+  "name": "dar-e2e",
+  "private": true,
+  "type": "module",
+  "description": "Browser / protocol end-to-end checks against a running API (5056) and site (4200 dev, 4000 SSR). Run from PowerShell on Windows (Puppeteer).",
+  "scripts": {
+    "protocol": "node chat.mjs && node notif.mjs && node jobs.mjs",
+    "ui": "node chat-ui.mjs && node notif-ui.mjs",
+    "all": "npm run protocol && npm run ui"
+  },
+  "dependencies": {
+    "@microsoft/signalr": "8.0.7",
+    "axe-core": "4.10.3",
+    "puppeteer-core": "24.10.0"
+  }
+}

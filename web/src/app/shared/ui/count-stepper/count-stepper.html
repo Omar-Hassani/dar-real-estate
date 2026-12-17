@@ -1,0 +1,13 @@
+<div class="stepper" role="spinbutton" tabindex="0" [attr.aria-label]="label()"
+     [attr.aria-valuemin]="min()" [attr.aria-valuemax]="max()" [attr.aria-valuenow]="value()" [attr.aria-valuetext]="display()"
+     [attr.aria-disabled]="disabled()" (keydown)="onKeydown($event)">
+  <button type="button" tabindex="-1" class="btn" (click)="step(-1)" [disabled]="disabled() || value() === null"
+          [attr.aria-label]="'components.stepper.decrease' | transloco">
+    <span aria-hidden="true">−</span>
+  </button>
+  <span class="value" [class.empty]="value() === null"><bdi class="num">{{ display() }}</bdi></span>
+  <button type="button" tabindex="-1" class="btn" (click)="step(1)" [disabled]="disabled() || value() === max()"
+          [attr.aria-label]="'components.stepper.increase' | transloco">
+    <re-icon name="plus" [size]="16" />
+  </button>
+</div>

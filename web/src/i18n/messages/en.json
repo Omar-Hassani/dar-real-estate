@@ -1,0 +1,105 @@
+{
+  "title": "Messages",
+  "connection": {
+    "connecting": "Connecting…",
+    "reconnecting": "Connection lost, reconnecting… Messages will be sent automatically when it is back."
+  },
+  "inbox": {
+    "label": "Conversations",
+    "filters": {
+      "label": "Filter conversations",
+      "All": "All",
+      "Unread": "Unread",
+      "Archived": "Archived"
+    },
+    "search": "Search by name or listing title",
+    "you": "You:",
+    "photo": "Photo",
+    "listing": "Shared a listing",
+    "unread": "{{count}} unread",
+    "blocked": "Blocked",
+    "loadMore": "Show older conversations",
+    "failed": "Couldn't load your conversations.",
+    "empty": {
+      "All": "No conversations yet",
+      "Unread": "No unread messages",
+      "Archived": "Nothing archived"
+    },
+    "emptyText": {
+      "All": "Start a conversation with an advertiser from any listing page.",
+      "Unread": "You're all caught up.",
+      "Archived": "Archived conversations show up here and return to the inbox when a new message arrives."
+    },
+    "browse": "Browse listings"
+  },
+  "thread": {
+    "select": "Select a conversation",
+    "selectText": "Pick a conversation from the list to see the messages.",
+    "back": "Back to conversations",
+    "online": "Online",
+    "lastSeen": "Last seen {{time}}",
+    "typing": "Typing…",
+    "today": "Today",
+    "yesterday": "Yesterday",
+    "loadOlder": "Show older messages",
+    "loadFailed": "Couldn't load this conversation.",
+    "notFound": "This conversation doesn't exist or was deleted.",
+    "notSent": "Not sent. Check your connection.",
+    "retry": "Retry",
+    "discard": "Delete",
+    "sending": "Sending",
+    "sent": "Sent",
+    "delivered": "Delivered",
+    "read": "Read",
+    "newMessages": "New messages",
+    "log": "Conversation messages",
+    "about": "About the listing",
+    "viewListing": "View listing",
+    "listingUnavailable": "This listing is not available right now",
+    "openImage": "Open the full-size image",
+    "image": "Photo",
+    "uploading": "Uploading photo {{progress}}%",
+    "blockedByMe": "You blocked this user, so you can't exchange messages.",
+    "blockedOther": "You can't reply to this conversation.",
+    "unblock": "Unblock",
+    "startTitle": "Start the conversation",
+    "startHint": "Introduce yourself and ask about the listing. Never pay anything before seeing the property.",
+    "quick": {
+      "available": "Hello, is this listing still available?",
+      "price": "Is the price negotiable?",
+      "visit": "I'd like to arrange a viewing.",
+      "details": "Could you send more photos?"
+    },
+    "menu": {
+      "label": "Conversation options",
+      "archive": "Archive",
+      "unarchive": "Move to inbox",
+      "block": "Block user",
+      "unblock": "Unblock user",
+      "report": "Report conversation",
+      "delete": "Delete conversation"
+    },
+    "confirmDelete": {
+      "title": "Delete this conversation?",
+      "text": "The messages are removed on your side only; the other person keeps them."
+    },
+    "confirmBlock": {
+      "title": "Block {{name}}?",
+      "text": "Neither of you can message the other, in any conversation, until you unblock."
+    },
+    "archived": "Conversation archived",
+    "unarchived": "Conversation moved to the inbox",
+    "deleted": "Conversation deleted",
+    "blocked": "User blocked",
+    "unblocked": "User unblocked"
+  },
+  "composer": {
+    "label": "Write a message",
+    "placeholder": "Write your message…",
+    "send": "Send",
+    "attach": "Attach a photo",
+    "counter": "{{used}} / {{max}}",
+    "notImage": "Choose an image file.",
+    "imageTooLarge": "The photo must be 10 MB or smaller."
+  }
+}

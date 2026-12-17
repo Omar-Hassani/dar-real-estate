@@ -1,0 +1,23 @@
+.sk {
+  overflow: hidden;
+  display: grid;
+
+  &.list {
+    @media (min-width: 40rem) {
+      grid-template-columns: 16rem 1fr;
+      .media { aspect-ratio: auto; min-height: 11rem; }
+    }
+  }
+}
+
+.media { aspect-ratio: 4 / 3; border-radius: 0; }
+
+.body {
+  padding: 0.875rem 1rem 1rem;
+  display: grid;
+  gap: 0.625rem;
+}
+
+.chips { display: flex; gap: 0.375rem; }
+.chip { height: 1.5rem; width: 4rem; border-radius: 999px; }
+.wide { width: 5rem; }

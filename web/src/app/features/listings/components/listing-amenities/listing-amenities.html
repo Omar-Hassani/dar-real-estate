@@ -1,0 +1,13 @@
+<section class="block" aria-labelledby="amenities-title">
+  <h2 id="amenities-title">{{ 'listing.sections.amenities' | transloco }}</h2>
+  @for (g of groups(); track g.category) {
+    <div class="group">
+      <h3>{{ 'enums.AmenityCategory.' + g.category | transloco }}</h3>
+      <ul>
+        @for (a of g.items; track a.id) {
+          <li><re-icon [name]="a.icon ?? 'check'" [size]="18" /> {{ a.name }}</li>
+        }
+      </ul>
+    </div>
+  }
+</section>

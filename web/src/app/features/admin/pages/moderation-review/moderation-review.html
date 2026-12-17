@@ -1,0 +1,122 @@
+<header class="page-head">
+  <div>
+    <a [routerLink]="'admin/moderation' | localize" class="back"><re-icon name="chevron-left" [size]="16" /> {{ 'admin.moderation.backToQueue' | transloco }}</a>
+    <h1>{{ 'admin.moderation.reviewTitle' | transloco }}</h1>
+  </div>
+</header>
+
+@switch (state().status) {
+  @case ('loading') { <div class="card skeleton sk"></div> }
+  @case ('notFound') {
+    <re-empty-state icon="search" title="admin.moderation.notFoundTitle" text="admin.moderation.notFoundText">
+      <a [routerLink]="'admin/moderation' | localize" class="btn primary">{{ 'admin.moderation.backToQueue' | transloco }}</a>
+    </re-empty-state>
+  }
+  @case ('error') {
+    <re-empty-state icon="cloud-off" title="admin.loadError" [text]="null">
+      <button type="button" class="btn primary" (click)="retry()">{{ 'common.retry' | transloco }}</button>
+    </re-empty-state>
+  }
+  @case ('success') {
+    @if (data(); as d) {
+      @let l = d.listing;
+      <div class="layout">
+        <div class="main">
+          <re-image-gallery [media]="l.media" [alt]="l.title ?? ''" />
+
+          <section class="card section texts">
+            <div class="lang-block">
+              <span class="pill">العربية</span>
+              <h2 dir="rtl">{{ d.titleAr || ('admin.moderation.noTitle' | transloco) }}</h2>
+              <p dir="rtl" class="desc">{{ d.descriptionAr || ('admin.moderation.noDescription' | transloco) }}</p>
+            </div>
+            <div class="lang-block">
+              <span class="pill">English</span>
+              <h2 dir="ltr">{{ d.titleEn || ('admin.moderation.noTitle' | transloco) }}</h2>
+              <p dir="ltr" class="desc">{{ d.descriptionEn || ('admin.moderation.noDescription' | transloco) }}</p>
+            </div>
+          </section>
+
+          <re-listing-facts [listing]="l" />
+          @if (l.amenities.length) { <re-listing-amenities [amenities]="l.amenities" /> }
+          <re-listing-location [listing]="l" />
+        </div>
+
+        <aside class="side">
+          <div class="sticky">
+            <section class="card section">
+              <div class="status-row">
+                <span class="pill" [class.warn]="isPending()" [class.good]="isPublished()">{{ 'enums.ListingStatus.' + l.status | transloco }}</span>
+                <span class="muted small num">#{{ l.referenceNumber }}</span>
+              </div>
+              <re-price-display [price]="l.price" [offerType]="l.offerType" [rentPeriod]="l.rentPeriod" [negotiable]="l.isNegotiable" size="md" />
+
+              @if (d.openReports > 0) {
+                <div class="banner bad"><re-icon name="flag" [size]="15" /> {{ 'admin.moderation.openReports' | transloco: { count: d.openReports } }}</div>
+              }
+              @if (d.isDeleted) {
+                <div class="banner bad"><re-icon name="trash" [size]="15" /> {{ 'admin.moderation.deleted' | transloco }}</div>
+              }
+
+              <div class="owner">
+                <span class="muted small">{{ 'admin.moderation.owner' | transloco }}</span>
+                <a [routerLink]="['users', l.owner.id] | localize" target="_blank" class="owner-name">
+                  {{ l.owner.fullName }} @if (l.owner.isVerified) { <re-verified-badge [compact]="true" /> }
+                </a>
+                @if (ownerPhone()) { <a [href]="'tel:' + d.ownerPhone" class="small"><bdi class="num" dir="ltr">{{ ownerPhone() }}</bdi></a> }
+                @if (l.agency; as a) { <span class="small muted">{{ a.name }}</span> }
+              </div>
+
+              <div class="decide">
+                @if (isPending()) {
+                  <button type="button" class="btn ok" (click)="approve()" [disabled]="busy()">
+                    <re-icon name="check" [size]="16" /> {{ 'admin.moderation.approve' | transloco }}
+                  </button>
+                  <button type="button" class="btn danger" (click)="dialog.set('reject')" [disabled]="busy()">
+                    <re-icon name="x" [size]="16" /> {{ 'admin.moderation.reject' | transloco }}
+                  </button>
+                }
+                @if (isPublished()) {
+                  <button type="button" class="btn danger" (click)="dialog.set('unpublish')" [disabled]="busy()">
+                    <re-icon name="eye" [size]="16" /> {{ 'admin.moderation.unpublish' | transloco }}
+                  </button>
+                }
+                @if (publicLink(); as link) {
+                  @if (isPublished()) {
+                    <a [routerLink]="link | localize" target="_blank" class="btn"><re-icon name="external-link" [size]="15" /> {{ 'admin.moderation.viewPublic' | transloco }}</a>
+                  }
+                }
+              </div>
+            </section>
+
+            <section class="card section">
+              <h2>{{ 'admin.moderation.history' | transloco }}</h2>
+              @if (d.history.length) {
+                <ol class="history">
+                  @for (h of d.history; track $index) {
+                    <li>
+                      <span class="pill" [class.good]="h.decision === 'Approved'" [class.bad]="h.decision === 'Rejected' || h.decision === 'Unpublished'">
+                        {{ 'admin.moderation.decision.' + h.decision | transloco }}
+                      </span>
+                      <span class="small muted">{{ h.at | relativeTime }} @if (h.reviewer) { · {{ h.reviewer }} }</span>
+                      @if (h.reason) { <p class="small" dir="auto">{{ h.reason }}</p> }
+                      @if (h.internalNote) { <p class="small muted" dir="auto"><re-icon name="lock" [size]="12" /> {{ h.internalNote }}</p> }
+                    </li>
+                  }
+                </ol>
+              } @else {
+                <p class="muted small">{{ 'admin.moderation.noHistory' | transloco }}</p>
+              }
+            </section>
+          </div>
+        </aside>
+      </div>
+    }
+  }
+}
+
+<re-reason-dialog [open]="dialogOpen()" (openChange)="$event || dialog.set(null)"
+                  [title]="dialog() === 'unpublish' ? 'admin.moderation.unpublishTitle' : 'admin.moderation.rejectTitle'"
+                  hint="admin.moderation.reasonHint" [presets]="presets()" [withNote]="dialog() === 'reject'"
+                  [confirmLabel]="dialog() === 'unpublish' ? 'admin.moderation.unpublish' : 'admin.moderation.reject'"
+                  [busy]="busy()" (confirmed)="onReason($event)" />

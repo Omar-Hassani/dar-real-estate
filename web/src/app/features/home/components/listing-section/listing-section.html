@@ -1,0 +1,28 @@
+@let list = items();
+@if (!(hideWhenEmpty() && list && list.length === 0)) {
+  <section class="section">
+    <header class="head">
+      <div>
+        <h2>{{ titleKey() | transloco }}</h2>
+        @if (subtitleKey(); as s) { <p>{{ s | transloco }}</p> }
+      </div>
+      <a [routerLink]="'search' | localize" [queryParams]="viewAllParams()" class="all">
+        {{ 'home.viewAll' | transloco }} <re-icon name="chevron-right" [size]="16" />
+      </a>
+    </header>
+
+    @if (list === null) {
+      <div class="row">
+        @for (p of placeholders; track p) { <re-skeleton-card /> }
+      </div>
+    } @else if (list.length === 0) {
+      <re-empty-state icon="home" [title]="emptyKey()" [text]="null" />
+    } @else {
+      <div class="row">
+        @for (item of list; track item.id; let i = $index) {
+          <re-property-card [listing]="item" [priority]="priority() && i < 2" />
+        }
+      </div>
+    }
+  </section>
+}

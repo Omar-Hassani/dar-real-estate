@@ -1,0 +1,48 @@
+<div class="container-page page">
+  <header class="intro">
+    <h1>{{ (governorateName() ? 'profiles.directory.titleIn' : 'profiles.directory.title') | transloco: { place: governorateName() } }}</h1>
+    <p>{{ 'profiles.directory.subtitle' | transloco }}</p>
+  </header>
+
+  <form [formGroup]="form" class="filters card" role="search" (submit)="$event.preventDefault()">
+    <label class="search">
+      <re-icon name="search" [size]="18" />
+      <input pInputText type="search" formControlName="q" [placeholder]="'profiles.directory.searchPlaceholder' | transloco"
+             [attr.aria-label]="'profiles.directory.searchPlaceholder' | transloco" />
+    </label>
+    <p-select formControlName="governorateId" [options]="reference.governorates()" optionLabel="name" optionValue="id"
+              [placeholder]="'profiles.directory.allGovernorates' | transloco" [showClear]="true"
+              [ariaLabel]="'profiles.directory.governorate' | transloco" styleClass="governorate" appendTo="body" />
+  </form>
+
+  @let list = items();
+  <p class="count" aria-live="polite">
+    @if (list !== null) {
+      <span class="num">{{ 'profiles.directory.count' | transloco: { count: currency.number(total()) } }}</span>
+    }
+  </p>
+
+  @if (list === null) {
+    <div class="grid">
+      @for (p of placeholders; track p) { <div class="card skeleton placeholder"></div> }
+    </div>
+  } @else if (list.length === 0) {
+    <re-empty-state icon="building"
+                    [title]="failed() ? 'profiles.directory.errorTitle' : 'profiles.directory.emptyTitle'"
+                    [text]="failed() ? 'profiles.directory.errorText' : (hasFilters() ? 'profiles.directory.emptyFiltered' : 'profiles.directory.emptyText')">
+      @if (hasFilters()) {
+        <button type="button" class="btn" (click)="clear()">{{ 'common.clear' | transloco }}</button>
+      }
+    </re-empty-state>
+  } @else {
+    <div class="grid">
+      @for (a of list; track a.id) { <re-agency-card [agency]="a" [showRating]="true" /> }
+    </div>
+    @if (hasNext()) {
+      <button type="button" class="btn more" (click)="loadMore()" [disabled]="loadingMore()">
+        {{ (loadingMore() ? 'common.loading' : 'profiles.directory.more') | transloco }}
+      </button>
+    }
+  }
+
+</div>

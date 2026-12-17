@@ -1,0 +1,14 @@
+<section class="block" aria-labelledby="description-title">
+  <h2 id="description-title">{{ 'listing.sections.description' | transloco }}</h2>
+  @if (text(); as t) {
+    <div class="text" dir="auto" [class.folded]="long() && !expanded()" id="description-text">{{ t }}</div>
+    @if (long()) {
+      <button type="button" class="toggle" (click)="expanded.set(!expanded())" [attr.aria-expanded]="expanded()" aria-controls="description-text">
+        {{ (expanded() ? 'listing.description.less' : 'listing.description.more') | transloco }}
+        <re-icon name="chevron-down" [size]="16" [class.up]="expanded()" />
+      </button>
+    }
+  } @else {
+    <p class="empty">{{ 'listing.description.empty' | transloco }}</p>
+  }
+</section>

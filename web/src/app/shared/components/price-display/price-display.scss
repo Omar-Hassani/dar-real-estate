@@ -1,0 +1,28 @@
+.price { display: grid; gap: 0.125rem; }
+
+.main {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.375rem;
+  font-weight: 700;
+  color: var(--fg);
+}
+
+/* .num sets LTR direction for the digits; keep the block itself following the page direction */
+.main .num, .alt { direction: inherit; unicode-bidi: isolate; }
+
+.period, .tag {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.alt { font-size: 0.8125rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+.size-sm .main { font-size: 1.0625rem; }
+.size-md .main { font-size: 1.375rem; }
+.size-lg .main { font-size: 1.875rem; }
+.size-lg .alt { font-size: 0.9375rem; }
+
+.on-request { color: var(--muted); font-weight: 600; }

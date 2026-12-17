@@ -1,0 +1,166 @@
+{
+  "newTitle": "Post a listing",
+  "editTitle": "Edit listing",
+  "stepOf": "Step {{index}} of {{total}}",
+  "stepNumber": "Step {{index}}",
+  "progress": "Listing steps",
+  "steps": {
+    "basics": "Type & offer",
+    "details": "Details & utilities",
+    "location": "Location",
+    "pricing": "Price & description",
+    "photos": "Photos",
+    "review": "Review & submit"
+  },
+  "seo": {
+    "newTitle": "Post a listing",
+    "editTitle": "Edit listing"
+  },
+  "notEditable": {
+    "title": "This listing can't be edited",
+    "text": "Sold, rented or expired listings can't be edited. You can renew an expired listing from My listings."
+  },
+  "loadError": {
+    "title": "Couldn't load the listing",
+    "text": "Check your internet connection and try again."
+  },
+  "submitted": {
+    "title": "Your listing was sent for review",
+    "text": "Our team usually reviews listings within a few hours. We'll notify you as soon as it's published or if it needs changes.",
+    "preview": "Preview listing",
+    "another": "Post another listing"
+  },
+  "save": {
+    "saving": "Saving…",
+    "pending": "Saving automatically…",
+    "unsaved": "Unsaved changes",
+    "saved": "Saved {{time}}",
+    "error": "Couldn't save",
+    "local": "Your draft is kept on this device"
+  },
+  "phoneRequired": "Your phone number must be verified before you can submit a listing. You can fill in the listing now and verify your number from your profile.",
+  "draft": {
+    "found": "You have an unfinished listing draft from {{time}}.",
+    "restore": "Continue draft",
+    "discard": "Start over"
+  },
+  "rejected": "Listing rejected:",
+  "publishedNote": "Your listing is live. Price changes don't need review, but changing the title, description, location, details or photos sends it back to review before it shows again.",
+  "pendingNote": "Your listing is under review. You can still edit it — the latest version will be reviewed.",
+  "busy": {
+    "creating": "Creating draft…",
+    "saving": "Saving…",
+    "submitting": "Submitting…"
+  },
+  "actions": {
+    "next": "Next",
+    "createAndContinue": "Save & add photos",
+    "submit": "Submit for review",
+    "saveChanges": "Save changes"
+  },
+  "messages": {
+    "fixErrors": "Please complete the required fields first.",
+    "draftCreated": "Your draft was saved — add the photos now.",
+    "savedNeedsReview": "Changes saved. The listing will show again after review.",
+    "saved": "Changes saved."
+  },
+  "basics": {
+    "title": "What are you offering?",
+    "subtitle": "Choose the offer and property type — the next fields adapt to your choice.",
+    "offerType": "Offer",
+    "rentPeriod": "Rent period",
+    "propertyType": "Property type"
+  },
+  "details": {
+    "title": "Property details",
+    "subtitle": "The more accurate the details, the more serious the enquiries.",
+    "sizeTitle": "Size & rooms",
+    "area": "Area (m²)",
+    "areaPlaceholder": "e.g. 120",
+    "plotArea": "Plot area (m²)",
+    "conditionTitle": "Condition & facing",
+    "servicesHint": "What buyers and tenants in Syria ask about most today.",
+    "ownershipHelp": "A green title deed (Tabu) is the most secure; choose the type actually registered at the land registry.",
+    "electricity": "Hours of state electricity per day",
+    "electricityHelp": "Leave empty if you're not sure."
+  },
+  "location": {
+    "title": "Where is the property?",
+    "subtitle": "Choose the area and drop the pin so your listing appears in map search.",
+    "addressTitle": "Address",
+    "addressDetails": "Address details",
+    "addressPlaceholder": "e.g. near Al-Akram mosque, Al-Jalaa street",
+    "addressHelp": "A nearby landmark or the street name. Don't write the building number if you hide the exact location.",
+    "mapTitle": "Location on the map",
+    "mapHint": "Drag the pin or tap the map. Drop the pin first and we'll fill in the governorate and city for you.",
+    "hideExact": "Hide exact location",
+    "hideExactHelp": "Visitors see an approximate circle around the property instead of the exact building."
+  },
+  "pricing": {
+    "title": "Price & description",
+    "subtitle": "A clear price and an honest description bring more calls.",
+    "priceTitle": "Price",
+    "currency": "Currency",
+    "usd": "US dollar",
+    "syp": "Syrian pound (new)",
+    "salePrice": "Sale price",
+    "rentPrice": "Rent",
+    "pricePlaceholder": "e.g. 85,000",
+    "rateHelp": "At today's parallel market rate: $1 = {{rate}} SYP. The price in the other currency is updated automatically every day.",
+    "negotiableHelp": "Visitors see that the price is open to discussion.",
+    "advance": "Advance payment (months)",
+    "advanceHelp": "Months paid up front when signing the contract.",
+    "textTitle": "Title & description",
+    "textLanguage": "Text language",
+    "lang": {
+      "ar": "العربية",
+      "en": "English"
+    },
+    "textHint": "Write in at least one language; adding English helps you reach Syrians abroad.",
+    "listingTitle": "Listing title",
+    "titlePlaceholder": {
+      "ar": "مثال: شقة مفروشة للإيجار في المزة فيلات غربية",
+      "en": "e.g. Furnished apartment for rent in Mazzeh"
+    },
+    "useSuggestion": "Use: {{title}}",
+    "titlePattern": "{{what}} in {{where}}",
+    "descriptionPlaceholder": "Describe the property: view, building condition, elevator, transport, nearby schools, reason for selling…",
+    "tour": "Virtual tour or video link",
+    "tourHelp": "A YouTube link or a 360° tour, if you have one."
+  },
+  "photos": {
+    "title": "Photos",
+    "subtitle": "Add up to {{max}} photos. The first one is the cover — drag photos to reorder them.",
+    "required": "Add at least one photo to submit the listing for review.",
+    "tipsTitle": "Tips for better photos",
+    "tip1": "Shoot in daylight with curtains open and lights on.",
+    "tip2": "Hold the phone horizontally and shoot each room from a corner.",
+    "tip3": "Make the cover your best photo: living room, view or façade.",
+    "tip4": "Don't put phone numbers or logos on photos — they're rejected in review."
+  },
+  "review": {
+    "title": "Review your listing",
+    "subtitle": "Check everything before submitting — you can go back to any step.",
+    "checklist": "Before you submit",
+    "checks": {
+      "form": "All required fields completed",
+      "photos": "Property photos ({{count}})",
+      "morePhotos": "5 photos or more",
+      "description": "A description",
+      "map": "Location on the map"
+    },
+    "recommended": "Recommended",
+    "cover": "Cover photo",
+    "amenitiesCount": "{{count}} amenities",
+    "place": "Area",
+    "map": "Map",
+    "mapApproximate": "Set (shown approximately)",
+    "mapExact": "Set (shown exactly)",
+    "mapNone": "Not set",
+    "price": "Price",
+    "titleAr": "Arabic title",
+    "titleEn": "English title",
+    "descriptionChars": "{{count}} characters",
+    "noDescription": "No description"
+  }
+}

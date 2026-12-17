@@ -1,0 +1,73 @@
+<header class="page-head">
+  <div>
+    <h1>{{ 'notifications.title' | transloco }}</h1>
+    <p>{{ 'notifications.page.subtitle' | transloco }}</p>
+  </div>
+  <div class="actions">
+    @if (center.unread()) {
+      <button type="button" class="btn small" (click)="markAll()" [disabled]="busy()">
+        <re-icon name="check-check" [size]="16" /> {{ 'notifications.markAll' | transloco }}
+      </button>
+    }
+    <a [routerLink]="'dashboard/notifications/settings' | localize" class="btn small">
+      <re-icon name="settings" [size]="16" /> {{ 'notifications.settings' | transloco }}
+    </a>
+  </div>
+</header>
+
+<div class="toolbar">
+  <div class="chips" role="group" [attr.aria-label]="'notifications.page.filters.label' | transloco">
+    <button type="button" [class.on]="!unreadOnly()" [attr.aria-pressed]="!unreadOnly()" (click)="unreadOnly.set(false)">
+      {{ 'notifications.page.filters.all' | transloco }}
+    </button>
+    <button type="button" [class.on]="unreadOnly()" [attr.aria-pressed]="unreadOnly()" (click)="unreadOnly.set(true)">
+      {{ 'notifications.page.filters.unread' | transloco }}
+      @if (center.unread()) { <span class="count num">{{ center.unread() }}</span> }
+    </button>
+  </div>
+  <label class="type">
+    <span class="visually-hidden">{{ 'notifications.page.type' | transloco }}</span>
+    <select [value]="type() ?? ''" (change)="setType($any($event.target).value)">
+      <option value="">{{ 'notifications.page.allTypes' | transloco }}</option>
+      @for (t of types; track t) { <option [value]="t">{{ 'enums.NotificationType.' + t | transloco }}</option> }
+    </select>
+  </label>
+</div>
+
+@let list = items();
+@if (list === null) {
+  <div class="card list" aria-hidden="true">
+    @for (p of placeholders; track p) {
+      <div class="row skel"><span class="skeleton ic"></span><span class="skeleton ln"></span></div>
+    }
+  </div>
+} @else if (list.length === 0) {
+  <re-empty-state icon="bell" title="notifications.page.emptyTitle"
+                  [text]="unreadOnly() ? 'notifications.page.emptyUnread' : 'notifications.page.emptyText'" />
+} @else {
+  <ul class="card list">
+    @for (n of list; track n.id) {
+      <li class="row" [class.unread]="!n.isRead">
+        <button type="button" class="main" (click)="open(n)">
+          <span class="ic" [class]="'t-' + n.type"><re-icon [name]="icons[n.type]" [size]="18" /></span>
+          <span class="text">
+            <span class="kind">{{ 'enums.NotificationType.' + n.type | transloco }}</span>
+            <b dir="auto">{{ n.title }}</b>
+            @if (n.body) { <span class="body" dir="auto">{{ n.body }}</span> }
+            <time class="time">{{ n.createdAt | relativeTime: language.lang() }}</time>
+          </span>
+          @if (!n.isRead) { <span class="dot" [attr.aria-label]="'notifications.unread' | transloco"></span> }
+        </button>
+        <button type="button" class="delete" (click)="remove(n, $event)" [attr.aria-label]="'notifications.page.delete' | transloco"
+                [attr.title]="'notifications.page.delete' | transloco">
+          <re-icon name="trash" [size]="16" />
+        </button>
+      </li>
+    }
+  </ul>
+  @if (hasNext()) {
+    <button type="button" class="btn more" (click)="loadMore()" [disabled]="loadingMore()">
+      {{ (loadingMore() ? 'common.loading' : 'common.more') | transloco }}
+    </button>
+  }
+}

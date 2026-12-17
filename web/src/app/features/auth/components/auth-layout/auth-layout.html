@@ -1,0 +1,33 @@
+<section class="container-page wrap">
+  <aside class="side" aria-hidden="true">
+    <svg class="pattern" viewBox="0 0 64 64" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <pattern id="auth-star" width="64" height="64" patternUnits="userSpaceOnUse">
+          <g fill="none" stroke="currentColor" stroke-width="1.2">
+            <rect x="18" y="18" width="28" height="28" />
+            <rect x="18" y="18" width="28" height="28" transform="rotate(45 32 32)" />
+          </g>
+        </pattern>
+      </defs>
+      <rect width="100%" height="100%" fill="url(#auth-star)" />
+    </svg>
+    <div class="side-body">
+      <re-logo [size]="44" />
+      <h2>{{ 'app.tagline' | transloco }}</h2>
+      <p class="benefits-title">{{ 'auth.benefits.title' | transloco }}</p>
+      <ul>
+        <li><re-icon name="plus" /> {{ 'auth.benefits.post' | transloco }}</li>
+        <li><re-icon name="heart" /> {{ 'auth.benefits.save' | transloco }}</li>
+        <li><re-icon name="bell" /> {{ 'auth.benefits.alerts' | transloco }}</li>
+      </ul>
+      <div class="why">
+        <strong><re-icon name="shield-check" /> {{ 'auth.whyPhone' | transloco }}</strong>
+        <p>{{ 'auth.whyPhoneText' | transloco }}</p>
+      </div>
+    </div>
+  </aside>
+
+  <div class="card form-card">
+    <ng-content />
+  </div>
+</section>

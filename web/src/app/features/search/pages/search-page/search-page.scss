@@ -1,0 +1,54 @@
+:host { display: block; }
+
+.head { padding-block: 1.25rem 1rem; }
+
+.body {
+  display: grid;
+  gap: 1.5rem;
+  align-items: start;
+  padding-block-end: 2rem;
+
+  > * { min-width: 0; }
+
+  &.with-sidebar {
+    @media (min-width: 64rem) { grid-template-columns: 19rem minmax(0, 1fr); }
+  }
+}
+
+/* The filter sidebar exists only on large screens (phones use the bottom sheet). */
+.sidebar {
+  display: none;
+  padding: 1.25rem;
+  position: sticky;
+  inset-block-start: calc(var(--header-h) + 1rem);
+  max-height: calc(100dvh - var(--header-h) - 2rem);
+  overflow-y: auto;
+  scrollbar-width: thin;
+
+  @media (min-width: 64rem) { display: block; }
+}
+
+.map-col {
+  height: calc(100dvh - var(--header-h) - var(--bottom-nav-h) - 9rem);
+  min-height: 26rem;
+
+  @media (min-width: 48rem) { height: calc(100dvh - var(--header-h) - 9rem); }
+}
+
+/* List + map side by side (≥ 1280px). In RTL the list is on the right, the map on the left — automatically. */
+.view-split .body {
+  @media (min-width: 80rem) {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    max-width: none;
+
+    .map-col {
+      position: sticky;
+      inset-block-start: calc(var(--header-h) + 1rem);
+      height: calc(100dvh - var(--header-h) - 2rem);
+    }
+  }
+}
+
+/* Map only: full width map */
+.view-map .body { padding-block-end: 0; }
+.view-map .map-col { @media (min-width: 48rem) { height: calc(100dvh - var(--header-h) - 8rem); } }

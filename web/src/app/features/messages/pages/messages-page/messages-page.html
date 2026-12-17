@@ -1,0 +1,16 @@
+<h1 class="visually-hidden">{{ 'messages.title' | transloco }}</h1>
+
+@if (chat.connectionState() === 'reconnecting') {
+  <div class="banner" role="status">
+    <re-icon name="cloud-off" [size]="16" /> {{ 'messages.connection.reconnecting' | transloco }}
+  </div>
+}
+
+<div class="chat card" [class.has-thread]="openId() !== null">
+  <section class="inbox" [attr.aria-label]="'messages.inbox.label' | transloco">
+    <re-conversation-list [activeId]="openId()" />
+  </section>
+  <section class="pane">
+    <router-outlet />
+  </section>
+</div>

@@ -1,0 +1,21 @@
+<section class="section">
+  <header class="head">
+    <h2>{{ 'home.governorates.title' | transloco }}</h2>
+    <p>{{ 'home.governorates.subtitle' | transloco }}</p>
+  </header>
+  <ul class="grid">
+    @for (g of reference.governorates(); track g.id; let i = $index) {
+      <li>
+        <a [routerLink]="'search' | localize" [queryParams]="{ governorateId: g.id }" class="tile" [class.wide]="i < 2">
+          <svg class="arch" viewBox="0 0 40 40" aria-hidden="true"><path d="M8 38V20a12 12 0 0 1 24 0v18" /></svg>
+          <span class="name">{{ g.name }}</span>
+          <re-icon name="chevron-right" [size]="16" class="go" />
+        </a>
+      </li>
+    } @empty {
+      @for (n of [1, 2, 3, 4, 5, 6, 7, 8]; track n) {
+        <li><span class="tile skeleton"></span></li>
+      }
+    }
+  </ul>
+</section>

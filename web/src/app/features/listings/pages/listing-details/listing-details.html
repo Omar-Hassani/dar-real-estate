@@ -1,0 +1,129 @@
+@switch (state().status) {
+  @case ('loading') {
+    <div class="container-page page" aria-busy="true">
+      <div class="layout">
+        <div class="main">
+          <div class="skeleton sk-gallery"></div>
+          <div class="skeleton sk-line w-70"></div>
+          <div class="skeleton sk-line w-40"></div>
+          <div class="sk-grid">
+            @for (i of [1, 2, 3, 4, 5, 6]; track i) { <div class="skeleton sk-fact"></div> }
+          </div>
+        </div>
+        <div class="aside"><div class="skeleton sk-panel"></div></div>
+      </div>
+    </div>
+  }
+
+  @case ('notFound') {
+    <re-not-found />
+  }
+
+  @case ('error') {
+    <div class="container-page page">
+      <re-empty-state icon="cloud-off" title="listing.loadError.title" text="listing.loadError.text">
+        <button type="button" class="retry" (click)="retry()">
+          <re-icon name="refresh" [size]="16" /> {{ 'common.retry' | transloco }}
+        </button>
+      </re-empty-state>
+    </div>
+  }
+
+  @case ('success') {
+    @if (listing(); as l) {
+      <article class="container-page page has-contact-bar" [attr.aria-labelledby]="'listing-title'">
+        <nav class="crumbs" [attr.aria-label]="'listing.breadcrumb' | transloco">
+          <ol>
+            @for (c of crumbs(); track $index; let last = $last) {
+              <li>
+                @if (c.link) {
+                  <a [routerLink]="c.link | localize" [queryParams]="c.query">{{ c.label }}</a>
+                } @else {
+                  <span aria-current="page" class="num">{{ c.label }}</span>
+                }
+                @if (!last) { <re-icon name="chevron-right" [size]="14" class="sep" /> }
+              </li>
+            }
+          </ol>
+        </nav>
+
+        @if (!isPublished()) {
+          <div class="status-banner" role="status">
+            <re-icon name="info" [size]="18" />
+            <span>{{ 'listing.statusBanner' | transloco: { status: ('enums.ListingStatus.' + l.status | transloco) } }}</span>
+          </div>
+        }
+
+        <div class="layout">
+          <div class="main">
+            <div class="gallery-wrap">
+              <re-image-gallery [media]="l.media" [alt]="title()" />
+              <div class="gallery-badges">
+                @if (l.isFeatured) { <span class="badge featured">{{ 'common.featured' | transloco }}</span> }
+                <span class="badge offer">{{ 'enums.OfferType.' + l.offerType | transloco }}</span>
+              </div>
+            </div>
+
+            <header class="head">
+              <div class="title-row">
+                <h1 id="listing-title" dir="auto">{{ title() }}</h1>
+                <div class="tools">
+                  <button type="button" class="tool" [class.active]="isFavorite()" (click)="toggleFavorite()"
+                          [attr.aria-pressed]="isFavorite()"
+                          [attr.aria-label]="(isFavorite() ? 'components.propertyCard.removeFavorite' : 'components.propertyCard.addFavorite') | transloco">
+                    <re-icon name="heart" [size]="18" />
+                  </button>
+                  <re-share-menu [path]="path()" [title]="title()" [iconOnly]="true" />
+                </div>
+              </div>
+
+              <p class="place"><re-icon name="map-pin" [size]="16" /> {{ place() }}</p>
+
+              <ul class="meta">
+                <li><re-icon name="hash" [size]="14" /> <span class="num">{{ 'listing.meta.reference' | transloco: { ref: l.referenceNumber } }}</span></li>
+                @if (l.publishedAt) {
+                  <li><re-icon name="clock" [size]="14" /> {{ 'listing.meta.published' | transloco: { time: (l.publishedAt | relativeTime) } }}</li>
+                }
+                <li><re-icon name="eye" [size]="14" /> <span class="num">{{ 'listing.meta.views' | transloco: { count: l.viewCount } }}</span></li>
+              </ul>
+            </header>
+
+            <div class="mobile-price">
+              <re-contact-panel [listing]="l" (report)="openReport()" />
+            </div>
+
+            <re-listing-facts [listing]="l" />
+            <re-listing-description [text]="l.description" />
+
+            @if (l.amenities.length) {
+              <re-listing-amenities [amenities]="l.amenities" />
+            }
+
+            @if (l.virtualTourUrl) {
+              <a [href]="l.virtualTourUrl" target="_blank" rel="noopener noreferrer" class="tour card">
+                <re-icon name="camera" [size]="20" />
+                <span>{{ 'listing.virtualTour' | transloco }}</span>
+                <re-icon name="external-link" [size]="16" />
+              </a>
+            }
+
+            <re-listing-location [listing]="l" />
+          </div>
+
+          <div class="aside">
+            <div class="sticky">
+              <re-contact-panel [listing]="l" (report)="openReport()" />
+            </div>
+          </div>
+        </div>
+
+        <re-similar-listings class="similar" [listings]="similar()" />
+      </article>
+
+      @if (!l.isOwner && isPublished()) {
+        <re-contact-bar [listing]="l" />
+      }
+      <re-report-dialog [(open)]="reportOpen" [target]="reportTarget()" />
+    }
+  }
+}

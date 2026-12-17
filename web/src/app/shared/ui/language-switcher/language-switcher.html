@@ -1,0 +1,7 @@
+<button type="button" class="switch" (click)="language.switchTo()"
+        [attr.lang]="language.other()" [attr.aria-label]="'language.label' | transloco">
+  <re-icon name="globe" [size]="18" />
+  @if (showLabel()) {
+    <span>{{ 'language.switchTo' | transloco }}</span>
+  }
+</button>

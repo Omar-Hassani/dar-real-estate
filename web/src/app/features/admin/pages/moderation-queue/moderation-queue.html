@@ -1,0 +1,96 @@
+<header class="page-head">
+  <div>
+    <h1>{{ 'admin.moderation.title' | transloco }}</h1>
+    @if (result(); as r) { <p class="tnum">{{ 'admin.moderation.waiting' | transloco: { count: r.totalCount } }}</p> }
+  </div>
+</header>
+
+<div class="toolbar">
+  <div class="chips" role="group" [attr.aria-label]="'admin.moderation.risk' | transloco">
+    @for (r of risks; track $index) {
+      <button type="button" class="chip" [class.on]="query().minRisk === r" [attr.aria-pressed]="query().minRisk === r" (click)="setRisk(r)">
+        {{ (r ? 'admin.moderation.riskFrom.' + r : 'admin.moderation.allRisks') | transloco }}
+      </button>
+    }
+  </div>
+  <button type="button" class="btn" (click)="toggleOrder()">
+    <re-icon name="arrow-up-down" [size]="15" /> {{ (query().newestFirst ? 'admin.moderation.newestFirst' : 'admin.moderation.oldestFirst') | transloco }}
+  </button>
+</div>
+
+@let r = result();
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">{{ 'admin.moderation.listing' | transloco }}</th>
+        <th scope="col">{{ 'admin.moderation.owner' | transloco }}</th>
+        <th scope="col">{{ 'admin.moderation.signals' | transloco }}</th>
+        <th scope="col">{{ 'admin.moderation.submitted' | transloco }}</th>
+        <th scope="col"><span class="visually-hidden">{{ 'admin.moderation.review' | transloco }}</span></th>
+      </tr>
+    </thead>
+    <tbody>
+      @if (r === undefined) {
+        @for (i of [1, 2, 3, 4]; track i) { <tr><td colspan="5"><div class="skeleton row-sk"></div></td></tr> }
+      } @else if (r === null) {
+        <tr class="empty-row"><td colspan="5">{{ 'admin.loadError' | transloco }}</td></tr>
+      } @else {
+        @for (item of rows(); track item.id) {
+          <tr class="clickable" (click)="open(item)">
+            <td>
+              <div class="listing">
+                @if (item.thumbnailUrl) {
+                  <img [ngSrc]="item.thumbnailUrl" width="96" height="72" alt="" />
+                } @else {
+                  <span class="no-photo"><re-icon name="image-off" [size]="18" /></span>
+                }
+                <span class="text">
+                  <b dir="auto">{{ item.title || ('admin.moderation.untitled' | transloco) }}</b>
+                  <span class="muted small">
+                    <span class="num">#{{ item.referenceNumber }}</span> · {{ item.propertyType }} · {{ 'enums.OfferType.' + item.offerType | transloco }} · {{ item.city }}
+                  </span>
+                  <span class="small num">{{ price(item) }}</span>
+                </span>
+              </div>
+            </td>
+            <td>
+              <span class="owner">{{ item.ownerName }} @if (item.ownerVerified) { <re-verified-badge [compact]="true" /> }</span>
+              @if (item.ownerRejectedCount > 0) {
+                <span class="pill warn">{{ 'admin.moderation.rejectedBefore' | transloco: { count: item.ownerRejectedCount } }}</span>
+              }
+            </td>
+            <td>
+              <div class="signals">
+                <!-- Not every listing has been scored yet (the API omits the level then) -->
+                @if (item.fraudRiskLevel) {
+                  <span class="pill" [class]="riskTone(item.fraudRiskLevel)">
+                    <re-icon name="shield" [size]="12" /> {{ 'admin.moderation.riskLevel.' + item.fraudRiskLevel | transloco }}
+                  </span>
+                }
+                @if (item.hasDuplicateImages) { <span class="pill bad"><re-icon name="images" [size]="12" /> {{ 'admin.moderation.duplicates' | transloco }}</span> }
+                <span class="pill"><re-icon name="camera" [size]="12" /> <span class="num">{{ item.photoCount }}</span></span>
+              </div>
+            </td>
+            <td class="nowrap muted small">{{ item.submittedAt | relativeTime }}</td>
+            <td>
+              <a [routerLink]="['admin', 'moderation', item.id] | localize" class="btn primary" (click)="$event.stopPropagation()">
+                {{ 'admin.moderation.review' | transloco }}
+              </a>
+            </td>
+          </tr>
+        } @empty {
+          <tr class="empty-row"><td colspan="5"><re-icon name="circle-check" [size]="20" /> {{ 'admin.moderation.empty' | transloco }}</td></tr>
+        }
+      }
+    </tbody>
+  </table>
+</div>
+
+@if (r && r.totalPages > 1) {
+  <nav class="pager" [attr.aria-label]="'admin.pager' | transloco">
+    <button type="button" class="btn" [disabled]="!r.hasPrevious" (click)="goPage(r.page - 1)">{{ 'common.previous' | transloco }}</button>
+    <span class="num">{{ 'common.page' | transloco: { page: r.page, total: r.totalPages } }}</span>
+    <button type="button" class="btn" [disabled]="!r.hasNext" (click)="goPage(r.page + 1)">{{ 'common.next' | transloco }}</button>
+  </nav>
+}

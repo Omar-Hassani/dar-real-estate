@@ -1,0 +1,5 @@
+@if (src(); as url) {
+  <img [ngSrc]="url" [width]="size()" [height]="size()" [alt]="name()" />
+} @else {
+  <span class="initials" aria-hidden="true">{{ initials() }}</span>
+}

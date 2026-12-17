@@ -1,0 +1,50 @@
+<div class="uploader">
+  @if (remaining() > 0) {
+    <label class="drop" [class.over]="dragOver()" [class.busy]="busy()"
+           (dragover)="$event.preventDefault(); dragOver.set(true)" (dragleave)="dragOver.set(false)" (drop)="onDrop($event)">
+      <input type="file" accept="image/*" multiple [disabled]="!!busy()" (change)="onFiles($any($event.target).files); $any($event.target).value = ''" />
+      @switch (busy()) {
+        @case ('compressing') {
+          <re-icon name="refresh" [size]="26" class="spin" />
+          <strong>{{ 'components.uploader.compressing' | transloco }}</strong>
+        }
+        @case ('uploading') {
+          <div class="bar" role="progressbar" [attr.aria-valuenow]="progress()" aria-valuemin="0" aria-valuemax="100">
+            <span [style.width.%]="progress()"></span>
+          </div>
+          <strong class="num">{{ 'components.uploader.uploading' | transloco: { percent: progress() } }}</strong>
+        }
+        @default {
+          <re-icon name="upload" [size]="28" />
+          <strong>{{ 'components.uploader.dropHere' | transloco }}</strong>
+          <span class="hint">{{ 'components.uploader.hint' | transloco: { max: maxImages() } }}</span>
+        }
+      }
+    </label>
+  }
+
+  @if (media().length) {
+    <p class="reorder-hint"><re-icon name="grip" [size]="15" /> {{ 'components.uploader.dragToReorder' | transloco }}</p>
+    <ul class="grid" cdkDropList cdkDropListOrientation="mixed" (cdkDropListDropped)="drop($event)">
+      @for (item of media(); track item.id) {
+        <li class="item" cdkDrag [class.primary]="item.isPrimary">
+          <img [src]="item.thumbnailUrl ?? item.url" alt="" loading="lazy" />
+          <span class="handle" cdkDragHandle [attr.aria-label]="'components.uploader.dragToReorder' | transloco"><re-icon name="grip" [size]="16" /></span>
+          @if (item.isPrimary) {
+            <span class="cover">{{ 'components.uploader.primary' | transloco }}</span>
+          }
+          <div class="actions">
+            @if (!item.isPrimary) {
+              <button type="button" (click)="setPrimary(item)" [attr.aria-label]="'components.uploader.setPrimary' | transloco" [attr.title]="'components.uploader.setPrimary' | transloco">
+                <re-icon name="star" [size]="16" />
+              </button>
+            }
+            <button type="button" class="danger" (click)="remove(item)" [attr.aria-label]="'components.uploader.remove' | transloco" [attr.title]="'components.uploader.remove' | transloco">
+              <re-icon name="trash" [size]="16" />
+            </button>
+          </div>
+        </li>
+      }
+    </ul>
+  }
+</div>

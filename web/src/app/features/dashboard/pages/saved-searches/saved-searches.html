@@ -1,0 +1,24 @@
+<header class="page-head">
+  <div>
+    <h1>{{ 'dashboard.savedSearches.title' | transloco }}</h1>
+    <p>{{ 'dashboard.savedSearches.subtitle' | transloco }}</p>
+  </div>
+</header>
+
+@let list = items();
+@if (list === null) {
+  <div class="list">
+    @for (i of [1, 2]; track i) { <div class="card skeleton box-sk"></div> }
+  </div>
+} @else if (list.length === 0) {
+  <re-empty-state icon="bookmark" [title]="failed() ? 'dashboard.savedSearches.errorTitle' : 'dashboard.savedSearches.emptyTitle'"
+                  [text]="failed() ? 'dashboard.savedSearches.errorText' : 'dashboard.savedSearches.emptyText'">
+    <a [routerLink]="'search' | localize" class="btn primary"><re-icon name="search" [size]="16" /> {{ 'dashboard.savedSearches.goSearch' | transloco }}</a>
+  </re-empty-state>
+} @else {
+  <div class="list">
+    @for (s of list; track s.id) {
+      <re-saved-search-card [search]="s" [busy]="busyId() === s.id" (update)="onUpdate(s, $event)" (remove)="onRemove(s)" />
+    }
+  </div>
+}

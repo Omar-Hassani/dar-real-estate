@@ -1,0 +1,26 @@
+<section class="block" aria-labelledby="profile-listings-title">
+  <h2 id="profile-listings-title">
+    {{ 'profiles.listings.title' | transloco }}
+    @if (items() !== null && total() > 0) { <span class="count tnum">({{ currency.number(total()) }})</span> }
+  </h2>
+
+  @let list = items();
+  @if (list === null) {
+    <div class="grid">
+      @for (p of placeholders; track p) { <re-skeleton-card /> }
+    </div>
+  } @else if (list.length === 0) {
+    <re-empty-state icon="home" [title]="failed() ? 'profiles.listings.errorTitle' : 'profiles.listings.emptyTitle'"
+                    [text]="failed() ? 'profiles.listings.errorText' : 'profiles.listings.emptyText'" />
+  } @else {
+    <div class="grid">
+      @for (item of list; track item.id) { <re-property-card [listing]="item" /> }
+    </div>
+
+    @if (hasNext()) {
+      <button type="button" class="more" (click)="loadMore()" [disabled]="loadingMore()">
+        {{ (loadingMore() ? 'common.loading' : 'profiles.listings.more') | transloco: { count: currency.number(remaining()) } }}
+      </button>
+    }
+  }
+</section>

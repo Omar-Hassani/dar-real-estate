@@ -1,0 +1,210 @@
+/* =====================================================================
+   Global styles — Tailwind v4 + brand tokens ("دار" identity).
+   Rule: only logical properties (ms/me/ps/pe/start/end, inline/block).
+   ===================================================================== */
+
+/* Cascade layers: PrimeNG styles sit between Tailwind base and utilities,
+   so utilities can always override component styles. */
+@layer theme, base, primeng, components, utilities;
+
+@import "tailwindcss";
+@plugin "tailwindcss-primeui";
+
+/* Fonts (self-hosted, unicode-range => browser downloads only what a page uses).
+   Arabic UI uses IBM Plex Sans Arabic, English UI uses Inter. */
+@import "@fontsource/ibm-plex-sans-arabic/arabic-400.css";
+@import "@fontsource/ibm-plex-sans-arabic/arabic-500.css";
+@import "@fontsource/ibm-plex-sans-arabic/arabic-700.css";
+@import "@fontsource/ibm-plex-sans-arabic/latin-400.css";
+@import "@fontsource/ibm-plex-sans-arabic/latin-700.css";
+@import "@fontsource/inter/latin-400.css";
+@import "@fontsource/inter/latin-500.css";
+@import "@fontsource/inter/latin-700.css";
+
+/* Dark mode is class-based (.app-dark on <html>) so SSR can render it from a cookie. */
+@custom-variant dark (&:where(.app-dark, .app-dark *));
+
+/* ---------- Brand tokens (light) ---------- */
+:root {
+  --bg: #faf8f4;            /* ياسمين الشام */
+  --surface: #ffffff;
+  --surface-2: #f3efe8;
+  --fg: #1c2124;            /* بازلت حوران */
+  --muted: #5f676b;
+  --line: #e6e1d8;
+  --primary: #0e6b63;       /* مياه العاصي */
+  --primary-hover: #0b5750;
+  --on-primary: #ffffff;
+  --primary-soft: #e8f3f1;
+  --accent: #c8793b;        /* نحاس الحميدية */
+  --accent-ink: #9a5520;
+  --accent-soft: #fbf0e5;
+  --on-accent: #1c2124;
+  --fav: #b23a55;
+  --on-fav: #ffffff;
+  --verified: #167a4e;
+  --warn: #b7791f;
+  --danger: #c2412d;
+  --skeleton: #ece7df;
+  --skeleton-hi: #f7f4ee;
+  --shadow-card: 0 1px 2px rgb(28 33 36 / 6%), 0 8px 24px rgb(28 33 36 / 6%);
+  --header-h: 4rem;
+  --bottom-nav-h: 4rem;
+  /* Chart series (validated: lightness band, chroma, CVD ΔE ≥ 8, contrast vs --surface) */
+  --chart-1: #008c7e;
+  --chart-2: #c26a28;
+  --chart-1-wash: rgb(0 140 126 / 0.1);
+  --chart-grid: #ece7de;
+  color-scheme: light;
+}
+
+/* ---------- Brand tokens (dark) ---------- */
+:root.app-dark {
+  --bg: #0f1517;
+  --surface: #172023;
+  --surface-2: #1e292d;
+  --fg: #eceae5;
+  --muted: #a5adb0;
+  --line: #2a3539;
+  --primary: #34a89a;
+  --primary-hover: #5cc2b5;
+  --on-primary: #0f1517;
+  --primary-soft: #16302e;
+  --accent: #e09a5e;
+  --accent-ink: #e9ae79;
+  --accent-soft: #33261b;
+  --on-accent: #0f1517;
+  --fav: #e06a84;
+  --on-fav: #0f1517;     /* white on this pink is 3.2:1 */
+  --verified: #3dbb86;
+  --warn: #e3b04b;
+  --danger: #ef6f57;
+  --skeleton: #1e292d;
+  --skeleton-hi: #26333a;
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 40%), 0 8px 24px rgb(0 0 0 / 25%);
+  --chart-1: #34a89a;
+  --chart-2: #cc7d40;
+  --chart-1-wash: rgb(52 168 154 / 0.12);
+  --chart-grid: #26333a;
+  color-scheme: dark;
+}
+
+/* Expose tokens as Tailwind colors: bg-surface, text-muted, border-line, bg-primary ... */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-brand: var(--primary);
+  --color-brand-hover: var(--primary-hover);
+  --color-on-brand: var(--on-primary);
+  --color-brand-soft: var(--primary-soft);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+  --color-on-accent: var(--on-accent);
+  --color-fav: var(--fav);
+  --color-verified: var(--verified);
+  --color-warn: var(--warn);
+  --color-danger: var(--danger);
+  --shadow-card: var(--shadow-card);
+}
+
+@theme {
+  --font-ar: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, sans-serif;
+  --font-en: "Inter", "Segoe UI", Roboto, sans-serif;
+  --radius-card: 14px;
+  --radius-ctl: 10px;
+  --breakpoint-xs: 26rem;
+}
+
+/* ---------- Base ---------- */
+@layer base {
+  /* Focused / scrolled-to elements never hide under the sticky header or the bottom bars (keyboard users). */
+  html { -webkit-text-size-adjust: 100%; scroll-padding-block: calc(var(--header-h) + 1rem) calc(var(--bottom-nav-h) + 5rem); }
+  html[lang="ar"] body { font-family: var(--font-ar); line-height: 1.7; }
+  html[lang="en"] body { font-family: var(--font-en); line-height: 1.55; }
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    min-height: 100dvh;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  h1, h2, h3 { text-wrap: balance; line-height: 1.3; }
+  :focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+  ::selection { background: var(--primary-soft); color: var(--fg); }
+  img { max-width: 100%; height: auto; }
+}
+
+/* ---------- Small shared utilities ---------- */
+@layer components {
+  /* Numbers, prices and phones keep LTR order inside Arabic text and align in columns. */
+  /* .num: a number run (prices, counts) kept left-to-right inside Arabic text. Use it on inline elements (bdi/span):
+     on a block it would also flip that block's own alignment and logical offsets. .tnum: aligned digits only. */
+  .num { font-variant-numeric: tabular-nums; unicode-bidi: isolate; direction: ltr; }
+  .tnum { font-variant-numeric: tabular-nums; }
+  /* Read by screen readers, not shown. */
+  .visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-card); }
+  .container-page {
+    width: 100%;
+    max-width: 80rem;
+    margin-inline: auto;
+    padding-inline: max(1rem, env(safe-area-inset-left, 0px));
+  }
+  /* Directional icons flip in RTL; meaning icons (phone, heart) do not. */
+  [dir="rtl"] .flip-rtl { transform: scaleX(-1); }
+
+  .skeleton {
+    background: linear-gradient(90deg, var(--skeleton) 25%, var(--skeleton-hi) 37%, var(--skeleton) 63%);
+    background-size: 400% 100%;
+    animation: skeleton-shimmer 1.4s ease infinite;
+    border-radius: 0.5rem;
+  }
+  @keyframes skeleton-shimmer { 0% { background-position: 100% 50%; } 100% { background-position: 0 50%; } }
+  @media (prefers-reduced-motion: reduce) { .skeleton { animation: none; } }
+
+  /* Space under content for the fixed mobile bottom nav. */
+  .pb-bottom-nav { padding-block-end: calc(var(--bottom-nav-h) + env(safe-area-inset-bottom, 0px)); }
+  @media (min-width: 48rem) { .pb-bottom-nav { padding-block-end: 0; } }
+}
+
+/* ---------- Map markers (created by Leaflet outside Angular, so styled globally) ---------- */
+@layer components {
+  .map-pill {
+    display: inline-block;
+    transform: translate(-50%, -100%);
+    white-space: nowrap;
+    padding: 0.25rem 0.5rem;
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--fg);
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow-card);
+    font: 700 0.75rem/1.2 var(--font-en);
+    font-variant-numeric: tabular-nums;
+    cursor: pointer;
+    transition: transform 0.12s ease, background 0.12s ease;
+  }
+  .map-pill:hover, .map-pill--active { background: var(--primary); color: var(--on-primary); border-color: var(--primary); }
+  .map-pill--active { transform: translate(-50%, -100%) scale(1.12); }
+  .map-pill--approx { border-style: dashed; }
+  .map-pin { position: relative; }
+  .map-pin__dot {
+    position: absolute; inset: 0;
+    background: var(--primary);
+    border: 3px solid #fff;
+    border-radius: 50% 50% 50% 0;
+    transform: rotate(-45deg);
+    box-shadow: var(--shadow-card);
+  }
+  .leaflet-container { font-family: inherit; background: var(--surface-2); }
+  .marker-cluster-small, .marker-cluster-medium, .marker-cluster-large { background: color-mix(in srgb, var(--primary) 25%, transparent); }
+  .marker-cluster-small div, .marker-cluster-medium div, .marker-cluster-large div { background: var(--primary); color: var(--on-primary); font: 700 0.75rem/30px var(--font-en); }
+}
+
+/* Toasts start below the sticky header, so they never cover the bell, the account menu or their panels. */
+.p-toast.p-toast-top-center { top: calc(var(--header-h) + 0.5rem) !important; }

@@ -1,0 +1,35 @@
+@use '../dash-page';
+
+.grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: 1fr;
+
+  @media (min-width: 40rem) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  @media (min-width: 80rem) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+.item {
+  position: relative;
+  min-width: 0;
+
+  &.unavailable re-property-card { opacity: 0.55; filter: grayscale(0.6); }
+}
+
+.flag {
+  position: absolute;
+  inset-block-start: 3rem;
+  inset-inline-start: 0.75rem;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.25rem 0.625rem;
+  border-radius: 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  pointer-events: none;
+
+  &.drop { background: var(--verified); color: #fff; }
+  &.gone { background: rgb(0 0 0 / 0.75); color: #fff; }
+}

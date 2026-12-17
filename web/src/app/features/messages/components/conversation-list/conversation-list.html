@@ -1,0 +1,80 @@
+<div class="tools">
+  <div class="filters" role="group" [attr.aria-label]="'messages.inbox.filters.label' | transloco">
+    @for (f of filters; track f) {
+      <button type="button" [class.on]="chat.filter() === f" [attr.aria-pressed]="chat.filter() === f" (click)="chat.setFilter(f)">
+        {{ 'messages.inbox.filters.' + f | transloco }}
+        @if (f === 'Unread' && chat.unread().conversations) { <span class="count num">{{ chat.unread().conversations }}</span> }
+      </button>
+    }
+  </div>
+  <label class="search">
+    <re-icon name="search" [size]="16" />
+    <span class="visually-hidden">{{ 'messages.inbox.search' | transloco }}</span>
+    <input type="search" [value]="chat.query()" (input)="onSearch($any($event.target).value)"
+           [placeholder]="'messages.inbox.search' | transloco" autocomplete="off" />
+  </label>
+</div>
+
+@let list = items();
+<div class="scroll">
+  @if (list === null) {
+    @if (chat.inboxFailed()) {
+      <div class="state">
+        <p>{{ 'messages.inbox.failed' | transloco }}</p>
+        <button type="button" class="link" (click)="chat.loadConversations()">{{ 'common.retry' | transloco }}</button>
+      </div>
+    } @else {
+      <ul class="list" aria-hidden="true">
+        @for (p of placeholders; track p) {
+          <li class="row skel"><span class="skeleton av"></span><span class="lines"><span class="skeleton l1"></span><span class="skeleton l2"></span></span></li>
+        }
+      </ul>
+    }
+  } @else if (list.length === 0) {
+    <re-empty-state icon="chat" [title]="'messages.inbox.empty.' + chat.filter()" [text]="'messages.inbox.emptyText.' + chat.filter()">
+      @if (chat.filter() === 'All' && !chat.query()) {
+        <a [routerLink]="'search' | localize" class="browse"><re-icon name="search" [size]="16" /> {{ 'messages.inbox.browse' | transloco }}</a>
+      }
+    </re-empty-state>
+  } @else {
+    <ul class="list">
+      @for (c of list; track c.id) {
+        @let last = c.lastMessage;
+        <li>
+          <a class="row" [routerLink]="['dashboard', 'messages', c.id] | localize" [class.active]="c.id === activeId()"
+             [class.unread]="c.unreadCount > 0" [attr.aria-current]="c.id === activeId() ? 'page' : null">
+            <re-avatar [src]="c.otherUser.avatarUrl" [name]="c.otherUser.name" [size]="44" />
+            <span class="lines">
+              <span class="top">
+                <b class="name" dir="auto">{{ c.otherUser.agencyName || c.otherUser.name }}</b>
+                @if (c.otherUser.isVerified) { <re-icon name="badge-check" [size]="14" class="verified" /> }
+                <time class="time tnum">{{ time(c) }}</time>
+              </span>
+              <span class="listing" dir="auto">{{ c.listing.title || ('#' + c.listing.referenceNumber) }}</span>
+              <span class="bottom">
+                @if (last && last.senderId === me()) {
+                  <span class="tick" role="img" [class.read]="last.state === 'Read'"
+                        [attr.aria-label]="'messages.thread.' + (last.state === 'Read' ? 'read' : last.state === 'Delivered' ? 'delivered' : 'sent') | transloco">
+                    <re-icon [name]="last.state === 'Sent' ? 'check' : 'check-check'" [size]="15" />
+                  </span>
+                }
+                @if (last?.type === 'Image') { <re-icon name="camera" [size]="14" class="kind" /> }
+                @if (last?.type === 'ListingShare') { <re-icon name="home" [size]="14" class="kind" /> }
+                <span class="preview" dir="auto">{{ preview(c) }}</span>
+                @if (c.isBlocked) { <span class="tag">{{ 'messages.inbox.blocked' | transloco }}</span> }
+                @if (c.unreadCount > 0) {
+                  <span class="badge num" [attr.aria-label]="'messages.inbox.unread' | transloco: { count: c.unreadCount }">{{ c.unreadCount }}</span>
+                }
+              </span>
+            </span>
+          </a>
+        </li>
+      }
+    </ul>
+    @if (chat.nextCursor()) {
+      <button type="button" class="more" (click)="chat.loadMoreConversations()" [disabled]="chat.loadingMore()">
+        {{ (chat.loadingMore() ? 'common.loading' : 'messages.inbox.loadMore') | transloco }}
+      </button>
+    }
+  }
+</div>

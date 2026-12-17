@@ -1,0 +1,14 @@
+<div class="group" [attr.role]="multiple() ? 'group' : 'radiogroup'" [attr.aria-label]="ariaLabel()">
+  @for (o of options(); track $index; let i = $index) {
+    <button type="button" class="chip" [class.on]="selected().has(o.value)" [disabled]="disabled()"
+            [attr.role]="multiple() ? null : 'radio'"
+            [attr.aria-checked]="multiple() ? null : selected().has(o.value)"
+            [attr.aria-pressed]="multiple() ? selected().has(o.value) : null"
+            (click)="toggle(o)" (keydown)="onKeydown($event, i)">
+      @if (o.icon) { <re-icon [name]="o.icon" [size]="variant() === 'cards' ? 24 : 16" /> }
+      <span class="label">{{ o.label }}</span>
+      @if (o.hint) { <small class="hint">{{ o.hint }}</small> }
+      @if (multiple() && selected().has(o.value)) { <re-icon name="check" [size]="14" class="tick" /> }
+    </button>
+  }
+</div>

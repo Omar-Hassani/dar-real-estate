@@ -1,0 +1,138 @@
+<header class="page-head">
+  <div>
+    <h1>{{ 'admin.users.title' | transloco }}</h1>
+    @if (result(); as r) { <p class="tnum">{{ 'admin.users.count' | transloco: { count: r.totalCount } }}</p> }
+  </div>
+</header>
+
+<div class="toolbar">
+  <label class="search">
+    <input pInputText type="search" [formControl]="search" [placeholder]="'admin.users.search' | transloco" [attr.aria-label]="'admin.users.search' | transloco" />
+  </label>
+  <div class="chips" role="group" [attr.aria-label]="'admin.users.type' | transloco">
+    @for (t of types; track $index) {
+      <button type="button" class="chip" [class.on]="query().accountType === t" [attr.aria-pressed]="query().accountType === t" (click)="setType(t)">
+        {{ (t ? 'enums.AccountType.' + t : 'common.any') | transloco }}
+      </button>
+    }
+    <button type="button" class="chip" [class.on]="query().banned" [attr.aria-pressed]="!!query().banned" (click)="toggleBanned()">
+      <re-icon name="lock" [size]="13" /> {{ 'admin.users.bannedOnly' | transloco }}
+    </button>
+  </div>
+</div>
+
+@let r = result();
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">{{ 'admin.users.user' | transloco }}</th>
+        <th scope="col">{{ 'admin.users.type' | transloco }}</th>
+        <th scope="col">{{ 'admin.users.listings' | transloco }}</th>
+        <th scope="col">{{ 'admin.users.joined' | transloco }}</th>
+        <th scope="col">{{ 'admin.users.lastLogin' | transloco }}</th>
+        <th scope="col">{{ 'admin.users.state' | transloco }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      @if (r === undefined) {
+        @for (i of [1, 2, 3]; track i) { <tr><td colspan="6"><div class="skeleton row-sk"></div></td></tr> }
+      } @else if (r === null) {
+        <tr class="empty-row"><td colspan="6">{{ 'admin.loadError' | transloco }}</td></tr>
+      } @else {
+        @for (u of r.items; track u.id) {
+          <tr class="clickable" tabindex="0" (click)="open(u)" (keydown.enter)="open(u)">
+            <td>
+              <b dir="auto">{{ u.fullName }}</b>
+              <span class="block small muted">
+                @if (u.phoneNumber) { <bdi class="num" dir="ltr">{{ phone(u.phoneNumber) }}</bdi> }
+                @if (u.email) { · <span dir="ltr">{{ u.email }}</span> }
+              </span>
+            </td>
+            <td class="small">
+              {{ 'enums.AccountType.' + u.accountType | transloco }}
+              @if (u.verificationStatus === 'Verified') { <span class="pill good">{{ 'common.verified' | transloco }}</span> }
+            </td>
+            <td class="tnum">{{ u.listingsCount }}</td>
+            <td class="small muted nowrap">{{ u.createdAt | relativeTime }}</td>
+            <td class="small muted nowrap">{{ u.lastLoginAt ? (u.lastLoginAt | relativeTime) : '—' }}</td>
+            <td>
+              @if (u.isDeleted) { <span class="pill">{{ 'admin.users.deleted' | transloco }}</span> }
+              @else if (u.isBanned) { <span class="pill bad"><re-icon name="lock" [size]="12" /> {{ 'admin.users.bannedPill' | transloco }}</span> }
+              @else { <span class="pill good">{{ 'admin.users.active' | transloco }}</span> }
+            </td>
+          </tr>
+        } @empty {
+          <tr class="empty-row"><td colspan="6">{{ 'admin.users.empty' | transloco }}</td></tr>
+        }
+      }
+    </tbody>
+  </table>
+</div>
+
+@if (r && r.totalPages > 1) {
+  <nav class="pager" [attr.aria-label]="'admin.pager' | transloco">
+    <button type="button" class="btn" [disabled]="!r.hasPrevious" (click)="goPage(r.page - 1)">{{ 'common.previous' | transloco }}</button>
+    <span class="num">{{ 'common.page' | transloco: { page: r.page, total: r.totalPages } }}</span>
+    <button type="button" class="btn" [disabled]="!r.hasNext" (click)="goPage(r.page + 1)">{{ 'common.next' | transloco }}</button>
+  </nav>
+}
+
+<p-drawer [visible]="drawerOpen()" (visibleChange)="drawerOpen.set($event)" [position]="language.isRtl() ? 'left' : 'right'"
+          [header]="'admin.users.details' | transloco" styleClass="admin-drawer">
+  @if (selected(); as d) {
+    <div class="details">
+      <div>
+        <h2 dir="auto">{{ d.user.fullName }}</h2>
+        <p class="muted small">
+          @if (d.user.phoneNumber) { <bdi class="num" dir="ltr">{{ phone(d.user.phoneNumber) }}</bdi> }
+          @if (d.user.email) { · <span dir="ltr">{{ d.user.email }}</span> }
+        </p>
+        @if (d.user.isBanned) {
+          <p class="banner bad">
+            <re-icon name="lock" [size]="15" />
+            {{ d.user.bannedUntil ? ('admin.users.bannedUntil' | transloco: { time: (d.user.bannedUntil | relativeTime) }) : ('admin.users.bannedForever' | transloco) }}
+          </p>
+        }
+      </div>
+
+      <dl>
+        <div><dt>{{ 'admin.users.type' | transloco }}</dt><dd>{{ 'enums.AccountType.' + d.user.accountType | transloco }}</dd></div>
+        @if (d.agencyName) { <div><dt>{{ 'admin.users.agency' | transloco }}</dt><dd>{{ d.agencyName }}</dd></div> }
+        <div><dt>{{ 'admin.users.published' | transloco }}</dt><dd><bdi class="num">{{ d.publishedListings }} / {{ d.user.listingsCount }}</bdi></dd></div>
+        <div><dt>{{ 'admin.users.reportsAgainst' | transloco }}</dt><dd [class.warn-text]="d.reportsAgainst > 0"><bdi class="num">{{ d.reportsAgainst }}</bdi></dd></div>
+        @if (d.countryOfResidence) { <div><dt>{{ 'admin.users.country' | transloco }}</dt><dd>{{ d.countryOfResidence }}</dd></div> }
+        <div><dt>{{ 'admin.users.joined' | transloco }}</dt><dd>{{ d.user.createdAt | relativeTime }}</dd></div>
+      </dl>
+
+      <section>
+        <h3>{{ 'admin.users.roles' | transloco }}</h3>
+        <div class="chips" role="group" [attr.aria-label]="'admin.users.roles' | transloco">
+          @for (role of roles; track role) {
+            <button type="button" class="chip" [class.on]="draftRoles().has(role)" [attr.aria-pressed]="draftRoles().has(role)"
+                    [disabled]="isSelf() && role === 'Admin'" (click)="toggleRole(role)">
+              {{ 'admin.users.role.' + role | transloco }}
+            </button>
+          }
+        </div>
+        <p class="small muted">{{ 'admin.users.rolesHelp' | transloco }}</p>
+        <button type="button" class="btn primary" (click)="saveRoles()" [disabled]="!rolesChanged() || busy()">{{ 'admin.users.saveRoles' | transloco }}</button>
+      </section>
+
+      @if (!isSelf() && !d.user.isDeleted) {
+        <div class="decide">
+          @if (d.user.isBanned) {
+            <button type="button" class="btn ok" (click)="unban()" [disabled]="busy()"><re-icon name="key" [size]="16" /> {{ 'admin.users.unban' | transloco }}</button>
+          } @else {
+            <button type="button" class="btn danger" (click)="banOpen.set(true)" [disabled]="busy()"><re-icon name="lock" [size]="16" /> {{ 'admin.users.ban' | transloco }}</button>
+          }
+        </div>
+      }
+    </div>
+  } @else {
+    <div class="skeleton drawer-sk"></div>
+  }
+</p-drawer>
+
+<re-reason-dialog [(open)]="banOpen" title="admin.users.banTitle" hint="admin.users.banHint" confirmLabel="admin.users.ban"
+                  [withUntil]="true" [maxLength]="500" [busy]="busy()" (confirmed)="ban($event)" />

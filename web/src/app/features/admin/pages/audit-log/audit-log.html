@@ -1,0 +1,99 @@
+<header class="page-head">
+  <div>
+    <h1>{{ 'admin.audit.title' | transloco }}</h1>
+    <p>{{ 'admin.audit.subtitle' | transloco }}</p>
+  </div>
+</header>
+
+<div class="toolbar">
+  <p-select [options]="entities()" [ngModel]="query().entityName" (ngModelChange)="setEntity($event)" [showClear]="true"
+            [placeholder]="'admin.audit.allEntities' | transloco" [ariaLabel]="'admin.audit.entity' | transloco" styleClass="entity-select" appendTo="body" />
+  <div class="chips" role="group" [attr.aria-label]="'admin.audit.action' | transloco">
+    <button type="button" class="chip" [class.on]="query().action === null" (click)="setAction(null)">{{ 'common.any' | transloco }}</button>
+    @for (a of actions; track a) {
+      <button type="button" class="chip" [class.on]="query().action === a" [attr.aria-pressed]="query().action === a" (click)="setAction(a)">
+        {{ 'admin.audit.actions.' + a | transloco }}
+      </button>
+    }
+  </div>
+  <label class="search">
+    <input pInputText [formControl]="entityIdControl" dir="ltr" [placeholder]="'admin.audit.entityId' | transloco" [attr.aria-label]="'admin.audit.entityId' | transloco" />
+  </label>
+</div>
+
+@let r = result();
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">{{ 'admin.audit.when' | transloco }}</th>
+        <th scope="col">{{ 'admin.audit.who' | transloco }}</th>
+        <th scope="col">{{ 'admin.audit.action' | transloco }}</th>
+        <th scope="col">{{ 'admin.audit.what' | transloco }}</th>
+        <th scope="col">{{ 'admin.audit.changed' | transloco }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      @if (r === undefined) {
+        @for (i of [1, 2, 3, 4]; track i) { <tr><td colspan="5"><div class="skeleton row-sk"></div></td></tr> }
+      } @else if (r === null) {
+        <tr class="empty-row"><td colspan="5">{{ 'admin.loadError' | transloco }}</td></tr>
+      } @else {
+        @for (log of r.items; track log.id) {
+          <tr class="clickable" (click)="toggle(log.id)">
+            <td class="small nowrap"><bdi>{{ when(log.timestamp) }}</bdi></td>
+            <td class="small">{{ log.userName ?? ('admin.audit.system' | transloco) }}</td>
+            <td><span class="pill" [class]="tone(log.action)">{{ 'admin.audit.actions.' + log.action | transloco }}</span></td>
+            <td class="small"><b>{{ log.entityName }}</b> <span class="block muted mono" dir="ltr">{{ log.entityId }}</span></td>
+            <td class="small muted">
+              <span class="cols" dir="ltr">{{ log.changedColumns.join(', ') || '—' }}</span>
+              <!-- The row is clickable for the mouse; this button is the keyboard / screen-reader control -->
+              <button type="button" class="expand" (click)="$event.stopPropagation(); toggle(log.id)"
+                      [attr.aria-expanded]="expanded() === log.id" [attr.aria-controls]="'audit-diff-' + log.id"
+                      [attr.aria-label]="'admin.audit.details' | transloco">
+                <re-icon name="chevron-down" [size]="14" class="chev" [class.open]="expanded() === log.id" />
+              </button>
+            </td>
+          </tr>
+          @if (expanded() === log.id) {
+            <tr class="diff-row" [id]="'audit-diff-' + log.id">
+              <td colspan="5">
+                <table class="diff">
+                  <thead>
+                    <tr>
+                      <th scope="col">{{ 'admin.audit.field' | transloco }}</th>
+                      <th scope="col">{{ 'admin.audit.before' | transloco }}</th>
+                      <th scope="col">{{ 'admin.audit.after' | transloco }}</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    @for (d of diff(log); track d.column) {
+                      <tr>
+                        <th scope="row" class="mono" dir="ltr">{{ d.column }}</th>
+                        <td class="mono before" dir="auto">{{ d.before }}</td>
+                        <td class="mono after" dir="auto">{{ d.after }}</td>
+                      </tr>
+                    } @empty {
+                      <tr><td colspan="3" class="muted">{{ 'admin.audit.noValues' | transloco }}</td></tr>
+                    }
+                  </tbody>
+                </table>
+                @if (log.ipAddress) { <p class="small muted">IP: <span dir="ltr">{{ log.ipAddress }}</span></p> }
+              </td>
+            </tr>
+          }
+        } @empty {
+          <tr class="empty-row"><td colspan="5">{{ 'admin.audit.empty' | transloco }}</td></tr>
+        }
+      }
+    </tbody>
+  </table>
+</div>
+
+@if (r && r.totalPages > 1) {
+  <nav class="pager" [attr.aria-label]="'admin.pager' | transloco">
+    <button type="button" class="btn" [disabled]="!r.hasPrevious" (click)="goPage(r.page - 1)">{{ 'common.previous' | transloco }}</button>
+    <span class="num">{{ 'common.page' | transloco: { page: r.page, total: r.totalPages } }}</span>
+    <button type="button" class="btn" [disabled]="!r.hasNext" (click)="goPage(r.page + 1)">{{ 'common.next' | transloco }}</button>
+  </nav>
+}

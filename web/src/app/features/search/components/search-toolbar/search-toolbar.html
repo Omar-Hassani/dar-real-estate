@@ -1,0 +1,43 @@
+<div class="toolbar">
+  <div class="heading">
+    <h1>{{ title() }}</h1>
+    <p class="count tnum" aria-live="polite">
+      @if (store.isLoading()) {
+        <span class="skeleton count-sk"></span>
+      } @else {
+        {{ 'search.resultsCount' | transloco: { count: currency.number(store.totalCount()) } }}
+      }
+    </p>
+  </div>
+
+  <div class="actions">
+    <button type="button" class="btn filters" [class.in-sidebar]="filtersInSidebar()" (click)="openFilters.emit()">
+      <re-icon name="sliders" [size]="17" />
+      <span>{{ 'search.filtersButton' | transloco }}</span>
+      @if (store.activeFilterCount() > 0) {
+        <span class="badge num">{{ store.activeFilterCount() }}</span>
+      }
+    </button>
+
+    <p-select [options]="sorts()" [ngModel]="store.filters().sort ?? 'Newest'" (ngModelChange)="store.setSort($event)"
+              [ariaLabel]="'search.sort' | transloco" appendTo="body" styleClass="sort">
+      <ng-template #selectedItem let-s><span class="sort-label"><re-icon name="arrow-up-down" [size]="15" /> {{ 'enums.ListingSort.' + s | transloco }}</span></ng-template>
+      <ng-template #item let-s>{{ 'enums.ListingSort.' + s | transloco }}</ng-template>
+    </p-select>
+
+    <div class="views" role="radiogroup" [attr.aria-label]="'search.view.label' | transloco">
+      @for (v of views; track v.value) {
+        <button type="button" role="radio" [class.desktop-only]="v.desktopOnly" [class.on]="store.view() === v.value"
+                [attr.aria-checked]="store.view() === v.value" [attr.title]="'search.view.' + v.value | transloco"
+                [attr.aria-label]="'search.view.' + v.value | transloco" (click)="store.setView(v.value)">
+          <re-icon [name]="v.icon" [size]="18" />
+        </button>
+      }
+    </div>
+
+    <button type="button" class="btn save" (click)="saveSearch.emit()">
+      <re-icon name="bookmark" [size]="17" />
+      <span class="save-label">{{ 'search.saveSearch' | transloco }}</span>
+    </button>
+  </div>
+</div>

@@ -1,0 +1,8 @@
+<span class="badge" [class.compact]="compact()" [attr.title]="'components.verified.' + kind() | transloco">
+  <re-icon name="badge-check" [size]="compact() ? 16 : 14" />
+  @if (!compact()) {
+    <span>{{ 'components.verified.' + kind() | transloco }}</span>
+  } @else {
+    <span class="sr-only">{{ 'components.verified.' + kind() | transloco }}</span>
+  }
+</span>

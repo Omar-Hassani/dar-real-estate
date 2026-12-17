@@ -1,0 +1,25 @@
+<nav class="bottom-nav md:hidden" [attr.aria-label]="'nav.menu' | transloco">
+  @for (item of start; track item.path) {
+    <a [routerLink]="item.path | localize" routerLinkActive="on" [routerLinkActiveOptions]="{ exact: !!item.exact }">
+      <re-icon [name]="item.icon" [size]="22" />
+      <span>{{ item.label | transloco }}</span>
+    </a>
+  }
+
+  <a [routerLink]="'add-listing' | localize" class="fab-wrap" routerLinkActive="on">
+    <span class="fab"><re-icon name="plus" [size]="24" /></span>
+    <span>{{ 'nav.add' | transloco }}</span>
+  </a>
+
+  @for (item of end(); track item.path) {
+    <a [routerLink]="item.path | localize" routerLinkActive="on">
+      <span class="icon-wrap">
+        <re-icon [name]="item.icon" [size]="22" />
+        @if (item.icon === 'heart' && favorites.count() > 0) {
+          <span class="dot" aria-hidden="true"></span>
+        }
+      </span>
+      <span>{{ item.label | transloco }}</span>
+    </a>
+  }
+</nav>

@@ -1,0 +1,18 @@
+@if (formatted(); as f) {
+  <div class="price" [class]="'size-' + size()">
+    <span class="main">
+      <bdi class="num">{{ f.primary }}</bdi>
+      @if (isRent()) {
+        <small class="period">{{ 'enums.RentPeriodPer.' + rentPeriod() | transloco }}</small>
+      }
+      @if (negotiable()) {
+        <small class="tag">· {{ 'common.negotiable' | transloco }}</small>
+      }
+    </span>
+    @if (showSecondary() && f.secondary) {
+      <bdi class="alt num">{{ f.secondary }}</bdi>
+    }
+  </div>
+} @else {
+  <span class="on-request">{{ 'components.price.onRequest' | transloco }}</span>
+}

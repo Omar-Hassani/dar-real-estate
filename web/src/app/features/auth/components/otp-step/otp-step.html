@@ -1,0 +1,27 @@
+<div class="otp">
+  <div class="head">
+    <span class="icon"><re-icon name="shield-check" [size]="26" /></span>
+    <h2>{{ 'auth.codeTitle' | transloco }}</h2>
+    <p>{{ 'auth.codeSentTo' | transloco: { phone: '' } }}<bdi class="num phone">{{ displayPhone() }}</bdi></p>
+    <button type="button" class="link" (click)="changePhone.emit()">{{ 'auth.changePhone' | transloco }}</button>
+  </div>
+
+  <!-- Codes are always typed left-to-right, even on Arabic pages -->
+  <div class="code" dir="ltr">
+    <p-inputotp [ngModel]="code()" (ngModelChange)="onCode($event)" [length]="6" [integerOnly]="true" [autofocus]="true"
+                [invalid]="!!error()" [disabled]="loading()" styleClass="otp-input" />
+  </div>
+  @if (error(); as e) {
+    <p class="err" role="alert">{{ e }}</p>
+  }
+
+  <p-button [label]="'auth.verify' | transloco" [loading]="loading()" [disabled]="code().length !== 6" (onClick)="verify()" styleClass="w-full" size="large" />
+
+  <div class="resend">
+    @if (secondsLeft() > 0) {
+      <span class="num">{{ 'auth.resendIn' | transloco: { seconds: secondsLeft() } }}</span>
+    } @else {
+      <button type="button" class="link" (click)="resend()">{{ 'auth.resend' | transloco }}</button>
+    }
+  </div>
+</div>

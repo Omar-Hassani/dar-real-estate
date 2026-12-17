@@ -1,0 +1,32 @@
+<div class="loc" [class.row]="layout() === 'row'">
+  <label class="field">
+    <span class="label">{{ 'components.location.governorate' | transloco }}</span>
+    <p-select [options]="governorates()" optionLabel="name" optionValue="id"
+              [ngModel]="value().governorateId" (ngModelChange)="setGovernorate($event)" (onBlur)="onTouched()"
+              [placeholder]="'components.location.selectGovernorate' | transloco" [showClear]="allowClear()"
+              [filter]="true" filterBy="name" [disabled]="disabled()" [invalid]="invalid() && !value().governorateId"
+              appendTo="body" styleClass="w-full" />
+  </label>
+
+  <label class="field">
+    <span class="label">{{ 'components.location.city' | transloco }}</span>
+    <p-select [options]="cities()" optionLabel="name" optionValue="id"
+              [ngModel]="value().cityId" (ngModelChange)="setCity($event)" (onBlur)="onTouched()"
+              [placeholder]="'components.location.selectCity' | transloco" [showClear]="allowClear()"
+              [filter]="cities().length > 8" filterBy="name" [disabled]="disabled() || !value().governorateId"
+              [invalid]="invalid() && !!value().governorateId && !value().cityId"
+              appendTo="body" styleClass="w-full" />
+  </label>
+
+  @if (showNeighborhood()) {
+    <label class="field">
+      <span class="label">{{ 'components.location.neighborhood' | transloco }}</span>
+      <p-select [options]="neighborhoods()" optionLabel="name" optionValue="id"
+                [ngModel]="value().neighborhoodId" (ngModelChange)="setNeighborhood($event)" (onBlur)="onTouched()"
+                [placeholder]="(neighborhoods().length ? 'components.location.selectNeighborhood' : 'components.location.allNeighborhoods') | transloco"
+                [showClear]="true" [filter]="neighborhoods().length > 8" filterBy="name"
+                [disabled]="disabled() || !value().cityId || neighborhoods().length === 0"
+                appendTo="body" styleClass="w-full" />
+    </label>
+  }
+</div>

@@ -1,0 +1,33 @@
+<header class="step-head">
+  <h2>{{ 'editor.basics.title' | transloco }}</h2>
+  <p>{{ 'editor.basics.subtitle' | transloco }}</p>
+</header>
+
+<section class="card section" [formGroup]="group">
+  <div class="field">
+    <span class="label" id="offer-label">{{ 'editor.basics.offerType' | transloco }}</span>
+    <re-choice-chips formControlName="offerType" [options]="offers()" [ariaLabel]="'editor.basics.offerType' | transloco"
+                     [invalid]="group.controls.offerType.touched && group.controls.offerType.invalid" />
+    <re-field-error [control]="group.controls.offerType" />
+  </div>
+
+  @if (editor.isRent()) {
+    <div class="field">
+      <span class="label">{{ 'editor.basics.rentPeriod' | transloco }}</span>
+      <re-choice-chips formControlName="rentPeriod" [options]="periods()" [ariaLabel]="'editor.basics.rentPeriod' | transloco" />
+      <re-field-error [control]="group.controls.rentPeriod" [serverError]="editor.serverErrors()['rentPeriod']" />
+    </div>
+  }
+</section>
+
+<section class="card section" [formGroup]="group">
+  <h3>{{ 'editor.basics.propertyType' | transloco }}</h3>
+  @if (types().length) {
+    <re-choice-chips formControlName="propertyTypeId" variant="cards" [options]="types()"
+                     [ariaLabel]="'editor.basics.propertyType' | transloco"
+                     [invalid]="group.controls.propertyTypeId.touched && group.controls.propertyTypeId.invalid" />
+  } @else {
+    <div class="skeleton types-sk"></div>
+  }
+  <re-field-error [control]="group.controls.propertyTypeId" />
+</section>

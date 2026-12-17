@@ -1,0 +1,41 @@
+<header class="step-head">
+  <h2>{{ 'editor.review.title' | transloco }}</h2>
+  <p>{{ 'editor.review.subtitle' | transloco }}</p>
+</header>
+
+<section class="card section checklist" aria-labelledby="checklist-title">
+  <h3 id="checklist-title">{{ 'editor.review.checklist' | transloco }}</h3>
+  <ul>
+    @for (c of checks(); track c.key) {
+      <li [class.ok]="c.ok" [class.missing]="!c.ok && c.required">
+        <re-icon [name]="c.ok ? 'circle-check' : (c.required ? 'alert' : 'info')" [size]="17" />
+        <span>{{ 'editor.review.checks.' + c.key | transloco: (c.params ?? {}) }}</span>
+        @if (!c.required) { <small>{{ 'editor.review.recommended' | transloco }}</small> }
+      </li>
+    }
+  </ul>
+</section>
+
+<div class="summary">
+  @if (cover(); as src) {
+    <img class="cover" [ngSrc]="src" width="480" height="360" [alt]="'editor.review.cover' | transloco" />
+  }
+  @for (b of blocks(); track b.step) {
+    <section class="card section block" [class.invalid]="!b.valid">
+      <div class="block-head">
+        <h3>
+          @if (!b.valid) { <re-icon name="alert" [size]="16" class="warn" /> }
+          {{ b.title }}
+        </h3>
+        <button type="button" class="edit" (click)="edit.emit(b.step)">
+          <re-icon name="pencil" [size]="14" /> {{ 'common.edit' | transloco }}
+        </button>
+      </div>
+      <dl>
+        @for (r of b.rows; track r.label) {
+          <div class="row-item"><dt>{{ r.label }}</dt><dd class="tnum" dir="auto">{{ r.value }}</dd></div>
+        }
+      </dl>
+    </section>
+  }
+</div>

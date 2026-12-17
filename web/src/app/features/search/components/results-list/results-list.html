@@ -1,0 +1,40 @@
+@switch (store.status()) {
+  @case ('error') {
+    <re-empty-state icon="alert" title="search.error" [text]="null" />
+  }
+  @default {
+    @if (store.isLoading() || store.status() === 'idle') {
+      <div class="grid" [class.list]="layout() === 'list'" [class.compact]="compact()">
+        @for (p of placeholders; track p) { <re-skeleton-card [layout]="layout()" /> }
+      </div>
+    } @else if (store.isEmpty()) {
+      <re-empty-state icon="search" title="search.empty.title" text="search.empty.text">
+        @if (store.activeFilterCount() > 0 || store.hasBounds()) {
+          <button type="button" class="btn ghost" (click)="store.clearFilters()">{{ 'search.empty.clear' | transloco }}</button>
+        }
+        <button type="button" class="btn primary" (click)="saveSearch.emit()">{{ 'search.empty.save' | transloco }}</button>
+      </re-empty-state>
+    } @else {
+      <div class="grid" [class.list]="layout() === 'list'" [class.compact]="compact()">
+        @for (item of store.items(); track item.id; let i = $index) {
+          <re-property-card [attr.data-id]="item.id" [listing]="item" [layout]="layout()" [priority]="i < 2"
+                            [active]="store.hoveredId() === item.id || store.selectedId() === item.id"
+                            (hovered)="store.hover($event)" />
+        }
+        @if (store.status() === 'loadingMore') {
+          @for (p of placeholders.slice(0, 2); track p) { <re-skeleton-card [layout]="layout()" /> }
+        }
+      </div>
+
+      @if (store.hasMore()) {
+        <div class="more" reInfiniteScroll [reInfiniteScrollDisabled]="store.status() !== 'success'" (reachedEnd)="store.loadMore()">
+          <a [routerLink]="[]" [queryParams]="nextPageParams()" rel="next" class="btn ghost" (click)="$event.preventDefault(); store.loadMore()">
+            {{ 'search.loadMore' | transloco }}
+          </a>
+        </div>
+      } @else if (store.items().length > 8) {
+        <p class="end">{{ 'search.endOfResults' | transloco }}</p>
+      }
+    }
+  }
+}

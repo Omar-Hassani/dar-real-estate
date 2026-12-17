@@ -1,0 +1,92 @@
+{
+  "$schema": "./node_modules/@angular/service-worker/config/schema.json",
+  "index": "/index.csr.html",
+  "assetGroups": [
+    {
+      "name": "app",
+      "installMode": "prefetch",
+      "resources": {
+        "files": [
+          "/favicon.ico",
+          "/index.csr.html",
+          "/manifest.webmanifest",
+          "/*.css",
+          "/*.js",
+          "/icons/logo.svg"
+        ]
+      }
+    },
+    {
+      "name": "assets",
+      "installMode": "lazy",
+      "updateMode": "prefetch",
+      "resources": {
+        "files": [
+          "/icons/**",
+          "/media/**",
+          "/*.(svg|cur|jpg|jpeg|png|apng|webp|avif|gif|otf|ttf|woff|woff2)"
+        ]
+      }
+    }
+  ],
+  "dataGroups": [
+    {
+      "name": "reference-data",
+      "urls": [
+        "/api/v1/lookups",
+        "/api/v1/locations/**"
+      ],
+      "cacheConfig": {
+        "strategy": "performance",
+        "maxSize": 100,
+        "maxAge": "1d"
+      }
+    },
+    {
+      "name": "exchange-rate",
+      "urls": [
+        "/api/v1/exchange-rates/current"
+      ],
+      "cacheConfig": {
+        "strategy": "freshness",
+        "maxSize": 1,
+        "maxAge": "1d",
+        "timeout": "4s"
+      }
+    },
+    {
+      "name": "listing-photos",
+      "urls": [
+        "/uploads/listings/**"
+      ],
+      "cacheConfig": {
+        "strategy": "performance",
+        "maxSize": 300,
+        "maxAge": "14d"
+      }
+    },
+    {
+      "name": "public-listings",
+      "urls": [
+        "/api/v1/listings/*",
+        "/api/v1/listings/slug/**",
+        "/api/v1/favorites"
+      ],
+      "cacheConfig": {
+        "strategy": "freshness",
+        "maxSize": 80,
+        "maxAge": "3d",
+        "timeout": "5s"
+      }
+    }
+  ],
+  "navigationUrls": [
+    "/**",
+    "!/api/**",
+    "!/uploads/**",
+    "!/hubs/**",
+    "!/hangfire",
+    "!/hangfire/**",
+    "!/**/*.*"
+  ]
+}

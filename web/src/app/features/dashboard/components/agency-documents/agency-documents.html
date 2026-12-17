@@ -1,0 +1,27 @@
+<div class="docs">
+  <div class="upload">
+    <div class="field">
+      <label class="label" for="docType">{{ 'dashboard.agency.docTypeLabel' | transloco }}</label>
+      <p-select inputId="docType" [options]="types()" optionLabel="label" optionValue="value" [ngModel]="type()" (ngModelChange)="type.set($event)"
+                styleClass="w-full" appendTo="body" />
+    </div>
+    <label class="btn primary" [class.disabled]="uploading()">
+      <re-icon name="upload" [size]="16" /> {{ (uploading() ? 'common.loading' : 'dashboard.agency.chooseFile') | transloco }}
+      <input #file type="file" accept=".pdf,image/jpeg,image/png" class="visually-hidden" [disabled]="uploading()" (change)="onFile(file)" />
+    </label>
+  </div>
+  <p class="help">{{ 'dashboard.agency.docHelp' | transloco: { max: maxMb } }}</p>
+
+  @if (uploaded().length) {
+    <ul class="list">
+      @for (d of uploaded(); track d.id) {
+        <li>
+          <re-icon name="file-check" [size]="17" />
+          <span class="name">{{ 'dashboard.agency.docTypes.' + d.documentType | transloco }}</span>
+          <span class="status">{{ 'enums.VerificationStatus.' + d.status | transloco }}</span>
+          <small>{{ d.createdAt | relativeTime }}</small>
+        </li>
+      }
+    </ul>
+  }
+</div>

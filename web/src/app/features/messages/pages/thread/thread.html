@@ -1,0 +1,137 @@
+@let s = state();
+@let c = conversation();
+
+@if (s?.failed && !c) {
+  <div class="state">
+    <p>{{ 'messages.thread.loadFailed' | transloco }}</p>
+    <button type="button" class="link" (click)="chat.retryThread(id())">{{ 'common.retry' | transloco }}</button>
+    <a [routerLink]="'dashboard/messages' | localize" class="link">{{ 'messages.thread.back' | transloco }}</a>
+  </div>
+} @else {
+  <header class="head">
+    <a [routerLink]="'dashboard/messages' | localize" class="back" [attr.aria-label]="'messages.thread.back' | transloco">
+      <re-icon name="arrow-right" [size]="20" class="flip-rtl" />
+    </a>
+
+    @if (c) {
+      <re-avatar [src]="c.otherUser.avatarUrl" [name]="c.otherUser.name" [size]="40" />
+      <div class="who">
+        <b dir="auto">
+          {{ c.otherUser.agencyName || c.otherUser.name }}
+          @if (c.otherUser.isVerified) { <re-icon name="badge-check" [size]="14" class="verified" /> }
+        </b>
+        <small class="status" aria-live="polite">
+          @if (s?.typing) {
+            <span class="typing">{{ 'messages.thread.typing' | transloco }}</span>
+          } @else if (s?.presence; as p) {
+            @if (!p.hidden) {
+              @if (p.isOnline) {
+                <span class="online"><i class="dot"></i>{{ 'messages.thread.online' | transloco }}</span>
+              } @else if (p.lastSeenAt) {
+                {{ 'messages.thread.lastSeen' | transloco: { time: (p.lastSeenAt | relativeTime: language.lang()) } }}
+              }
+            }
+          }
+        </small>
+      </div>
+
+      <div class="menu-wrap">
+        <button type="button" class="icon-btn" (click)="menuOpen.set(!menuOpen())" [attr.aria-expanded]="menuOpen()"
+                aria-haspopup="menu" [attr.aria-label]="'messages.thread.menu.label' | transloco">
+          <re-icon name="more" [size]="20" />
+        </button>
+        @if (menuOpen()) {
+          <div class="menu card" role="menu">
+            <button type="button" role="menuitem" (click)="toggleArchive()">
+              <re-icon [name]="c.isArchived ? 'unarchive' : 'archive'" [size]="16" />
+              {{ (c.isArchived ? 'messages.thread.menu.unarchive' : 'messages.thread.menu.archive') | transloco }}
+            </button>
+            <button type="button" role="menuitem" (click)="toggleBlock()">
+              <re-icon name="ban" [size]="16" />
+              {{ (c.blockedByMe ? 'messages.thread.menu.unblock' : 'messages.thread.menu.block') | transloco }}
+            </button>
+            <button type="button" role="menuitem" (click)="report()">
+              <re-icon name="flag" [size]="16" /> {{ 'messages.thread.menu.report' | transloco }}
+            </button>
+            <button type="button" role="menuitem" class="danger" (click)="remove()">
+              <re-icon name="trash" [size]="16" /> {{ 'messages.thread.menu.delete' | transloco }}
+            </button>
+          </div>
+          <button type="button" class="menu-backdrop" tabindex="-1" aria-hidden="true" (click)="menuOpen.set(false)"></button>
+        }
+      </div>
+    } @else {
+      <span class="skeleton av"></span><span class="skeleton line"></span>
+    }
+  </header>
+
+  @if (c) {
+    @let l = c.listing;
+    <a class="about" [routerLink]="['listings', l.referenceNumber + '-' + l.slug] | localize" [attr.aria-label]="'messages.thread.viewListing' | transloco">
+      @if (l.thumbnailUrl) { <img [src]="l.thumbnailUrl" alt="" width="48" height="48" /> }
+      <span class="info">
+        <small>{{ 'messages.thread.about' | transloco }}</small>
+        <b dir="auto">{{ l.title || ('#' + l.referenceNumber) }}</b>
+      </span>
+      @if (l.status === 'Published') {
+        <re-price-display [price]="l.price" size="sm" [showSecondary]="false" />
+      } @else {
+        <span class="gone">{{ 'messages.thread.listingUnavailable' | transloco }}</span>
+      }
+    </a>
+  }
+
+  <div class="scroller" #scroller (scroll)="onScroll(scroller)">
+    @if (!s?.loaded) {
+      <div class="loading" aria-hidden="true">
+        <span class="skeleton b1"></span><span class="skeleton b2"></span><span class="skeleton b3"></span>
+      </div>
+    } @else {
+      @if (s?.hasMoreBefore) {
+        <button type="button" class="older" (click)="loadOlder()" [disabled]="s?.loadingOlder">
+          {{ (s?.loadingOlder ? 'common.loading' : 'messages.thread.loadOlder') | transloco }}
+        </button>
+      }
+
+      @if (showQuickReplies()) {
+        <div class="start">
+          <re-icon name="shield-check" [size]="22" />
+          <b>{{ 'messages.thread.startTitle' | transloco }}</b>
+          <p>{{ 'messages.thread.startHint' | transloco }}</p>
+        </div>
+      }
+
+      <div class="log" role="log" aria-live="polite" [attr.aria-label]="'messages.thread.log' | transloco">
+        @for (row of rows(); track row.key) {
+          @if (row.kind === 'day') {
+            <div class="day" role="separator"><span>{{ dayText(row.label) }}</span></div>
+          } @else {
+            <re-message-bubble [message]="row.message" [mine]="row.mine" (retry)="retry($event)" (discard)="discard($event)" />
+          }
+        }
+      </div>
+    }
+  </div>
+
+  @if (newBelow()) {
+    <button type="button" class="new-below" (click)="jumpToBottom()">
+      <re-icon name="chevron-down" [size]="16" /> {{ 'messages.thread.newMessages' | transloco }}
+    </button>
+  }
+
+  @if (c && !c.canReply) {
+    <div class="blocked" role="status">
+      <re-icon name="ban" [size]="16" />
+      <span>{{ (c.blockedByMe ? 'messages.thread.blockedByMe' : 'messages.thread.blockedOther') | transloco }}</span>
+      @if (c.blockedByMe) {
+        <button type="button" class="link" (click)="toggleBlock()" [disabled]="busy()">{{ 'messages.thread.unblock' | transloco }}</button>
+      }
+    </div>
+  } @else {
+    <re-composer [quickReplies]="showQuickReplies()" (send)="onSend($event)" (image)="onImage($event)" (typing)="onTyping()" />
+  }
+
+  @if (c) {
+    <re-report-dialog [(open)]="reportOpen" [target]="{ kind: 'conversation', id: c.id }" />
+  }
+}

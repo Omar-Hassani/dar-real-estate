@@ -1,0 +1,127 @@
+<header class="page-head">
+  <div>
+    <h1>{{ 'admin.rates.title' | transloco }}</h1>
+    <p>{{ 'admin.rates.subtitle' | transloco }}</p>
+  </div>
+  <button type="button" class="btn" (click)="sync()" [disabled]="syncing()">
+    <re-icon name="refresh" [size]="15" /> {{ (syncing() ? 'common.loading' : 'admin.rates.syncNow') | transloco }}
+  </button>
+</header>
+
+@let h = history();
+@if (h === null) {
+  <div class="banner bad" role="alert">{{ 'admin.loadError' | transloco }}</div>
+}
+
+<div class="top">
+  <section class="card section current" aria-labelledby="current-title">
+    <h2 id="current-title">{{ 'admin.rates.current' | transloco }}</h2>
+    @if (latest(); as l) {
+      <span class="hero num">{{ rate(l.mid) }} <small>{{ 'currency.symbolSYP' | transloco }}</small></span>
+      <dl>
+        <div><dt>{{ 'admin.rates.buy' | transloco }}</dt><dd><bdi class="num">{{ rate(l.buy) }}</bdi></dd></div>
+        <div><dt>{{ 'admin.rates.sell' | transloco }}</dt><dd><bdi class="num">{{ rate(l.sell) }}</bdi></dd></div>
+        <div>
+          <dt>{{ 'admin.rates.source' | transloco }}</dt>
+          <dd>
+            <span class="pill" [class.warn]="l.source === 'Manual'">{{ 'admin.rates.sourceType.' + l.source | transloco }}</span>
+            @if (l.provider) { <span class="small muted">{{ l.provider }}</span> }
+          </dd>
+        </div>
+        <div><dt>{{ 'admin.rates.updated' | transloco }}</dt><dd class="small">{{ l.effectiveFrom | relativeTime }}</dd></div>
+      </dl>
+      @if (locked(); as until) {
+        <div class="banner warn">
+          <re-icon name="lock" [size]="15" />
+          <span>{{ 'admin.rates.lockedUntil' | transloco: { time: (until | relativeTime) } }}</span>
+          <button type="button" class="btn" (click)="unlock()" [disabled]="saving()">{{ 'admin.rates.unlock' | transloco }}</button>
+        </div>
+      }
+    } @else if (h === undefined) {
+      <div class="skeleton cur-sk"></div>
+    } @else {
+      <p class="muted">{{ 'admin.rates.none' | transloco }}</p>
+    }
+  </section>
+
+  <section class="card section" aria-labelledby="manual-title">
+    <h2 id="manual-title">{{ 'admin.rates.manualTitle' | transloco }}</h2>
+    <p class="sub">{{ 'admin.rates.manualHint' | transloco }}</p>
+    <form [formGroup]="form" (ngSubmit)="save()" class="form" novalidate>
+      <div class="row">
+        <div class="field">
+          <label class="label" for="buy">{{ 'admin.rates.buy' | transloco }}</label>
+          <p-inputnumber inputId="buy" formControlName="buyRate" [minFractionDigits]="0" [maxFractionDigits]="2" locale="en-US" styleClass="w-full" />
+          <re-field-error [control]="form.controls.buyRate" />
+        </div>
+        <div class="field">
+          <label class="label" for="sell">{{ 'admin.rates.sell' | transloco }}</label>
+          <p-inputnumber inputId="sell" formControlName="sellRate" [minFractionDigits]="0" [maxFractionDigits]="2" locale="en-US" styleClass="w-full" />
+          <re-field-error [control]="form.controls.sellRate" />
+        </div>
+      </div>
+      @if (form.errors?.['sellBelowBuy'] && form.controls.sellRate.touched) {
+        <p class="error" role="alert">{{ 'admin.rates.sellBelowBuy' | transloco }}</p>
+      }
+      <div class="field">
+        <label class="label" for="lock">{{ 'admin.rates.lockUntil' | transloco }} <small>({{ 'common.optional' | transloco }})</small></label>
+        <p-datepicker inputId="lock" formControlName="lockedUntil" [minDate]="minLock" [showTime]="true" hourFormat="24" [showIcon]="true" appendTo="body" styleClass="w-full" />
+        <span class="help">{{ 'admin.rates.lockHelp' | transloco }}</span>
+      </div>
+      <label class="field">
+        <span class="label">{{ 'admin.rates.note' | transloco }} <small>({{ 'common.optional' | transloco }})</small></span>
+        <input pInputText formControlName="note" maxlength="500" dir="auto" />
+      </label>
+      <div class="actions">
+        <p-button type="submit" [label]="'admin.rates.apply' | transloco" [loading]="saving()" />
+      </div>
+    </form>
+  </section>
+</div>
+
+<section class="card section" aria-labelledby="history-title">
+  <div class="history-head">
+    <h2 id="history-title">{{ 'admin.rates.history' | transloco }}</h2>
+    <div class="chips" role="group" [attr.aria-label]="'admin.overview.period' | transloco">
+      @for (p of periods; track p) {
+        <button type="button" class="chip" [class.on]="days() === p" [attr.aria-pressed]="days() === p" (click)="days.set(p)">
+          {{ 'admin.overview.lastDays' | transloco: { count: p } }}
+        </button>
+      }
+    </div>
+  </div>
+  @if (rows().length > 1) {
+    <re-line-chart [series]="series()" [labels]="labels()" [title]="'admin.rates.history' | transloco" />
+  } @else if (h !== undefined) {
+    <p class="muted small">{{ 'admin.rates.notEnough' | transloco }}</p>
+  }
+
+  @if (rows().length) {
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">{{ 'admin.rates.when' | transloco }}</th>
+            <th scope="col">{{ 'admin.rates.buy' | transloco }}</th>
+            <th scope="col">{{ 'admin.rates.sell' | transloco }}</th>
+            <th scope="col">{{ 'admin.rates.mid' | transloco }}</th>
+            <th scope="col">{{ 'admin.rates.source' | transloco }}</th>
+            <th scope="col">{{ 'admin.rates.note' | transloco }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (r of rows(); track r.id) {
+            <tr>
+              <td class="small nowrap">{{ r.effectiveFrom | relativeTime }}</td>
+              <td class="tnum">{{ rate(r.buy) }}</td>
+              <td class="tnum">{{ rate(r.sell) }}</td>
+              <td class="tnum"><b>{{ rate(r.mid) }}</b></td>
+              <td><span class="pill" [class.warn]="r.source === 'Manual'">{{ 'admin.rates.sourceType.' + r.source | transloco }}</span> <span class="small muted">{{ r.provider }}</span></td>
+              <td class="small muted" dir="auto">{{ r.note }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</section>

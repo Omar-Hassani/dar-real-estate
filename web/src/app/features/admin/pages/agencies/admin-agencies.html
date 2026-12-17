@@ -1,0 +1,120 @@
+<header class="page-head">
+  <div>
+    <h1>{{ 'admin.agencies.title' | transloco }}</h1>
+    <p>{{ 'admin.agencies.subtitle' | transloco }}</p>
+  </div>
+</header>
+
+<div class="toolbar">
+  <div class="chips" role="group" [attr.aria-label]="'admin.agencies.filter' | transloco">
+    @for (s of statuses; track $index) {
+      <button type="button" class="chip" [class.on]="query().status === s" [attr.aria-pressed]="query().status === s" (click)="setStatus(s)">
+        {{ (s ? 'enums.VerificationStatus.' + s : 'common.any') | transloco }}
+      </button>
+    }
+  </div>
+  <label class="search">
+    <input pInputText type="search" [formControl]="search" [placeholder]="'admin.agencies.search' | transloco" [attr.aria-label]="'admin.agencies.search' | transloco" />
+  </label>
+</div>
+
+@let r = result();
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">{{ 'admin.agencies.agency' | transloco }}</th>
+        <th scope="col">{{ 'admin.agencies.owner' | transloco }}</th>
+        <th scope="col">{{ 'admin.agencies.documents' | transloco }}</th>
+        <th scope="col">{{ 'admin.agencies.status' | transloco }}</th>
+        <th scope="col">{{ 'admin.agencies.created' | transloco }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      @if (r === undefined) {
+        @for (i of [1, 2, 3]; track i) { <tr><td colspan="5"><div class="skeleton row-sk"></div></td></tr> }
+      } @else if (r === null) {
+        <tr class="empty-row"><td colspan="5">{{ 'admin.loadError' | transloco }}</td></tr>
+      } @else {
+        @for (a of r.items; track a.id) {
+          <tr class="clickable" tabindex="0" (click)="open(a)" (keydown.enter)="open(a)">
+            <td>
+              <b dir="rtl">{{ a.nameAr }}</b>
+              <span class="block small muted" dir="ltr">{{ a.nameEn }}</span>
+              <span class="block small muted">{{ a.governorate }} @if (a.licenseNumber) { · <bdi class="num">{{ a.licenseNumber }}</bdi> }</span>
+            </td>
+            <td class="small">
+              {{ a.ownerName }}
+              @if (a.ownerPhone) { <span class="block muted"><bdi class="num" dir="ltr">{{ phone(a.ownerPhone) }}</bdi></span> }
+            </td>
+            <td><span class="pill" [class.warn]="a.documentsCount === 0"><re-icon name="file-check" [size]="12" /> <span class="num">{{ a.documentsCount }}</span></span></td>
+            <td><span class="pill" [class]="tone(a.verificationStatus)">{{ 'enums.VerificationStatus.' + a.verificationStatus | transloco }}</span></td>
+            <td class="small muted nowrap">{{ a.createdAt | relativeTime }}</td>
+          </tr>
+        } @empty {
+          <tr class="empty-row"><td colspan="5">{{ 'admin.agencies.empty' | transloco }}</td></tr>
+        }
+      }
+    </tbody>
+  </table>
+</div>
+
+@if (r && r.totalPages > 1) {
+  <nav class="pager" [attr.aria-label]="'admin.pager' | transloco">
+    <button type="button" class="btn" [disabled]="!r.hasPrevious" (click)="goPage(r.page - 1)">{{ 'common.previous' | transloco }}</button>
+    <span class="num">{{ 'common.page' | transloco: { page: r.page, total: r.totalPages } }}</span>
+    <button type="button" class="btn" [disabled]="!r.hasNext" (click)="goPage(r.page + 1)">{{ 'common.next' | transloco }}</button>
+  </nav>
+}
+
+<p-drawer [visible]="drawerOpen()" (visibleChange)="drawerOpen.set($event)" [position]="language.isRtl() ? 'left' : 'right'"
+          [header]="'admin.agencies.details' | transloco" styleClass="admin-drawer">
+  @if (selected(); as d) {
+    <div class="details">
+      <div>
+        <h2 dir="rtl">{{ d.agency.nameAr }}</h2>
+        <p class="muted" dir="ltr">{{ d.agency.nameEn }}</p>
+        <span class="pill" [class]="tone(d.agency.verificationStatus)">{{ 'enums.VerificationStatus.' + d.agency.verificationStatus | transloco }}</span>
+      </div>
+
+      <dl>
+        <div><dt>{{ 'admin.agencies.owner' | transloco }}</dt><dd>{{ d.agency.ownerName }}</dd></div>
+        <div><dt>{{ 'admin.agencies.phone' | transloco }}</dt><dd><a [href]="'tel:' + d.phoneNumber"><bdi class="num" dir="ltr">{{ phone(d.phoneNumber) }}</bdi></a></dd></div>
+        @if (d.email) { <div><dt>{{ 'admin.agencies.email' | transloco }}</dt><dd dir="ltr">{{ d.email }}</dd></div> }
+        <div><dt>{{ 'admin.agencies.license' | transloco }}</dt><dd><bdi class="num">{{ d.agency.licenseNumber || '—' }}</bdi></dd></div>
+        <div><dt>{{ 'admin.agencies.address' | transloco }}</dt><dd dir="auto">{{ d.agency.governorate }}@if (d.addressDetails) { — {{ d.addressDetails }} }</dd></div>
+        <div><dt>{{ 'admin.agencies.agents' | transloco }}</dt><dd><bdi class="num">{{ d.agentsCount }}</bdi></dd></div>
+      </dl>
+
+      <section>
+        <h3>{{ 'admin.agencies.documents' | transloco }}</h3>
+        @for (doc of d.documents; track doc.id) {
+          <div class="doc">
+            <re-icon name="file-check" [size]="18" />
+            <span class="doc-text">
+              <b>{{ 'admin.agencies.docTypes.' + doc.type | transloco }}</b>
+              <small class="muted">{{ doc.uploadedAt | relativeTime }} · {{ 'enums.VerificationStatus.' + doc.status | transloco }}</small>
+            </span>
+            <button type="button" class="btn" (click)="viewDocument(doc)" [disabled]="downloading() === doc.id">
+              {{ (downloading() === doc.id ? 'common.loading' : 'admin.agencies.view') | transloco }}
+            </button>
+          </div>
+        } @empty {
+          <p class="banner warn">{{ 'admin.agencies.noDocuments' | transloco }}</p>
+        }
+      </section>
+
+      @if (d.agency.verificationStatus !== 'Verified') {
+        <div class="decide">
+          <button type="button" class="btn ok" (click)="verify()" [disabled]="busy()"><re-icon name="badge-check" [size]="16" /> {{ 'admin.agencies.verify' | transloco }}</button>
+          <button type="button" class="btn danger" (click)="rejectOpen.set(true)" [disabled]="busy()"><re-icon name="x" [size]="16" /> {{ 'admin.agencies.reject' | transloco }}</button>
+        </div>
+      }
+    </div>
+  } @else {
+    <div class="skeleton drawer-sk"></div>
+  }
+</p-drawer>
+
+<re-reason-dialog [(open)]="rejectOpen" title="admin.agencies.rejectTitle" hint="admin.agencies.rejectHint"
+                  confirmLabel="admin.agencies.reject" [maxLength]="500" [busy]="busy()" (confirmed)="reject($event)" />

@@ -1,0 +1,34 @@
+<footer class="footer">
+  <div class="container-page grid-cols">
+    <div class="about">
+      <re-logo [size]="36" />
+      <p class="tagline">{{ 'app.tagline' | transloco }}</p>
+      @if (rate()) {
+        <p class="rate">
+          <span class="dot" aria-hidden="true"></span>
+          {{ 'footer.rate' | transloco: { rate: rate() } }}
+        </p>
+      }
+    </div>
+
+    <nav class="col" [attr.aria-label]="'footer.explore' | transloco">
+      <h2>{{ 'footer.explore' | transloco }}</h2>
+      @for (g of governorates(); track g.id) {
+        <a [routerLink]="'search' | localize" [queryParams]="{ governorateId: g.id }">{{ g.name }}</a>
+      }
+    </nav>
+
+    <nav class="col" [attr.aria-label]="'footer.company' | transloco">
+      <h2>{{ 'footer.company' | transloco }}</h2>
+      <a [routerLink]="'about' | localize">{{ 'footer.about' | transloco }}</a>
+      <a [routerLink]="'contact' | localize">{{ 'footer.contact' | transloco }}</a>
+      <a [routerLink]="'agencies' | localize">{{ 'nav.agencies' | transloco }}</a>
+      <a [routerLink]="'terms' | localize">{{ 'footer.terms' | transloco }}</a>
+      <a [routerLink]="'privacy' | localize">{{ 'footer.privacy' | transloco }}</a>
+    </nav>
+  </div>
+
+  <div class="container-page bottom">
+    <span>{{ 'footer.rights' | transloco: { year: year, name: ('app.name' | transloco) } }}</span>
+  </div>
+</footer>

@@ -1,0 +1,47 @@
+<header class="page-head">
+  <div>
+    <h1>{{ 'dashboard.listings.title' | transloco }}</h1>
+    @if (quota(); as q) {
+      <p class="tnum">{{ 'dashboard.listings.quota' | transloco: { active: q.active, limit: q.limit } }}</p>
+    }
+  </div>
+  <a [routerLink]="'add-listing' | localize" class="btn primary"><re-icon name="plus" [size]="16" /> {{ 'nav.addListing' | transloco }}</a>
+</header>
+
+@if (quota(); as q) {
+  @if (q.active >= q.limit) {
+    <div class="banner warn" role="status"><re-icon name="info" [size]="17" /> {{ 'dashboard.listings.quotaFull' | transloco: { limit: q.limit } }}</div>
+  }
+}
+
+<div class="tabs" role="tablist" [attr.aria-label]="'dashboard.listings.tabsLabel' | transloco">
+  @for (t of tabs(); track t.status) {
+    <button type="button" role="tab" class="tab" [class.on]="status() === t.status" [attr.aria-selected]="status() === t.status"
+            (click)="selectTab(t.status)">
+      {{ 'dashboard.status.' + t.status | transloco }}
+      <span class="count num">{{ t.count }}</span>
+    </button>
+  }
+</div>
+
+@let list = items();
+<section role="tabpanel" class="list" [attr.aria-busy]="list === null">
+  @if (list === null) {
+    @for (i of [1, 2, 3]; track i) { <div class="card skeleton row-sk"></div> }
+  } @else if (list.length === 0) {
+    <re-empty-state icon="list" title="dashboard.listings.emptyTitle" [text]="'dashboard.listings.empty.' + status()">
+      @if (status() === 'Published' || status() === 'Draft') {
+        <a [routerLink]="'add-listing' | localize" class="btn primary"><re-icon name="plus" [size]="16" /> {{ 'nav.addListing' | transloco }}</a>
+      }
+    </re-empty-state>
+  } @else {
+    @for (l of list; track l.id; let first = $first) {
+      <re-my-listing-row [listing]="l" [priority]="first" [busy]="busyId() === l.id" (action)="onAction(l, $event)" />
+    }
+    @if (hasNext()) {
+      <button type="button" class="btn more" (click)="loadMore()" [disabled]="loadingMore()">
+        {{ (loadingMore() ? 'common.loading' : 'common.more') | transloco }}
+      </button>
+    }
+  }
+</section>

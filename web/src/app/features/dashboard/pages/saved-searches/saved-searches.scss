@@ -1,0 +1,9 @@
+@use '../dash-page';
+
+.list {
+  display: grid;
+  gap: 0.875rem;
+  @media (min-width: 80rem) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+.box-sk { height: 12rem; }

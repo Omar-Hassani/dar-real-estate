@@ -1,0 +1,501 @@
+{
+  "app": {
+    "name": "Dar",
+    "tagline": "Your next home, with confidence",
+    "description": "A Syrian real-estate platform to buy, sell and rent apartments, Arabic houses, villas, land and shops in every governorate, priced in USD and Syrian pounds."
+  },
+  "nav": {
+    "home": "Home",
+    "buy": "Buy",
+    "rent": "Rent",
+    "search": "Search",
+    "agencies": "Agencies",
+    "favorites": "Favorites",
+    "addListing": "Post a listing",
+    "add": "Post",
+    "account": "Account",
+    "login": "Sign in",
+    "register": "Create account",
+    "logout": "Sign out",
+    "dashboard": "My dashboard",
+    "myListings": "My listings",
+    "savedSearches": "Saved searches",
+    "profile": "Profile",
+    "admin": "Admin",
+    "menu": "Menu",
+    "closeMenu": "Close menu",
+    "skipToContent": "Skip to content",
+    "myAgency": "My agency",
+    "messages": "Messages",
+    "messagesUnread": "Messages ({{count}} unread)",
+    "notifications": "Notifications"
+  },
+  "footer": {
+    "about": "About us",
+    "contact": "Contact",
+    "terms": "Terms",
+    "privacy": "Privacy",
+    "rights": "© {{year}} {{name}}. All rights reserved.",
+    "explore": "Explore",
+    "company": "Platform",
+    "rate": "USD parallel-market rate: {{rate}} SYP",
+    "rateUpdated": "Updated {{time}}"
+  },
+  "common": {
+    "loading": "Loading…",
+    "save": "Save",
+    "saved": "Saved",
+    "cancel": "Cancel",
+    "confirm": "Confirm",
+    "delete": "Delete",
+    "edit": "Edit",
+    "close": "Close",
+    "back": "Back",
+    "next": "Next",
+    "previous": "Previous",
+    "submit": "Submit",
+    "search": "Search",
+    "reset": "Reset",
+    "apply": "Apply",
+    "clear": "Clear",
+    "retry": "Try again",
+    "share": "Share",
+    "copy": "Copy",
+    "copied": "Copied",
+    "more": "More",
+    "less": "Less",
+    "showAll": "Show all",
+    "yes": "Yes",
+    "no": "No",
+    "or": "or",
+    "optional": "Optional",
+    "required": "Required",
+    "any": "Any",
+    "from": "From",
+    "to": "To",
+    "min": "Min",
+    "max": "Max",
+    "sqm": "m²",
+    "perMonth": "per month",
+    "results": "{{count}} results",
+    "page": "Page {{page}} of {{total}}",
+    "notAvailable": "Not specified",
+    "new": "New",
+    "featured": "Featured",
+    "negotiable": "Negotiable",
+    "verified": "Verified",
+    "today": "Today",
+    "yesterday": "Yesterday",
+    "daysAgo": "{{count}} days ago",
+    "hoursAgo": "{{count}} h ago",
+    "minutesAgo": "{{count}} min ago",
+    "justNow": "Just now",
+    "loggedOut": "You have been signed out"
+  },
+  "language": {
+    "label": "Language",
+    "ar": "العربية",
+    "en": "English",
+    "switchTo": "العربية"
+  },
+  "theme": {
+    "label": "Theme",
+    "light": "Light",
+    "dark": "Dark",
+    "system": "System",
+    "toggle": "Toggle theme"
+  },
+  "currency": {
+    "label": "Currency",
+    "USD": "USD",
+    "SYP": "SYP",
+    "symbolUSD": "$",
+    "symbolSYP": "SYP",
+    "approx": "≈ {{value}}",
+    "rateHint": "Parallel-market rate: $1 = {{rate}} SYP"
+  },
+  "errors": {
+    "network": "Can't reach the server. Check your internet connection.",
+    "unknown": "Something went wrong. Please try again.",
+    "sessionExpired": "Your session has expired. Please sign in again.",
+    "forbidden": "You don't have access to this page.",
+    "notFound": "Page not found",
+    "offline": "You're offline. Showing the last saved data.",
+    "backOnline": "You're back online."
+  },
+  "validation": {
+    "required": "This field is required",
+    "phone": "Enter a valid phone number, e.g. 0933123456",
+    "email": "Enter a valid email address",
+    "minlength": "Must be at least {{requiredLength}} characters",
+    "maxlength": "Must be at most {{requiredLength}} characters",
+    "min": "Minimum is {{min}}",
+    "max": "Maximum is {{max}}",
+    "password": "At least 8 characters with a letter and a digit",
+    "passwordMismatch": "Passwords don't match",
+    "otp": "Enter the 6-digit code",
+    "pattern": "Invalid format",
+    "url": "Enter a valid link starting with https://",
+    "placeRequired": "Choose the governorate and city",
+    "titleRequired": "Write a title in Arabic or English",
+    "floorOrder": "The floor is higher than the building's number of floors"
+  },
+  "enums": {
+    "OfferType": {
+      "Sale": "For sale",
+      "Rent": "For rent"
+    },
+    "OfferTypeShort": {
+      "Sale": "Buy",
+      "Rent": "Rent"
+    },
+    "RentPeriod": {
+      "Daily": "Daily",
+      "Monthly": "Monthly",
+      "Yearly": "Yearly"
+    },
+    "RentPeriodPer": {
+      "Daily": "/ day",
+      "Monthly": "/ month",
+      "Yearly": "/ year"
+    },
+    "ListingStatus": {
+      "Draft": "Draft",
+      "PendingReview": "Pending review",
+      "Published": "Published",
+      "Rejected": "Rejected",
+      "Sold": "Sold",
+      "Rented": "Rented",
+      "Expired": "Expired"
+    },
+    "FinishingType": {
+      "Shell": "Shell",
+      "Regular": "Regular",
+      "Good": "Good",
+      "Deluxe": "Deluxe",
+      "SuperDeluxe": "Super deluxe"
+    },
+    "FurnishingStatus": {
+      "Unfurnished": "Unfurnished",
+      "SemiFurnished": "Semi-furnished",
+      "Furnished": "Furnished"
+    },
+    "Direction": {
+      "North": "North",
+      "South": "South",
+      "East": "East",
+      "West": "West"
+    },
+    "PowerBackup": {
+      "Solar": "Solar power",
+      "Amperes": "Amperes",
+      "Generator": "Private generator",
+      "Ups": "Batteries / UPS"
+    },
+    "WaterSource": {
+      "Mains": "Mains",
+      "Tank": "Tank",
+      "Well": "Well"
+    },
+    "PriceIndicator": {
+      "GreatDeal": "Great deal",
+      "BelowMarket": "Below market",
+      "Fair": "Fair price",
+      "AboveMarket": "Above market",
+      "Overpriced": "Overpriced"
+    },
+    "AccountType": {
+      "Individual": "Individual",
+      "Agency": "Agency",
+      "Admin": "Admin"
+    },
+    "VerificationStatus": {
+      "Unverified": "Unverified",
+      "Pending": "Pending",
+      "Verified": "Verified",
+      "Rejected": "Rejected"
+    },
+    "ListingSort": {
+      "Newest": "Newest",
+      "PriceAsc": "Lowest price",
+      "PriceDesc": "Highest price",
+      "Nearest": "Nearest",
+      "AreaDesc": "Largest area"
+    },
+    "NotificationFrequency": {
+      "Instant": "Instant",
+      "Daily": "Daily",
+      "Weekly": "Weekly"
+    },
+    "Language": {
+      "Arabic": "العربية",
+      "English": "English"
+    },
+    "AmenityCategory": {
+      "Interior": "Interior",
+      "Building": "Building",
+      "Exterior": "Exterior",
+      "Security": "Security",
+      "Services": "Nearby services"
+    },
+    "NotificationType": {
+      "System": "From Dar",
+      "NewMessage": "New message",
+      "ListingApproved": "Listing approved",
+      "ListingRejected": "Listing rejected",
+      "ListingExpiringSoon": "Listing expiring soon",
+      "ListingExpired": "Listing expired",
+      "SavedSearchMatch": "Saved-search matches",
+      "PriceDrop": "Price drop",
+      "ViewingRequestUpdate": "Viewing request",
+      "PaymentUpdate": "Payment",
+      "NewReview": "New review",
+      "VerificationUpdate": "Verification result",
+      "ReportUpdate": "Report update",
+      "WeeklyDigest": "Weekly digest"
+    },
+    "NotificationChannel": {
+      "InApp": "On the site",
+      "Push": "Browser push",
+      "Email": "Email",
+      "Sms": "SMS"
+    }
+  },
+  "components": {
+    "propertyCard": {
+      "photos": "{{count}} photos",
+      "addFavorite": "Add to favorites",
+      "removeFavorite": "Remove from favorites",
+      "bedrooms": "{{count}} beds",
+      "bathrooms": "{{count}} baths",
+      "details": "Details",
+      "distance": "{{km}} km away"
+    },
+    "price": {
+      "onRequest": "Price on request"
+    },
+    "location": {
+      "governorate": "Governorate",
+      "city": "City / area",
+      "neighborhood": "Neighborhood",
+      "selectGovernorate": "Select governorate",
+      "selectCity": "Select city",
+      "selectNeighborhood": "Select neighborhood",
+      "allNeighborhoods": "All neighborhoods",
+      "searchPlaceholder": "Search a governorate, city or neighborhood"
+    },
+    "map": {
+      "loading": "Loading map…",
+      "approximate": "Approximate location to protect the advertiser's privacy",
+      "pickHint": "Drag the pin or tap the map to set the property location",
+      "useMyLocation": "Use my location",
+      "searchThisArea": "Search this area",
+      "truncated": "Showing the first {{count}} results. Zoom in to see more."
+    },
+    "gallery": {
+      "openFullscreen": "View photos full screen",
+      "counter": "{{index}} / {{total}}",
+      "noPhotos": "No photos",
+      "close": "Close gallery",
+      "thumb": "Photo {{index}} of {{total}}"
+    },
+    "uploader": {
+      "dropHere": "Drag photos here or click to choose",
+      "hint": "Up to {{max}} photos, JPG, PNG or WebP. Compressed automatically before upload.",
+      "compressing": "Compressing photos…",
+      "uploading": "Uploading {{percent}}%",
+      "primary": "Cover photo",
+      "setPrimary": "Set as cover",
+      "remove": "Remove photo",
+      "dragToReorder": "Drag to reorder",
+      "tooMany": "You can upload up to {{max}} photos",
+      "invalidType": "{{name}} is not a supported image"
+    },
+    "filters": {
+      "title": "Filters",
+      "show": "Filters",
+      "offerType": "Offer",
+      "propertyType": "Property type",
+      "location": "Location",
+      "price": "Price",
+      "area": "Area (m²)",
+      "rooms": "Rooms",
+      "bedrooms": "Bedrooms",
+      "bathrooms": "Bathrooms",
+      "anyRooms": "Any",
+      "plus": "{{count}}+",
+      "rentPeriod": "Rent period",
+      "finishing": "Finishing (minimum)",
+      "furnishing": "Furnishing",
+      "ownership": "Ownership type",
+      "electricity": "Electricity",
+      "minElectricityHours": "At least {{hours}} hours of power a day",
+      "powerBackup": "Backup power",
+      "water": "Water source",
+      "amenities": "Amenities",
+      "more": "More filters",
+      "onlyWithPhotos": "With photos only",
+      "onlyVerified": "Verified advertisers only",
+      "negotiable": "Negotiable",
+      "publishedWithin": "Posted",
+      "anyTime": "Any time",
+      "lastDays": "Last {{days}} days",
+      "keyword": "Keyword",
+      "keywordPlaceholder": "e.g. view, near university",
+      "showResults": "Show {{count}} results",
+      "clearAll": "Clear all",
+      "activeCount": "{{count}} filters"
+    },
+    "emptyState": {
+      "defaultTitle": "Nothing here yet",
+      "defaultText": "Data will appear here once available."
+    },
+    "confirm": {
+      "title": "Confirm",
+      "deleteTitle": "Confirm delete",
+      "deleteText": "Are you sure? This can't be undone."
+    },
+    "verified": {
+      "user": "Verified advertiser",
+      "agency": "Verified agency"
+    },
+    "rating": {
+      "label": "Rated {{value}} out of 5 ({{count}} ratings)",
+      "count": "{{count}} ratings",
+      "none": "No ratings yet"
+    },
+    "agencyCard": {
+      "listings": "{{count}} active listings"
+    },
+    "share": {
+      "whatsapp": "WhatsApp",
+      "telegram": "Telegram",
+      "facebook": "Facebook",
+      "x": "X (Twitter)",
+      "copyLink": "Copy link",
+      "copyFailed": "Could not copy the link"
+    },
+    "report": {
+      "title": {
+        "listing": "Report this listing",
+        "user": "Report this advertiser",
+        "conversation": "Report this conversation"
+      },
+      "hint": "Reports are confidential and reviewed by our moderators within 24 hours. The advertiser never learns who reported them.",
+      "reason": "Reason",
+      "details": "More details",
+      "detailsPlaceholder": "e.g. the photos are copied from another listing, or the property was rented long ago…",
+      "submit": "Send report",
+      "sent": "Thank you — we received your report and will review it shortly."
+    },
+    "stepper": {
+      "increase": "Increase",
+      "decrease": "Decrease"
+    }
+  },
+  "seo": {
+    "defaultTitle": "Dar | Property for sale and rent in Syria",
+    "titleTemplate": "{{title}} | Dar"
+  },
+  "pwa": {
+    "updateTitle": "A new version of Dar",
+    "updateText": "Reload to get the latest improvements.",
+    "reload": "Reload",
+    "installTitle": "Install Dar on your phone",
+    "installText": "Faster access, and your favorites work offline.",
+    "install": "Install",
+    "notNow": "Not now",
+    "iosText": "Tap the Share button, then “Add to Home Screen”."
+  },
+  "notifications": {
+    "title": "Notifications",
+    "bell": "Notifications",
+    "bellUnread": "Notifications ({{count}} unread)",
+    "markAll": "Mark all as read",
+    "empty": "No notifications yet.",
+    "unread": "Unread",
+    "seeAll": "See all notifications",
+    "settings": "Settings",
+    "chat": {
+      "newFrom": "New message from {{name}}",
+      "photo": "Photo",
+      "listing": "Shared a listing"
+    },
+    "page": {
+      "subtitle": "Everything about your listings, messages and saved searches.",
+      "filters": {
+        "label": "Filter notifications",
+        "all": "All",
+        "unread": "Unread"
+      },
+      "allTypes": "All types",
+      "type": "Notification type",
+      "emptyTitle": "No notifications",
+      "emptyText": "Updates on your listings, messages and new matches for your saved searches show up here.",
+      "emptyUnread": "You are all caught up.",
+      "delete": "Delete notification",
+      "deleted": "Notification deleted",
+      "allRead": "All notifications marked as read"
+    },
+    "prefs": {
+      "title": "Notification settings",
+      "subtitle": "Choose what reaches you and how. On-site notifications are always on.",
+      "back": "Back to notifications",
+      "matrix": "Notification types and channels",
+      "matrixHint": "Defaults avoid noise; SMS is used only for important results.",
+      "type": "Type",
+      "locked": "Always on",
+      "cell": "{{type}}: {{channel}}",
+      "noEmail": "Your account has no email address, so emails cannot reach you. Add one in your profile.",
+      "noPhone": "Your phone number is not verified, so SMS cannot reach you.",
+      "pushDevices": "Browsers registered for push: {{count}}",
+      "noPush": "Browser push is not enabled on any device yet.",
+      "quiet": "Quiet hours",
+      "quietHint": "No browser push, email or SMS during this time; they are sent when it ends. Chat push is dropped because the messages wait in your inbox.",
+      "quietEnabled": "Enable quiet hours",
+      "from": "From",
+      "to": "To",
+      "timeZone": "Time zone",
+      "timeZones": {
+        "Asia/Damascus": "Damascus",
+        "Asia/Beirut": "Beirut",
+        "Asia/Amman": "Amman",
+        "Europe/Istanbul": "Istanbul",
+        "Asia/Riyadh": "Riyadh",
+        "Asia/Dubai": "Dubai",
+        "Europe/Berlin": "Berlin",
+        "Europe/Stockholm": "Stockholm",
+        "Europe/London": "London",
+        "America/Toronto": "Toronto"
+      },
+      "sound": "Sound for new messages",
+      "soundHint": "While the site is open.",
+      "digest": "Weekly email digest",
+      "digestHint": "Every Friday: how your listings did, unread messages and new listings for your saved searches.",
+      "save": "Save settings",
+      "saved": "Settings saved",
+      "invalidTime": "Enter a start and an end time.",
+      "general": "General"
+    },
+    "push": {
+      "title": "Browser notifications on this device",
+      "hint": "Get message and listing alerts even when the site is closed. Turned on per device and browser.",
+      "enable": "Turn on browser notifications",
+      "disable": "Turn off on this device",
+      "test": "Send a test notification",
+      "enabled": "Browser notifications are on for this device",
+      "disabled": "Browser notifications are off for this device",
+      "testSent": "Test notification sent to {{count}} device(s)",
+      "failed": "Could not turn on browser notifications. Please try again.",
+      "state": {
+        "loading": "Checking…",
+        "on": "On for this device.",
+        "off": "Off for this device.",
+        "denied": "You blocked notifications for this site. Allow them in the browser settings (the lock icon next to the address) and reload the page.",
+        "unsupported": "This browser does not support browser notifications.",
+        "server-off": "Browser notifications are not available right now.",
+        "ios-install": "On iPhone and iPad: add the site to your Home Screen (Share, then \"Add to Home Screen\") and open it from there to turn on notifications."
+      }
+    }
+  }
+}

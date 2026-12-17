@@ -1,0 +1,71 @@
+@if (series().length > 1) {
+  <ul class="legend" [attr.aria-label]="'admin.charts.legend' | transloco">
+    @for (t of totals(); track t.key) {
+      <li><span class="key" [style.background]="t.color"></span>{{ t.label }} <b class="num">{{ t.total }}</b></li>
+    }
+  </ul>
+}
+
+<div class="plot">
+  <svg #svg [attr.width]="width()" [attr.height]="height()" [attr.viewBox]="'0 0 ' + width() + ' ' + height()"
+       role="img" tabindex="0" [attr.aria-label]="title()"
+       (pointermove)="onPointer($event)" (pointerdown)="onPointer($event)" (pointerleave)="active.set(null)"
+       (keydown)="onKeydown($event)" (blur)="active.set(null)">
+    <!-- grid + y ticks -->
+    @for (t of ticks(); track t.value) {
+      <line class="grid" [attr.x1]="plotLeft()" [attr.x2]="plotRight()" [attr.y1]="t.y" [attr.y2]="t.y" />
+      <text class="tick num" [attr.x]="axisX()" [attr.y]="t.y + 4" [attr.text-anchor]="tickAnchor()">{{ format(t.value) }}</text>
+    }
+    <!-- series -->
+    @for (p of paths(); track p.key) {
+      @if (p.area) { <path class="area" [attr.d]="p.area" /> }
+      <path class="line" [attr.d]="p.line" [attr.stroke]="p.color" />
+    }
+    <!-- crosshair -->
+    @if (crosshair(); as c) {
+      <line class="cross" [attr.x1]="c.x" [attr.x2]="c.x" [attr.y1]="12" [attr.y2]="baseline()" />
+      @for (d of c.dots; track d.key) {
+        <circle class="dot" [attr.cx]="c.x" [attr.cy]="d.y" r="4.5" [attr.fill]="d.color" />
+      }
+    }
+  </svg>
+
+  <div class="x-labels" aria-hidden="true" [style.top.px]="baseline() + 6">
+    @for (l of xLabels(); track l.i) {
+      <span class="x-label" [style.left.px]="l.x" [style.transform]="'translateX(' + l.shift + ')'">{{ l.text }}</span>
+    }
+  </div>
+
+  @if (crosshair(); as c) {
+    <div class="tooltip" role="status" [style.left.px]="c.flip ? null : c.x + 12" [style.right.px]="c.flip ? width() - c.x + 12 : null">
+      <b>{{ c.label }}</b>
+      @for (r of c.rows; track r.key) {
+        <span class="row"><span class="key" [style.background]="r.color"></span>{{ r.label }} <b class="num">{{ r.value }}</b></span>
+      }
+    </div>
+  }
+</div>
+
+<button type="button" class="table-toggle" (click)="showTable.set(!showTable())" [attr.aria-expanded]="showTable()">
+  {{ (showTable() ? 'admin.charts.hideTable' : 'admin.charts.showTable') | transloco }}
+</button>
+@if (showTable()) {
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">{{ 'admin.charts.date' | transloco }}</th>
+          @for (s of series(); track s.key) { <th scope="col">{{ s.label }}</th> }
+        </tr>
+      </thead>
+      <tbody>
+        @for (l of labels(); track $index; let i = $index) {
+          <tr>
+            <th scope="row">{{ l }}</th>
+            @for (s of series(); track s.key) { <td class="tnum">{{ format(s.values[i]) }}</td> }
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+}

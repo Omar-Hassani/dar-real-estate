@@ -1,0 +1,16 @@
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+}
+
+.bg { fill: var(--primary); }
+.arch { fill: none; stroke: var(--on-primary); stroke-width: 2.6; stroke-linecap: round; }
+.window { fill: var(--accent); }
+
+.name {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--fg);
+  letter-spacing: -0.01em;
+}

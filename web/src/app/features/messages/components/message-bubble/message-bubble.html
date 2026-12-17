@@ -1,0 +1,50 @@
+@let m = message();
+<div class="bubble" [class.has-media]="m.attachment || m.sharedListing" [class.failed]="state() === 'failed'">
+  @if (m.attachment; as a) {
+    <a class="photo" [href]="a.url" target="_blank" rel="noopener" [style.aspect-ratio]="ratio()"
+       [attr.aria-label]="'messages.thread.openImage' | transloco" (click)="m.pending && $event.preventDefault()">
+      <img [src]="a.thumbnailUrl || a.url" [alt]="'messages.thread.image' | transloco" loading="lazy" decoding="async" />
+      @if (m.pending?.status === 'sending') {
+        <span class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" [attr.aria-valuenow]="m.pending?.progress ?? 0"
+              [attr.aria-label]="'messages.thread.uploading' | transloco: { progress: m.pending?.progress ?? 0 }">
+          <span class="bar" [style.inline-size.%]="m.pending?.progress ?? 0"></span>
+        </span>
+      }
+    </a>
+  }
+
+  @if (m.sharedListing; as l) {
+    <a class="listing" [routerLink]="['listings', l.referenceNumber + '-' + l.slug] | localize">
+      @if (l.thumbnailUrl) { <img [src]="l.thumbnailUrl" alt="" loading="lazy" /> }
+      <span class="info">
+        <b dir="auto">{{ l.title || ('#' + l.referenceNumber) }}</b>
+        <small dir="auto">{{ l.city }}</small>
+        <re-price-display [price]="l.price" size="sm" [showSecondary]="false" />
+        @if (l.status !== 'Published') { <small class="gone">{{ 'messages.thread.listingUnavailable' | transloco }}</small> }
+      </span>
+    </a>
+  }
+
+  @if (m.body) { <p class="text" dir="auto">{{ m.body }}</p> }
+
+  <span class="meta">
+    <time class="tnum" [attr.datetime]="m.createdAt">{{ time() }}</time>
+    @if (mine()) {
+      @switch (state()) {
+        @case ('sending') { <re-icon name="clock" [size]="13" role="img" [attr.aria-label]="'messages.thread.sending' | transloco" /> }
+        @case ('failed') { <re-icon name="alert" [size]="13" class="err" /> }
+        @case ('sent') { <re-icon name="check" [size]="15" role="img" [attr.aria-label]="'messages.thread.sent' | transloco" /> }
+        @case ('delivered') { <re-icon name="check-check" [size]="15" role="img" [attr.aria-label]="'messages.thread.delivered' | transloco" /> }
+        @case ('read') { <re-icon name="check-check" [size]="15" class="read" role="img" [attr.aria-label]="'messages.thread.read' | transloco" /> }
+      }
+    }
+  </span>
+</div>
+
+@if (m.pending?.status === 'failed') {
+  <div class="failure" role="alert">
+    <span>{{ m.pending?.error }}</span>
+    <button type="button" (click)="retry.emit(m)"><re-icon name="refresh" [size]="13" /> {{ 'messages.thread.retry' | transloco }}</button>
+    <button type="button" (click)="discard.emit(m)"><re-icon name="trash" [size]="13" /> {{ 'messages.thread.discard' | transloco }}</button>
+  </div>
+}

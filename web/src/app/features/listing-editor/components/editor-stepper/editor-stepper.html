@@ -1,0 +1,32 @@
+<!-- Phones / tablets -->
+<div class="compact">
+  <div class="compact-text">
+    <span class="num">{{ 'editor.stepOf' | transloco: { index: index() + 1, total: items().length } }}</span>
+    <b>{{ 'editor.steps.' + current() | transloco }}</b>
+  </div>
+  <div class="bar" role="progressbar" [attr.aria-valuenow]="index() + 1" aria-valuemin="1" [attr.aria-valuemax]="items().length"
+       [attr.aria-label]="'editor.progress' | transloco">
+    <span [style.width.%]="progress()"></span>
+  </div>
+</div>
+
+<!-- Desktop -->
+<nav class="full" [attr.aria-label]="'editor.progress' | transloco">
+  <ol>
+    @for (item of items(); track item.step; let i = $index) {
+      <li>
+        <button type="button" class="item" [class.current]="item.step === current()" [class.done]="item.done && item.step !== current()"
+                [disabled]="!item.enabled" [attr.aria-current]="item.step === current() ? 'step' : null" (click)="select.emit(item.step)">
+          <span class="dot">
+            @if (item.done && item.step !== current()) { <re-icon name="check" [size]="15" /> }
+            @else { <re-icon [name]="item.icon" [size]="15" /> }
+          </span>
+          <span class="text">
+            <small class="num">{{ 'editor.stepNumber' | transloco: { index: i + 1 } }}</small>
+            <span>{{ 'editor.steps.' + item.step | transloco }}</span>
+          </span>
+        </button>
+      </li>
+    }
+  </ol>
+</nav>

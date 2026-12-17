@@ -1,0 +1,28 @@
+<form [formGroup]="form" (ngSubmit)="submit()" class="form" novalidate>
+  <div class="field">
+    <label for="phone">{{ 'auth.phone' | transloco }}</label>
+    <div class="phone-input" dir="ltr">
+      <re-icon name="smartphone" [size]="18" />
+      <input pInputText id="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" formControlName="phone"
+             [placeholder]="'auth.phonePlaceholder' | transloco" class="w-full" autofocus />
+    </div>
+    <small class="hint">{{ 'auth.phoneHint' | transloco }}</small>
+    <re-field-error [control]="form.controls.phone" [serverError]="serverErrors()['phoneNumber']" />
+  </div>
+
+  <fieldset class="field channel">
+    <legend>{{ 'auth.channel' | transloco }}</legend>
+    <div class="seg">
+      <label [class.on]="form.controls.channel.value === 'Sms'">
+        <input type="radio" formControlName="channel" value="Sms" />
+        <re-icon name="mail" [size]="16" /> {{ 'auth.channelSms' | transloco }}
+      </label>
+      <label [class.on]="form.controls.channel.value === 'WhatsApp'">
+        <input type="radio" formControlName="channel" value="WhatsApp" />
+        <re-icon name="whatsapp" [size]="16" /> {{ 'auth.channelWhatsApp' | transloco }}
+      </label>
+    </div>
+  </fieldset>
+
+  <p-button type="submit" [label]="'auth.sendCode' | transloco" [loading]="loading()" styleClass="w-full" size="large" />
+</form>

@@ -1,0 +1,44 @@
+<p-dialog [visible]="open()" (visibleChange)="open.set($event)" [modal]="true" [dismissableMask]="true" [draggable]="false"
+          [header]="title() | transloco" [style]="{ width: 'min(34rem, calc(100vw - 2rem))' }">
+  <form [formGroup]="form" (ngSubmit)="submit()" class="form" novalidate>
+    @if (hint(); as h) { <p class="hint">{{ h | transloco }}</p> }
+
+    @if (presets().length) {
+      <div class="presets" role="group" [attr.aria-label]="'admin.reason.presets' | transloco">
+        @for (p of presets(); track p) {
+          <button type="button" class="preset" [class.on]="form.controls.reason.value === p" (click)="usePreset(p)">{{ p }}</button>
+        }
+      </div>
+    }
+
+    <label class="field">
+      <span class="label">{{ 'admin.reason.reason' | transloco }}</span>
+      <textarea pTextarea formControlName="reason" rows="3" dir="auto" [maxlength]="maxLength()"
+                [placeholder]="'admin.reason.placeholder' | transloco"></textarea>
+      <small class="counter num">{{ form.controls.reason.value.length }} / {{ maxLength() }}</small>
+      <re-field-error [control]="form.controls.reason" />
+    </label>
+
+    @if (withUntil()) {
+      <div class="field">
+        <label class="label" for="until">{{ 'admin.reason.until' | transloco }} <small>({{ 'common.optional' | transloco }})</small></label>
+        <p-datepicker inputId="until" formControlName="until" [minDate]="minDate" [showTime]="true" hourFormat="24"
+                      [showIcon]="true" appendTo="body" styleClass="w-full" />
+        <span class="help">{{ 'admin.reason.untilHelp' | transloco }}</span>
+      </div>
+    }
+
+    @if (withNote()) {
+      <label class="field">
+        <span class="label">{{ 'admin.reason.note' | transloco }} <small>({{ 'common.optional' | transloco }})</small></span>
+        <textarea pTextarea formControlName="note" rows="2" dir="auto" maxlength="2000"></textarea>
+        <span class="help">{{ 'admin.reason.noteHelp' | transloco }}</span>
+      </label>
+    }
+
+    <div class="actions">
+      <p-button type="button" [label]="'common.cancel' | transloco" severity="secondary" [text]="true" (onClick)="open.set(false)" />
+      <p-button type="submit" [label]="confirmLabel() | transloco" [severity]="danger() ? 'danger' : 'primary'" [loading]="busy()" />
+    </div>
+  </form>
+</p-dialog>

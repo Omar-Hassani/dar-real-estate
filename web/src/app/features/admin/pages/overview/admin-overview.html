@@ -1,0 +1,63 @@
+<header class="page-head">
+  <div>
+    <h1>{{ 'admin.overview.title' | transloco }}</h1>
+    <p>{{ 'admin.overview.subtitle' | transloco }}</p>
+  </div>
+  <div class="chips" role="group" [attr.aria-label]="'admin.overview.period' | transloco">
+    @for (p of periods; track p) {
+      <button type="button" class="chip" [class.on]="days() === p" [attr.aria-pressed]="days() === p" (click)="days.set(p)">
+        {{ 'admin.overview.lastDays' | transloco: { count: p } }}
+      </button>
+    }
+  </div>
+</header>
+
+@let s = stats();
+@if (s === undefined) {
+  <div class="tiles">
+    @for (i of [1, 2, 3, 4, 5, 6, 7, 8]; track i) { <div class="card skeleton tile-sk"></div> }
+  </div>
+  <div class="card skeleton chart-sk"></div>
+} @else if (s === null) {
+  <div class="banner bad" role="alert">{{ 'admin.overview.error' | transloco }}</div>
+} @else {
+  <section class="tiles" [attr.aria-label]="'admin.overview.kpis' | transloco">
+    <re-stat-tile icon="shield-check" [label]="'admin.overview.pendingReviews' | transloco" [value]="n(s.pendingReviews)"
+                  link="admin/moderation" [attention]="s.pendingReviews > 0" [hint]="'admin.overview.openQueue' | transloco" />
+    <re-stat-tile icon="flag" [label]="'admin.overview.openReports' | transloco" [value]="n(s.openReports)"
+                  link="admin/reports" [attention]="s.openReports > 0" />
+    <re-stat-tile icon="building" [label]="'admin.overview.pendingAgencies' | transloco" [value]="n(s.pendingAgencies)"
+                  link="admin/agencies" [attention]="s.pendingAgencies > 0" />
+    <re-stat-tile icon="circle-check" [label]="'admin.overview.published' | transloco" [value]="n(published())" />
+    <re-stat-tile icon="plus" [label]="'admin.overview.newListings' | transloco" [value]="n(s.newListings)"
+                  [hint]="'admin.overview.inPeriod' | transloco: { count: s.periodDays }" />
+    <re-stat-tile icon="user" [label]="'admin.overview.newUsers' | transloco" [value]="n(s.newUsers)"
+                  [hint]="'admin.overview.inPeriod' | transloco: { count: s.periodDays }" />
+    <re-stat-tile icon="users" [label]="'admin.overview.totalUsers' | transloco" [value]="n(s.totalUsers)" />
+    <re-stat-tile icon="banknote" [label]="'admin.overview.rate' | transloco"
+                  [value]="s.currentUsdToSyp ? n(s.currentUsdToSyp) : '—'" [hint]="'admin.overview.rateHint' | transloco" />
+  </section>
+
+  <section class="card section">
+    <h2>{{ 'admin.overview.activity' | transloco }}</h2>
+    <p class="sub">{{ 'admin.overview.activityHint' | transloco: { count: s.periodDays } }}</p>
+    <re-line-chart [series]="series()" [labels]="dateLabels()" [title]="'admin.overview.activity' | transloco" />
+  </section>
+
+  <div class="grid-3">
+    <section class="card section">
+      <h2>{{ 'admin.overview.byStatus' | transloco }}</h2>
+      <re-bar-list [items]="byStatus()" [title]="'admin.overview.byStatus' | transloco" />
+    </section>
+    <section class="card section">
+      <h2>{{ 'admin.overview.topGovernorates' | transloco }}</h2>
+      <p class="sub">{{ 'admin.overview.publishedOnly' | transloco }}</p>
+      <re-bar-list [items]="governorates()" [title]="'admin.overview.topGovernorates' | transloco" />
+    </section>
+    <section class="card section">
+      <h2>{{ 'admin.overview.topTypes' | transloco }}</h2>
+      <p class="sub">{{ 'admin.overview.publishedOnly' | transloco }}</p>
+      <re-bar-list [items]="types()" [title]="'admin.overview.topTypes' | transloco" />
+    </section>
+  </div>
+}

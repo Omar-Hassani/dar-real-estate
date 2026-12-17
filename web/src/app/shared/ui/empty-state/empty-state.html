@@ -1,0 +1,8 @@
+<div class="empty" role="status">
+  <span class="icon"><re-icon [name]="icon()" [size]="28" /></span>
+  <h3>{{ title() | transloco: params() }}</h3>
+  @if (text(); as t) {
+    <p>{{ t | transloco: params() }}</p>
+  }
+  <div class="actions"><ng-content /></div>
+</div>

@@ -1,0 +1,73 @@
+@let l = listing();
+<div class="card panel">
+  <div class="price">
+    <re-price-display [price]="l.price" [offerType]="l.offerType" [rentPeriod]="l.rentPeriod" [negotiable]="l.isNegotiable" size="lg" />
+    @if (l.priceIndicator; as indicator) {
+      <span class="indicator" [class]="'tone-' + tone()" [attr.title]="'listing.price.indicatorHint' | transloco">
+        <re-icon name="chart" [size]="14" /> {{ 'enums.PriceIndicator.' + indicator | transloco }}
+      </span>
+    }
+    @if (l.advancePaymentMonths) {
+      <p class="advance">
+        <re-icon name="banknote" [size]="16" />
+        <span class="num">{{ 'listing.price.advance' | transloco: { count: l.advancePaymentMonths } }}</span>
+      </p>
+    }
+    <p class="rate-note">{{ 'listing.price.rateNote' | transloco }}</p>
+  </div>
+
+  @if (l.isOwner) {
+    <div class="owner">
+      <p class="owner-title">{{ 'listing.owner.title' | transloco }}</p>
+      <dl class="stats">
+        <div><dt>{{ 'listing.owner.views' | transloco }}</dt><dd><bdi class="num">{{ currency.number(l.viewCount) }}</bdi></dd></div>
+        <div><dt>{{ 'listing.owner.favorites' | transloco }}</dt><dd><bdi class="num">{{ currency.number(l.favoriteCount) }}</bdi></dd></div>
+      </dl>
+      <a [routerLink]="['dashboard', 'listings', l.id, 'edit'] | localize" class="btn primary">
+        <re-icon name="pencil" [size]="18" /> {{ 'listing.owner.edit' | transloco }}
+      </a>
+    </div>
+  } @else if (canContact()) {
+    <div class="actions">
+      @if (contact.contact()?.phoneNumber; as phone) {
+        <a [href]="'tel:' + phone" class="btn primary">
+          <re-icon name="phone" [size]="18" /> <bdi class="num" dir="ltr">{{ phone }}</bdi>
+        </a>
+      } @else {
+        <button type="button" class="btn primary" (click)="contact.call()" [disabled]="contact.loading() === 'Phone'">
+          <re-icon name="phone" [size]="18" />
+          {{ (contact.loading() === 'Phone' ? 'common.loading' : 'listing.contact.showPhone') | transloco }}
+        </button>
+      }
+      <button type="button" class="btn whatsapp" (click)="contact.whatsApp(l)" [disabled]="contact.loading() === 'WhatsApp'">
+        <re-icon name="whatsapp" [size]="18" />
+        {{ (contact.loading() === 'WhatsApp' ? 'common.loading' : 'listing.contact.whatsApp') | transloco }}
+      </button>
+      <button type="button" class="btn chat" (click)="contact.openChat(l)" [disabled]="contact.starting()">
+        <re-icon name="chat" [size]="18" />
+        {{ (contact.starting() ? 'common.loading' : 'listing.contact.message') | transloco }}
+      </button>
+    </div>
+    @if (!auth.isLoggedIn()) {
+      <p class="login-hint"><re-icon name="lock" [size]="14" /> {{ 'listing.contact.loginHint' | transloco }}</p>
+    }
+  }
+
+  <hr />
+
+  <re-advertiser-card [owner]="l.owner" [agency]="l.agency" />
+</div>
+
+@if (!l.isOwner) {
+  <aside class="card safety" [attr.aria-label]="'listing.safety.title' | transloco">
+    <h3><re-icon name="shield-check" [size]="18" /> {{ 'listing.safety.title' | transloco }}</h3>
+    <ul>
+      <li>{{ 'listing.safety.tip1' | transloco }}</li>
+      <li>{{ 'listing.safety.tip2' | transloco }}</li>
+      <li>{{ 'listing.safety.tip3' | transloco }}</li>
+    </ul>
+    <button type="button" class="report" (click)="report.emit()">
+      <re-icon name="flag" [size]="15" /> {{ 'listing.report' | transloco }}
+    </button>
+  </aside>
+}

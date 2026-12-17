@@ -1,0 +1,55 @@
+@let l = listing();
+<article class="card pc" [class.list]="layout() === 'list'" [class.active]="active()">
+  <a [routerLink]="link() | localize" class="media" [attr.aria-label]="l.title">
+    @if (l.thumbnailUrl) {
+      <img [ngSrc]="l.thumbnailUrl" fill [priority]="priority()" sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw" [alt]="l.title ?? ''" />
+    } @else {
+      <span class="no-photo"><re-icon name="image-off" [size]="32" /></span>
+    }
+
+    <span class="tags">
+      @if (l.isFeatured) {
+        <span class="tag featured">{{ 'common.featured' | transloco }}</span>
+      }
+      <span class="tag offer">{{ 'enums.OfferType.' + l.offerType | transloco }}</span>
+    </span>
+
+    @if (l.photoCount > 1) {
+      <span class="count tnum"><re-icon name="camera" [size]="13" /> {{ l.photoCount }}</span>
+    }
+  </a>
+
+  <button type="button" class="fav" [class.on]="isFavorite()" (click)="toggleFavorite($event)"
+          [attr.aria-pressed]="isFavorite()"
+          [attr.aria-label]="(isFavorite() ? 'components.propertyCard.removeFavorite' : 'components.propertyCard.addFavorite') | transloco">
+    <re-icon name="heart" [size]="18" />
+  </button>
+
+  <a [routerLink]="link() | localize" class="body">
+    <re-price-display [price]="l.price" [offerType]="l.offerType" [rentPeriod]="l.rentPeriod" size="sm" />
+    <h3 class="title">{{ l.title }}</h3>
+    <p class="loc"><re-icon name="map-pin" [size]="15" /> <span>{{ location() }}</span></p>
+
+    <ul class="specs">
+      <li class="chip">{{ l.propertyType }}</li>
+      @if (l.bedrooms) {
+        <li class="chip"><re-icon name="bed" [size]="14" />{{ 'components.propertyCard.bedrooms' | transloco: { count: l.bedrooms } }}</li>
+      }
+      @if (l.bathrooms) {
+        <li class="chip"><re-icon name="bath" [size]="14" />{{ 'components.propertyCard.bathrooms' | transloco: { count: l.bathrooms } }}</li>
+      }
+      <li class="chip"><re-icon name="ruler" [size]="14" /><bdi class="num">{{ l.area }}</bdi> {{ 'common.sqm' | transloco }}</li>
+    </ul>
+
+    <div class="foot">
+      @if (l.isVerifiedAdvertiser) {
+        <re-verified-badge kind="user" />
+      }
+      @if (l.distanceKm !== null && l.distanceKm !== undefined) {
+        <span>{{ 'components.propertyCard.distance' | transloco: { km: l.distanceKm.toFixed(1) } }}</span>
+      } @else if (l.publishedAt) {
+        <span>{{ l.publishedAt | relativeTime: language.lang() }}</span>
+      }
+    </div>
+  </a>
+</article>

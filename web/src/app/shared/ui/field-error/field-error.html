@@ -1,0 +1,5 @@
+@if (serverError(); as server) {
+  <small class="err" role="alert">{{ server }}</small>
+} @else if (error(); as e) {
+  <small class="err" role="alert">{{ e.key | transloco: e.params }}</small>
+}

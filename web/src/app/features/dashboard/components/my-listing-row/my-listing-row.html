@@ -1,0 +1,76 @@
+@let l = listing();
+<article class="card row" [class.busy]="busy()" [attr.aria-busy]="busy()">
+  <div class="thumb">
+    @if (l.thumbnailUrl) {
+      <img [ngSrc]="l.thumbnailUrl" width="320" height="240" [alt]="l.title ?? ''" [priority]="priority()" />
+    } @else {
+      <span class="no-photo"><re-icon name="image-off" [size]="24" /></span>
+    }
+    <span class="status" [class]="'st-' + l.status">{{ 'dashboard.status.' + l.status | transloco }}</span>
+  </div>
+
+  <div class="body">
+    <div class="title-row">
+      <h3 dir="auto">
+        @if (l.status === 'Published') {
+          <a [routerLink]="link() | localize">{{ l.title || ('dashboard.listings.untitled' | transloco) }}</a>
+        } @else {
+          {{ l.title || ('dashboard.listings.untitled' | transloco) }}
+        }
+      </h3>
+      @if (l.isFeatured) { <span class="featured">{{ 'common.featured' | transloco }}</span> }
+    </div>
+
+    <div class="meta">
+      <re-price-display [price]="l.price" [offerType]="l.offerType" size="sm" [showSecondary]="false" />
+      <span class="num">#{{ l.referenceNumber }}</span>
+      @if (l.publishedAt) {
+        <span>{{ 'dashboard.listings.published' | transloco: { time: (l.publishedAt | relativeTime) } }}</span>
+      } @else {
+        <span>{{ 'dashboard.listings.created' | transloco: { time: (l.createdAt | relativeTime) } }}</span>
+      }
+    </div>
+
+    @if (l.status === 'Rejected' && l.rejectionReason) {
+      <p class="reason"><re-icon name="alert" [size]="15" /> <span><b>{{ 'dashboard.listings.rejectedBecause' | transloco }}</b> {{ l.rejectionReason }}</span></p>
+    }
+    @if (daysLeft(); as days) {
+      @if (days <= 7) {
+        <p class="expiry"><re-icon name="clock" [size]="15" /> {{ 'dashboard.listings.expiresIn' | transloco: { count: days } }}</p>
+      }
+    } @else if (daysLeft() === 0) {
+      <p class="expiry"><re-icon name="clock" [size]="15" /> {{ 'dashboard.listings.expiresToday' | transloco }}</p>
+    }
+
+    <ul class="stats" [attr.aria-label]="'dashboard.listings.statsLabel' | transloco">
+      <li><re-icon name="eye" [size]="15" /> <span class="num">{{ currency.number(l.viewCount) }}</span> {{ 'dashboard.listings.views' | transloco }}</li>
+      <li><re-icon name="heart" [size]="15" /> <span class="num">{{ currency.number(l.favoriteCount) }}</span> {{ 'dashboard.listings.favorites' | transloco }}</li>
+      <li><re-icon name="phone" [size]="15" /> <span class="num">{{ currency.number(l.contactCount) }}</span> {{ 'dashboard.listings.contacts' | transloco }}</li>
+    </ul>
+  </div>
+
+  <div class="actions">
+    @if (submittable()) {
+      <a [routerLink]="editLink() | localize" [queryParams]="{ step: 'review' }" class="btn small primary">
+        <re-icon name="upload" [size]="15" /> {{ (l.status === 'Rejected' ? 'dashboard.listings.fixAndResubmit' : 'dashboard.listings.complete') | transloco }}
+      </a>
+    }
+    @if (l.canRenew) {
+      <button type="button" class="btn small primary" (click)="action.emit('renew')" [disabled]="busy()">
+        <re-icon name="refresh" [size]="15" /> {{ 'dashboard.listings.renew' | transloco }}
+      </button>
+    }
+    @if (editable()) {
+      <a [routerLink]="editLink() | localize" class="btn small"><re-icon name="pencil" [size]="15" /> {{ 'common.edit' | transloco }}</a>
+    }
+    @if (closable()) {
+      <button type="button" class="btn small" (click)="action.emit('close')" [disabled]="busy()">
+        <re-icon name="key" [size]="15" /> {{ (l.offerType === 'Rent' ? 'dashboard.listings.markRented' : 'dashboard.listings.markSold') | transloco }}
+      </button>
+    }
+    <button type="button" class="btn small danger icon-only" (click)="action.emit('delete')" [disabled]="busy()"
+            [attr.aria-label]="'common.delete' | transloco" [attr.title]="'common.delete' | transloco">
+      <re-icon name="trash" [size]="15" />
+    </button>
+  </div>
+</article>

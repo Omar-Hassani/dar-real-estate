@@ -1,0 +1,39 @@
+<header class="step-head">
+  <h2>{{ 'editor.location.title' | transloco }}</h2>
+  <p>{{ 'editor.location.subtitle' | transloco }}</p>
+</header>
+
+<ng-container [formGroup]="group">
+  <section class="card section">
+    <h3>{{ 'editor.location.addressTitle' | transloco }}</h3>
+    <div class="field">
+      <re-location-selector formControlName="place" layout="row" [allowClear]="false"
+                            [invalid]="group.controls.place.touched && group.controls.place.invalid" />
+      <re-field-error [control]="group.controls.place" [serverError]="editor.serverErrors()['cityId'] || editor.serverErrors()['governorateId']" />
+    </div>
+    <label class="field">
+      <span class="label">{{ 'editor.location.addressDetails' | transloco }} <small>({{ 'common.optional' | transloco }})</small></span>
+      <input pInputText formControlName="addressDetails" dir="auto" maxlength="500"
+             [placeholder]="'editor.location.addressPlaceholder' | transloco" />
+      <span class="help">{{ 'editor.location.addressHelp' | transloco }}</span>
+      <re-field-error [control]="group.controls.addressDetails" />
+    </label>
+  </section>
+
+  <section class="card section">
+    <h3>{{ 'editor.location.mapTitle' | transloco }} <small class="opt">({{ 'common.optional' | transloco }})</small></h3>
+    <p class="sub">{{ 'editor.location.mapHint' | transloco }}</p>
+    <div class="map">
+      <re-map-picker formControlName="point" [fallbackCenter]="fallbackCenter()" (picked)="onPicked($event)" />
+    </div>
+    <re-field-error [serverError]="editor.serverErrors()['location']" />
+
+    <label class="switch-row">
+      <span class="text">
+        <b><re-icon name="lock" [size]="15" /> {{ 'editor.location.hideExact' | transloco }}</b>
+        <small>{{ 'editor.location.hideExactHelp' | transloco }}</small>
+      </span>
+      <p-toggleswitch formControlName="hideExactLocation" />
+    </label>
+  </section>
+</ng-container>

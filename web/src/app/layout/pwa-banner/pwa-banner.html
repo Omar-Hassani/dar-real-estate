@@ -1,0 +1,24 @@
+@switch (pwa.banner()) {
+  @case ('update') {
+    <div class="banner" role="status">
+      <re-icon name="refresh" [size]="20" class="lead-icon" />
+      <span class="text"><b>{{ 'pwa.updateTitle' | transloco }}</b><small>{{ 'pwa.updateText' | transloco }}</small></span>
+      <button type="button" class="btn primary" (click)="pwa.reload()">{{ 'pwa.reload' | transloco }}</button>
+    </div>
+  }
+  @case ('install') {
+    <div class="banner" role="dialog" [attr.aria-label]="'pwa.installTitle' | transloco">
+      <re-logo [size]="36" [showName]="false" />
+      <span class="text"><b>{{ 'pwa.installTitle' | transloco }}</b><small>{{ 'pwa.installText' | transloco }}</small></span>
+      <button type="button" class="btn primary" (click)="pwa.install()">{{ 'pwa.install' | transloco }}</button>
+      <button type="button" class="close" (click)="pwa.dismiss()" [attr.aria-label]="'pwa.notNow' | transloco"><re-icon name="x" [size]="18" /></button>
+    </div>
+  }
+  @case ('ios') {
+    <div class="banner" role="dialog" [attr.aria-label]="'pwa.installTitle' | transloco">
+      <re-logo [size]="36" [showName]="false" />
+      <span class="text"><b>{{ 'pwa.installTitle' | transloco }}</b><small>{{ 'pwa.iosText' | transloco }}</small></span>
+      <button type="button" class="close" (click)="pwa.dismiss()" [attr.aria-label]="'pwa.notNow' | transloco"><re-icon name="x" [size]="18" /></button>
+    </div>
+  }
+}

@@ -1,0 +1,90 @@
+@use '../dash-page';
+
+.quota-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+
+  h2 { font-size: 1.0625rem; font-weight: 700; }
+  b { font-size: 1.25rem; }
+}
+
+.bar {
+  height: 0.5rem;
+  border-radius: 999px;
+  background: var(--surface-2);
+  overflow: hidden;
+
+  span { display: block; height: 100%; border-radius: inherit; background: var(--primary); }
+  &.full span { background: var(--accent); }
+}
+
+.stats {
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  @media (min-width: 40rem) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  @media (min-width: 80rem) { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}
+
+.stat-sk { height: 7rem; }
+
+.stat {
+  display: grid;
+  gap: 0.25rem;
+  padding: 1rem;
+  color: var(--fg);
+  text-decoration: none;
+
+  &:hover { border-color: var(--primary); }
+
+  .stat-icon {
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 0.625rem;
+    background: var(--surface-2);
+    color: var(--muted);
+  }
+  .stat-count { font-size: 1.625rem; font-weight: 800; line-height: 1.2; }
+  .stat-label { color: var(--muted); font-size: 0.8125rem; }
+
+  &.tone-primary .stat-icon { background: var(--primary-soft); color: var(--primary); }
+  &.tone-accent .stat-icon { background: var(--accent-soft); color: var(--accent-ink); }
+  &.tone-danger .stat-icon { background: color-mix(in srgb, var(--danger) 12%, transparent); color: var(--danger); }
+}
+
+.shortcuts {
+  display: grid;
+  gap: 0.75rem;
+  @media (min-width: 48rem) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+.shortcut {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  padding: 1rem 1.125rem;
+  color: var(--fg);
+  text-decoration: none;
+
+  re-icon { color: var(--primary); }
+  span { display: grid; }
+  small { color: var(--muted); font-size: 0.8125rem; }
+  &:hover { border-color: var(--primary); }
+}
+
+.todo {
+  display: grid;
+  gap: 0.375rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.875rem;
+
+  li { display: flex; align-items: center; gap: 0.375rem; }
+  re-icon { color: var(--accent); }
+}

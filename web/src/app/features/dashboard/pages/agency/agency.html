@@ -1,0 +1,76 @@
+<header class="page-head">
+  <div>
+    <h1>{{ 'dashboard.agency.title' | transloco }}</h1>
+    <p>{{ 'dashboard.agency.subtitle' | transloco }}</p>
+  </div>
+</header>
+
+@switch (state()) {
+  @case ('loading') { <div class="card skeleton sk"></div> }
+
+  @case ('error') {
+    <re-empty-state icon="cloud-off" title="dashboard.agency.errorTitle" text="dashboard.agency.errorText">
+      <button type="button" class="btn primary" (click)="load()"><re-icon name="refresh" [size]="16" /> {{ 'common.retry' | transloco }}</button>
+    </re-empty-state>
+  }
+
+  @case ('none') {
+    <section class="card section intro">
+      <h2>{{ 'dashboard.agency.applyTitle' | transloco }}</h2>
+      <ul class="benefits">
+        <li><re-icon name="badge-check" [size]="17" /> {{ 'dashboard.agency.benefit1' | transloco }}</li>
+        <li><re-icon name="building" [size]="17" /> {{ 'dashboard.agency.benefit2' | transloco }}</li>
+        <li><re-icon name="chart" [size]="17" /> {{ 'dashboard.agency.benefit3' | transloco }}</li>
+      </ul>
+    </section>
+    @if (!phoneVerified()) {
+      <div class="banner warn" role="alert"><re-icon name="smartphone" [size]="17" /> {{ 'dashboard.agency.phoneRequired' | transloco }}</div>
+    }
+    <section class="card section">
+      <h2>{{ 'dashboard.agency.formTitle' | transloco }}</h2>
+      <re-agency-form (saved)="onSaved($event)" />
+    </section>
+  }
+
+  @case ('ready') {
+    @if (agency(); as a) {
+      @switch (a.verificationStatus) {
+        @case ('Verified') {
+          <div class="banner ok" role="status">
+            <re-icon name="badge-check" [size]="18" /> {{ 'dashboard.agency.status.Verified' | transloco }}
+            <a [routerLink]="['agencies', a.slug] | localize" class="link">{{ 'dashboard.agency.viewPublic' | transloco }}</a>
+          </div>
+        }
+        @case ('Rejected') { <div class="banner danger" role="alert"><re-icon name="alert" [size]="18" /> {{ 'dashboard.agency.status.Rejected' | transloco }}</div> }
+        @case ('Pending') { <div class="banner info" role="status"><re-icon name="clock" [size]="18" /> {{ 'dashboard.agency.status.Pending' | transloco }}</div> }
+        @default { <div class="banner warn" role="status"><re-icon name="info" [size]="18" /> {{ 'dashboard.agency.status.Unverified' | transloco }}</div> }
+      }
+
+      <section class="card section logo-section" aria-labelledby="logo-title">
+        <re-avatar [src]="a.logoUrl" [name]="a.nameAr" [size]="80" shape="rounded" />
+        <div class="logo-text">
+          <h2 id="logo-title">{{ 'dashboard.agency.logo' | transloco }}</h2>
+          <span class="help">{{ 'dashboard.agency.logoHelp' | transloco: { max: maxLogoMb } }}</span>
+          <label class="btn small" [class.disabled]="uploading()">
+            <re-icon name="camera" [size]="15" /> {{ (uploading() ? 'common.loading' : 'dashboard.agency.changeLogo') | transloco }}
+            <input #logo type="file" accept="image/*" class="visually-hidden" [disabled]="uploading()" (change)="onLogo(logo)" />
+          </label>
+        </div>
+      </section>
+
+      <section class="card section" aria-labelledby="agency-details-title">
+        <h2 id="agency-details-title">{{ 'dashboard.agency.formTitle' | transloco }}</h2>
+        <p class="sub">{{ 'dashboard.agency.licenseChangeNote' | transloco }}</p>
+        <re-agency-form [agency]="a" (saved)="onSaved($event)" />
+      </section>
+
+      @if (a.verificationStatus !== 'Verified') {
+        <section class="card section" aria-labelledby="docs-title">
+          <h2 id="docs-title">{{ 'dashboard.agency.documents' | transloco }}</h2>
+          <p class="sub">{{ 'dashboard.agency.documentsHelp' | transloco }}</p>
+          <re-agency-documents />
+        </section>
+      }
+    }
+  }
+}

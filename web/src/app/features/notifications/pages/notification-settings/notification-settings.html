@@ -1,0 +1,140 @@
+<header class="page-head">
+  <div>
+    <a [routerLink]="'dashboard/notifications' | localize" class="back">
+      <re-icon name="arrow-right" [size]="16" class="flip-rtl" /> {{ 'notifications.prefs.back' | transloco }}
+    </a>
+    <h1>{{ 'notifications.prefs.title' | transloco }}</h1>
+    <p>{{ 'notifications.prefs.subtitle' | transloco }}</p>
+  </div>
+</header>
+
+@let s = settings();
+@if (failed()) {
+  <div class="banner danger" role="alert">
+    <re-icon name="alert" [size]="17" /> {{ 'errors.unknown' | transloco }}
+    <button type="button" class="btn small" (click)="load()">{{ 'common.retry' | transloco }}</button>
+  </div>
+} @else if (!s) {
+  <div class="card section" aria-hidden="true"><span class="skeleton sk"></span><span class="skeleton sk"></span></div>
+} @else {
+  <form class="form" (submit)="$event.preventDefault(); save()">
+    <!-- Type × channel -->
+    <section class="card section" aria-labelledby="prefs-matrix">
+      <h2 id="prefs-matrix">{{ 'notifications.prefs.matrix' | transloco }}</h2>
+      <p class="sub">{{ 'notifications.prefs.matrixHint' | transloco }}</p>
+
+      @if (!s.hasEmail) { <p class="banner warn"><re-icon name="mail" [size]="16" /> {{ 'notifications.prefs.noEmail' | transloco }}</p> }
+      @if (!s.hasPhone) { <p class="banner warn"><re-icon name="phone" [size]="16" /> {{ 'notifications.prefs.noPhone' | transloco }}</p> }
+      <p class="note">
+        <re-icon name="bell" [size]="15" />
+        @if (s.pushDevices) {
+          {{ 'notifications.prefs.pushDevices' | transloco: { count: s.pushDevices } }}
+        } @else {
+          {{ 'notifications.prefs.noPush' | transloco }}
+        }
+      </p>
+
+      <div class="matrix-wrap">
+        <table class="matrix">
+          <thead>
+            <tr>
+              <th scope="col">{{ 'notifications.prefs.type' | transloco }}</th>
+              @for (c of channels; track c) { <th scope="col">{{ 'enums.NotificationChannel.' + c | transloco }}</th> }
+            </tr>
+          </thead>
+          <tbody>
+            @for (row of s.types; track row.type) {
+              <tr>
+                <th scope="row">{{ 'enums.NotificationType.' + row.type | transloco }}</th>
+                @for (cell of row.channels; track cell.channel) {
+                  @let typeLabel = 'enums.NotificationType.' + row.type | transloco;
+                  @let channelLabel = 'enums.NotificationChannel.' + cell.channel | transloco;
+                  <td>
+                    <input type="checkbox" [checked]="cell.locked || isOn(row.type, cell.channel)" [disabled]="cell.locked"
+                           (change)="toggle(row.type, cell.channel, $any($event.target).checked)"
+                           [attr.aria-label]="'notifications.prefs.cell' | transloco: { type: typeLabel, channel: channelLabel }"
+                           [attr.title]="cell.locked ? ('notifications.prefs.locked' | transloco) : null" />
+                  </td>
+                }
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Browser push on this device -->
+    <section class="card section" aria-labelledby="prefs-push">
+      <h2 id="prefs-push">{{ 'notifications.push.title' | transloco }}</h2>
+      <p class="sub">{{ 'notifications.push.hint' | transloco }}</p>
+      @let ps = push.state();
+      <p class="push-state" [class]="'st-' + ps" role="status">
+        <re-icon [name]="ps === 'on' ? 'circle-check' : ps === 'denied' ? 'ban' : 'bell'" [size]="17" />
+        {{ 'notifications.push.state.' + ps | transloco }}
+      </p>
+      <div class="actions push-actions">
+        @if (ps === 'off') {
+          <button type="button" class="btn primary" (click)="enablePush()" [disabled]="push.busy()">
+            <re-icon name="bell" [size]="16" /> {{ 'notifications.push.enable' | transloco }}
+          </button>
+        }
+        @if (ps === 'on') {
+          <button type="button" class="btn" (click)="testPush()" [disabled]="testing()">
+            <re-icon name="send" [size]="16" class="flip-rtl" /> {{ 'notifications.push.test' | transloco }}
+          </button>
+          <button type="button" class="btn danger" (click)="disablePush()" [disabled]="push.busy()">
+            {{ 'notifications.push.disable' | transloco }}
+          </button>
+        }
+      </div>
+    </section>
+
+    <!-- Quiet hours -->
+    <section class="card section" aria-labelledby="prefs-quiet">
+      <h2 id="prefs-quiet">{{ 'notifications.prefs.quiet' | transloco }}</h2>
+      <p class="sub">{{ 'notifications.prefs.quietHint' | transloco }}</p>
+      <label class="switch-row">
+        <p-toggleswitch [ngModel]="quietEnabled()" (ngModelChange)="quietEnabled.set($event)" name="quiet" inputId="quiet-enabled" />
+        <span>{{ 'notifications.prefs.quietEnabled' | transloco }}</span>
+      </label>
+      @if (quietEnabled()) {
+        <div class="row">
+          <label class="field">
+            <span class="label">{{ 'notifications.prefs.from' | transloco }}</span>
+            <input type="time" lang="en-GB" dir="ltr" name="start" [ngModel]="quietStart()" (ngModelChange)="quietStart.set($event)" required />
+          </label>
+          <label class="field">
+            <span class="label">{{ 'notifications.prefs.to' | transloco }}</span>
+            <input type="time" lang="en-GB" dir="ltr" name="end" [ngModel]="quietEnd()" (ngModelChange)="quietEnd.set($event)" required />
+          </label>
+          <label class="field">
+            <span class="label">{{ 'notifications.prefs.timeZone' | transloco }}</span>
+            <select name="zone" [ngModel]="timeZone()" (ngModelChange)="timeZone.set($event)">
+              @for (z of zones(); track z) { <option [value]="z">{{ zoneLabel(z) }}</option> }
+            </select>
+          </label>
+        </div>
+        @if (quietInvalid()) { <p class="help err" role="alert">{{ 'notifications.prefs.invalidTime' | transloco }}</p> }
+      }
+    </section>
+
+    <!-- General -->
+    <section class="card section" aria-labelledby="prefs-general">
+      <h2 id="prefs-general">{{ 'notifications.prefs.general' | transloco }}</h2>
+      <label class="switch-row">
+        <p-toggleswitch [ngModel]="sound()" (ngModelChange)="sound.set($event)" name="sound" inputId="sound" />
+        <span><b>{{ 'notifications.prefs.sound' | transloco }}</b><small>{{ 'notifications.prefs.soundHint' | transloco }}</small></span>
+      </label>
+      <label class="switch-row">
+        <p-toggleswitch [ngModel]="digest()" (ngModelChange)="digest.set($event)" name="digest" inputId="digest" />
+        <span><b>{{ 'notifications.prefs.digest' | transloco }}</b><small>{{ 'notifications.prefs.digestHint' | transloco }}</small></span>
+      </label>
+    </section>
+
+    <div class="actions">
+      <button type="submit" class="btn primary" [disabled]="saving() || quietInvalid()">
+        {{ (saving() ? 'common.loading' : 'notifications.prefs.save') | transloco }}
+      </button>
+    </div>
+  </form>
+}

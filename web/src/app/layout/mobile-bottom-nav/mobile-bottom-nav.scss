@@ -1,0 +1,56 @@
+.bottom-nav {
+  position: fixed;
+  inset-inline: 0;
+  inset-block-end: 0;
+  z-index: 60;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  align-items: end;
+  height: calc(var(--bottom-nav-h) + env(safe-area-inset-bottom, 0px));
+  padding-block-end: env(safe-area-inset-bottom, 0px);
+  padding-inline: max(0.25rem, env(safe-area-inset-left, 0px));
+  background: var(--surface);
+  border-block-start: 1px solid var(--line);
+  box-shadow: 0 -4px 16px rgb(0 0 0 / 4%);
+
+  a {
+    display: grid;
+    justify-items: center;
+    gap: 0.125rem;
+    padding-block: 0.5rem;
+    color: var(--muted);
+    font-size: 0.6875rem;
+    font-weight: 500;
+    text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
+
+    &.on { color: var(--primary); font-weight: 700; }
+  }
+}
+
+.icon-wrap { position: relative; display: inline-flex; }
+
+.dot {
+  position: absolute;
+  inset-block-start: -2px;
+  inset-inline-end: -4px;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--fav);
+}
+
+.fab {
+  width: 3rem;
+  height: 3rem;
+  border-radius: 1rem;
+  background: var(--primary);
+  color: var(--on-primary);
+  display: grid;
+  place-items: center;
+  margin-block-start: -1.5rem;
+  box-shadow: var(--shadow-card);
+}
+
+/* Component CSS is unlayered and beats Tailwind utilities, so visibility is set here, not with md:hidden. */
+@media (min-width: 48rem) { .bottom-nav { display: none; } }

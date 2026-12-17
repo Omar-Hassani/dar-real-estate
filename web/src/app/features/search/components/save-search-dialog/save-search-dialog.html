@@ -1,0 +1,29 @@
+<p-dialog [visible]="open()" (visibleChange)="open.set($event)" [modal]="true" [dismissableMask]="true" [draggable]="false"
+          [header]="'search.saveDialog.title' | transloco" [style]="{ width: 'min(30rem, calc(100vw - 2rem))' }">
+  <form [formGroup]="form" (ngSubmit)="save()" class="form" novalidate>
+    <label class="field">
+      <span>{{ 'search.saveDialog.name' | transloco }}</span>
+      <input pInputText formControlName="name" [placeholder]="'search.saveDialog.namePlaceholder' | transloco" class="w-full" />
+      <re-field-error [control]="form.controls.name" />
+    </label>
+
+    <label class="switch-row">
+      <span>{{ 'search.saveDialog.notify' | transloco }}</span>
+      <p-toggleswitch formControlName="notificationsEnabled" />
+    </label>
+
+    @if (form.controls.notificationsEnabled.value) {
+      <div class="field">
+        <span>{{ 'search.saveDialog.frequency' | transloco }}</span>
+        <p-selectbutton [options]="frequencies" formControlName="frequency" [allowEmpty]="false">
+          <ng-template #item let-f>{{ 'enums.NotificationFrequency.' + f | transloco }}</ng-template>
+        </p-selectbutton>
+      </div>
+    }
+
+    <div class="actions">
+      <p-button type="button" [label]="'common.cancel' | transloco" severity="secondary" [text]="true" (onClick)="open.set(false)" />
+      <p-button type="submit" [label]="'search.saveDialog.save' | transloco" [loading]="saving()" />
+    </div>
+  </form>
+</p-dialog>

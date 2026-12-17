@@ -1,0 +1,39 @@
+<header class="page-head">
+  <div>
+    <h1>{{ 'dashboard.favorites.title' | transloco }}</h1>
+    @if (items(); as list) { <p class="tnum">{{ 'dashboard.favorites.count' | transloco: { count: list.length } }}</p> }
+  </div>
+</header>
+
+@if (offline()) {
+  <div class="banner warn" role="status"><re-icon name="cloud-off" [size]="17" /> {{ 'dashboard.favorites.offline' | transloco }}</div>
+}
+
+@let list = items();
+@if (list === null) {
+  <div class="grid">
+    @for (p of placeholders; track p) { <re-skeleton-card /> }
+  </div>
+} @else if (list.length === 0) {
+  <re-empty-state icon="heart" title="dashboard.favorites.emptyTitle" text="dashboard.favorites.emptyText">
+    <a [routerLink]="'search' | localize" class="btn primary"><re-icon name="search" [size]="16" /> {{ 'dashboard.favorites.browse' | transloco }}</a>
+  </re-empty-state>
+} @else {
+  <div class="grid">
+    @for (f of list; track f.listing.id) {
+      <div class="item" [class.unavailable]="!f.isAvailable">
+        <re-property-card [listing]="f.listing" [priority]="f.listing.id === firstId()" />
+        @if (!f.isAvailable) {
+          <span class="flag gone"><re-icon name="info" [size]="14" /> {{ 'dashboard.favorites.unavailable' | transloco }}</span>
+        } @else if (priceDrop(f); as drop) {
+          <span class="flag drop"><re-icon name="arrow-up-down" [size]="14" /> {{ 'dashboard.favorites.priceDropped' | transloco: { percent: drop } }}</span>
+        }
+      </div>
+    }
+  </div>
+  @if (hasNext()) {
+    <button type="button" class="btn more" (click)="loadMore()" [disabled]="loadingMore()">
+      {{ (loadingMore() ? 'common.loading' : 'common.more') | transloco }}
+    </button>
+  }
+}

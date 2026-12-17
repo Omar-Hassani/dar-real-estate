@@ -1,0 +1,134 @@
+<header class="step-head">
+  <h2>{{ 'editor.details.title' | transloco }}</h2>
+  <p>{{ 'editor.details.subtitle' | transloco }}</p>
+</header>
+
+<ng-container [formGroup]="group">
+  <!-- Size & rooms -->
+  <section class="card section">
+    <h3>{{ 'editor.details.sizeTitle' | transloco }}</h3>
+    <div class="row">
+      <label class="field">
+        <span class="label">{{ 'editor.details.area' | transloco }}</span>
+        <p-inputnumber formControlName="area" [min]="1" [max]="9999999" locale="en-US" [useGrouping]="true" suffix=" m²"
+                       inputId="area" styleClass="w-full" [placeholder]="'editor.details.areaPlaceholder' | transloco" />
+        <re-field-error [control]="group.controls.area" [serverError]="editor.serverErrors()['area']" />
+      </label>
+      @if (showPlot()) {
+        <label class="field">
+          <span class="label">{{ 'editor.details.plotArea' | transloco }} <small>({{ 'common.optional' | transloco }})</small></span>
+          <p-inputnumber formControlName="plotArea" [min]="1" locale="en-US" [useGrouping]="true" suffix=" m²" inputId="plotArea" styleClass="w-full" />
+          <re-field-error [control]="group.controls.plotArea" />
+        </label>
+      }
+    </div>
+
+    @if (showRooms()) {
+      <div class="inline">
+        <div class="field">
+          <span class="label">{{ 'listing.facts.bedrooms' | transloco }}</span>
+          <re-count-stepper formControlName="bedrooms" [min]="0" [max]="50" [start]="2" [label]="'listing.facts.bedrooms' | transloco" />
+        </div>
+        <div class="field">
+          <span class="label">{{ 'listing.facts.bathrooms' | transloco }}</span>
+          <re-count-stepper formControlName="bathrooms" [min]="0" [max]="30" [start]="1" [label]="'listing.facts.bathrooms' | transloco" />
+        </div>
+        <div class="field">
+          <span class="label">{{ 'listing.facts.livingRooms' | transloco }}</span>
+          <re-count-stepper formControlName="livingRooms" [min]="0" [max]="20" [start]="1" [label]="'listing.facts.livingRooms' | transloco" />
+        </div>
+      </div>
+    }
+
+    <div class="inline">
+      @if (showFloor()) {
+        <div class="field">
+          <span class="label">{{ 'listing.facts.floor' | transloco }}</span>
+          <re-count-stepper formControlName="floor" [min]="-5" [max]="200" [start]="1" [names]="floorNames()" [label]="'listing.facts.floor' | transloco" />
+        </div>
+      }
+      @if (residential()) {
+        <div class="field">
+          <span class="label">{{ 'listing.facts.totalFloors' | transloco }}</span>
+          <re-count-stepper formControlName="totalFloors" [min]="1" [max]="200" [start]="showFloor() ? 4 : 1" [label]="'listing.facts.totalFloors' | transloco" />
+        </div>
+      }
+      <label class="field year">
+        <span class="label">{{ 'listing.facts.buildYear' | transloco }} <small>({{ 'common.optional' | transloco }})</small></span>
+        <p-inputnumber formControlName="buildYear" [min]="1800" [max]="editor.maxYear" [useGrouping]="false" inputId="buildYear" styleClass="w-full" placeholder="2015" />
+        <re-field-error [control]="group.controls.buildYear" />
+      </label>
+    </div>
+    @if (group.errors?.['floorOrder'] && (group.controls.floor.dirty || group.controls.totalFloors.dirty)) {
+      <p class="group-error" role="alert">{{ 'validation.floorOrder' | transloco }}</p>
+    }
+  </section>
+
+  <!-- Condition -->
+  <section class="card section">
+    <h3>{{ 'editor.details.conditionTitle' | transloco }}</h3>
+    <div class="field">
+      <span class="label">{{ 'listing.facts.finishing' | transloco }}</span>
+      <re-choice-chips formControlName="finishing" [options]="finishings()" [allowEmpty]="true" [ariaLabel]="'listing.facts.finishing' | transloco" />
+    </div>
+    @if (residential()) {
+      <div class="field">
+        <span class="label">{{ 'listing.facts.furnishing' | transloco }}</span>
+        <re-choice-chips formControlName="furnishing" [options]="furnishings()" [ariaLabel]="'listing.facts.furnishing' | transloco" />
+      </div>
+    }
+    <div class="field">
+      <span class="label">{{ 'listing.facts.direction' | transloco }}</span>
+      <re-choice-chips formControlName="direction" [options]="directions()" [multiple]="true" [ariaLabel]="'listing.facts.direction' | transloco" />
+    </div>
+  </section>
+
+  <!-- Syria -->
+  <section class="card section syria">
+    <h3><re-icon name="zap" [size]="18" /> {{ 'listing.sections.services' | transloco }}</h3>
+    <p class="sub">{{ 'editor.details.servicesHint' | transloco }}</p>
+
+    <div class="field">
+      <span class="label">{{ 'listing.facts.ownership' | transloco }}</span>
+      <re-choice-chips formControlName="ownershipTypeId" [options]="ownerships()" [allowEmpty]="true" [ariaLabel]="'listing.facts.ownership' | transloco" />
+      <span class="help">{{ 'editor.details.ownershipHelp' | transloco }}</span>
+    </div>
+
+    <div class="field">
+      <span class="label">{{ 'editor.details.electricity' | transloco }}</span>
+      <div class="inline">
+        <re-count-stepper formControlName="electricityHours" [min]="0" [max]="24" [start]="8" [label]="'editor.details.electricity' | transloco" />
+        <span class="help">{{ 'editor.details.electricityHelp' | transloco }}</span>
+      </div>
+      <re-field-error [control]="group.controls.electricityHours" />
+    </div>
+
+    <div class="field">
+      <span class="label">{{ 'listing.facts.powerBackup' | transloco }}</span>
+      <re-choice-chips formControlName="powerBackup" [options]="backups()" [multiple]="true" [ariaLabel]="'listing.facts.powerBackup' | transloco" />
+    </div>
+
+    <div class="field">
+      <span class="label">{{ 'listing.facts.water' | transloco }}</span>
+      <re-choice-chips formControlName="waterSource" [options]="waters()" [multiple]="true" [ariaLabel]="'listing.facts.water' | transloco" />
+    </div>
+  </section>
+
+  <!-- Amenities -->
+  <section class="card section">
+    <h3>{{ 'listing.sections.amenities' | transloco }}</h3>
+    @for (g of reference.amenityGroups(); track g.category) {
+      <div class="field">
+        <span class="label">{{ 'enums.AmenityCategory.' + g.category | transloco }}</span>
+        <div class="amenities" role="group" [attr.aria-label]="'enums.AmenityCategory.' + g.category | transloco">
+          @for (a of g.items; track a.id) {
+            <button type="button" class="amenity" [class.on]="selectedAmenities().has(a.id)" [attr.aria-pressed]="selectedAmenities().has(a.id)"
+                    (click)="toggleAmenity(a.id)">
+              <re-icon [name]="a.icon ?? 'check'" [size]="16" /> {{ a.name }}
+            </button>
+          }
+        </div>
+      </div>
+    }
+  </section>
+</ng-container>

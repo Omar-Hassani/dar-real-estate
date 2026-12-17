@@ -1,0 +1,40 @@
+:host { display: inline-block; }
+
+.stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  height: 2.75rem;
+  padding: 0.25rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-ctl);
+  background: var(--surface);
+
+  &:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+}
+
+.btn {
+  display: grid;
+  place-items: center;
+  width: 2.125rem;
+  height: 2.125rem;
+  border: 0;
+  border-radius: calc(var(--radius-ctl) - 0.125rem);
+  background: var(--surface-2);
+  color: var(--fg);
+  font: inherit;
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+
+  &:hover:not(:disabled) { background: var(--primary-soft); color: var(--primary); }
+  &:disabled { opacity: 0.4; cursor: not-allowed; }
+}
+
+.value {
+  min-width: 3.25rem;
+  text-align: center;
+  font-weight: 700;
+
+  &.empty { color: var(--muted); font-weight: 400; }
+}

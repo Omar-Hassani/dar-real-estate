@@ -1,0 +1,13 @@
+<p-drawer [visible]="open()" (visibleChange)="open.set($event)" position="bottom" [modal]="true" [blockScroll]="true"
+          styleClass="filters-sheet" [showCloseIcon]="true">
+  <div class="sheet-body">
+    <re-filter-panel [filters]="draft()" (filtersChange)="draft.set($event)" />
+  </div>
+
+  <ng-template #footer>
+    <div class="sheet-footer">
+      <p-button [label]="count() === null ? ('common.apply' | transloco) : ('components.filters.showResults' | transloco: { count: currency.number(count()!) })"
+                (onClick)="apply()" styleClass="w-full" size="large" />
+    </div>
+  </ng-template>
+</p-drawer>

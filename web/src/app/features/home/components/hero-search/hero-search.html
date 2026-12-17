@@ -1,0 +1,44 @@
+<form class="search" role="search" [attr.aria-label]="'home.hero.searchLabel' | transloco" (ngSubmit)="search()">
+  <div class="tabs" role="tablist">
+    <button type="button" role="tab" [attr.aria-selected]="offerType() === 'Sale'" [class.on]="offerType() === 'Sale'" (click)="offerType.set('Sale')">
+      {{ 'enums.OfferTypeShort.Sale' | transloco }}
+    </button>
+    <button type="button" role="tab" [attr.aria-selected]="offerType() === 'Rent'" [class.on]="offerType() === 'Rent'" (click)="offerType.set('Rent')">
+      {{ 'enums.OfferTypeShort.Rent' | transloco }}
+    </button>
+  </div>
+
+  <div class="fields">
+    <label class="field">
+      <span class="label"><re-icon name="map-pin" [size]="15" /> {{ 'home.hero.governorate' | transloco }}</span>
+      <p-select [options]="reference.governorates()" optionLabel="name" optionValue="id" name="governorate"
+                [ngModel]="governorateId()" (ngModelChange)="governorateId.set($event)"
+                [placeholder]="'home.hero.anyGovernorate' | transloco" [showClear]="true" appendTo="body" styleClass="w-full" />
+    </label>
+
+    <label class="field">
+      <span class="label"><re-icon name="home" [size]="15" /> {{ 'home.hero.propertyType' | transloco }}</span>
+      <p-select [options]="reference.propertyTypes()" optionLabel="name" optionValue="id" name="type"
+                [ngModel]="propertyTypeId()" (ngModelChange)="propertyTypeId.set($event)"
+                [placeholder]="'home.hero.anyType' | transloco" [showClear]="true" appendTo="body" styleClass="w-full" />
+    </label>
+
+    <label class="field">
+      <span class="label"><re-icon name="banknote" [size]="15" /> {{ 'home.hero.maxPrice' | transloco }} ({{ 'currency.symbol' + currency.currency() | transloco }})</span>
+      <p-inputnumber name="maxPrice" [ngModel]="maxPrice()" (ngModelChange)="maxPrice.set($event)" locale="en-US" [min]="0"
+                     [placeholder]="'home.hero.maxPricePlaceholder' | transloco" styleClass="w-full" inputStyleClass="w-full" />
+    </label>
+
+    <p-button type="submit" [label]="'home.hero.search' | transloco" icon="" styleClass="go" size="large">
+      <ng-template #icon><re-icon name="search" [size]="18" /></ng-template>
+    </p-button>
+  </div>
+</form>
+
+<div class="popular">
+  <span>{{ 'home.hero.popular' | transloco }}</span>
+  <a [routerLink]="'search' | localize" [queryParams]="{ offerType: 'Rent', governorateId: 1, propertyTypeIds: 1 }">{{ 'home.hero.popularItems.damascusRent' | transloco }}</a>
+  <a [routerLink]="'search' | localize" [queryParams]="{ offerType: 'Sale', governorateId: 3, propertyTypeIds: 1 }">{{ 'home.hero.popularItems.aleppoSale' | transloco }}</a>
+  <a [routerLink]="'search' | localize" [queryParams]="{ offerType: 'Sale', propertyTypeIds: 4 }">{{ 'home.hero.popularItems.land' | transloco }}</a>
+  <a [routerLink]="'search' | localize" [queryParams]="{ propertyTypeIds: 2 }">{{ 'home.hero.popularItems.arabicHouse' | transloco }}</a>
+</div>

@@ -1,0 +1,60 @@
+@switch (state().status) {
+  @case ('loading') {
+    <div class="container-page page" aria-busy="true">
+      <div class="skeleton sk-header"></div>
+    </div>
+  }
+  @case ('notFound') {
+    <re-not-found />
+  }
+  @case ('error') {
+    <div class="container-page page">
+      <re-empty-state icon="cloud-off" title="profiles.loadError.title" text="profiles.loadError.text">
+        <button type="button" class="retry" (click)="retry()"><re-icon name="refresh" [size]="16" /> {{ 'common.retry' | transloco }}</button>
+      </re-empty-state>
+    </div>
+  }
+  @case ('success') {
+    @if (agency(); as a) {
+      <div class="container-page page">
+        <re-profile-header [name]="a.name" [image]="a.logoUrl" kind="agency" [verified]="a.isVerified" [subtitle]="place()"
+                           [ratingAverage]="a.ratingAverage" [ratingCount]="a.ratingCount" [stats]="stats()">
+          <re-share-menu [path]="path()" [title]="a.name" />
+        </re-profile-header>
+
+        <div class="about-row" [class.single]="!a.location && !a.addressDetails">
+          <section class="card about" aria-labelledby="about-title">
+            <h2 id="about-title">{{ 'profiles.agency.about' | transloco }}</h2>
+            @if (a.description) {
+              <p class="description" dir="auto">{{ a.description }}</p>
+            } @else {
+              <p class="muted">{{ 'profiles.agency.noDescription' | transloco }}</p>
+            }
+          </section>
+
+          @if (a.location || a.addressDetails) {
+            <section class="card office" aria-labelledby="office-title">
+              <div class="office-head">
+                <h2 id="office-title">{{ 'profiles.agency.office' | transloco }}</h2>
+                @if (directionsUrl(); as url) {
+                  <a [href]="url" target="_blank" rel="noopener noreferrer" class="directions">
+                    <re-icon name="external-link" [size]="15" /> {{ 'profiles.agency.directions' | transloco }}
+                  </a>
+                }
+              </div>
+              <p class="address">
+                <re-icon name="map-pin" [size]="16" />
+                <span>{{ place() }}@if (a.addressDetails) { — <span dir="auto">{{ a.addressDetails }}</span> }</span>
+              </p>
+              @if (a.location) {
+                <div class="map"><re-map-view [markers]="markers()" [center]="a.location" /></div>
+              }
+            </section>
+          }
+        </div>
+
+        <re-profile-listings [endpoint]="listingsEndpoint()" />
+      </div>
+    }
+  }
+}

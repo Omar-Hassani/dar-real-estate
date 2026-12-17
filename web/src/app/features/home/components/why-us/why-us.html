@@ -1,0 +1,15 @@
+<section class="section">
+  <header class="head">
+    <h2>{{ 'home.why.title' | transloco }}</h2>
+    <p>{{ 'home.why.subtitle' | transloco }}</p>
+  </header>
+  <ul class="grid">
+    @for (item of items; track item.key) {
+      <li class="card item">
+        <span class="icon"><re-icon [name]="item.icon" [size]="22" /></span>
+        <h3>{{ 'home.why.' + item.key + '.title' | transloco }}</h3>
+        <p>{{ 'home.why.' + item.key + '.text' | transloco }}</p>
+      </li>
+    }
+  </ul>
+</section>

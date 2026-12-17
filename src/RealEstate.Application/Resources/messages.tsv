@@ -1,0 +1,264 @@
+Error.Internal	An unexpected error occurred. Please try again later.	حدث خطأ غير متوقع، يرجى المحاولة لاحقاً.
+Error.Validation	One or more fields are invalid.	بعض الحقول المدخلة غير صحيحة.
+Error.NotFound	{0} was not found.	{0} غير موجود.
+Error.Unauthorized	You need to sign in to continue.	يجب تسجيل الدخول للمتابعة.
+Error.Forbidden	You do not have permission to perform this action.	ليس لديك صلاحية لتنفيذ هذا الإجراء.
+Error.TooManyRequests	Too many requests. Please try again later.	عدد كبير من الطلبات، يرجى المحاولة لاحقاً.
+Error.BadRequest	The request is invalid.	الطلب غير صالح.
+Entity.Listing	Listing	الإعلان
+Entity.User	User	المستخدم
+Entity.Agency	Agency	المكتب العقاري
+Entity.Media	Image	الصورة
+Entity.SavedSearch	Saved search	البحث المحفوظ
+Entity.Report	Report	البلاغ
+Entity.Governorate	Governorate	المحافظة
+Entity.City	City	المدينة
+Entity.Neighborhood	Neighborhood	الحي
+Entity.Document	Document	الوثيقة
+Entity.ExchangeRate	Exchange rate	سعر الصرف
+Entity.ReportReason	Report reason	سبب البلاغ
+Auth.OtpSent	A verification code has been sent.	تم إرسال رمز التحقق.
+Auth.OtpMessage	Your verification code is {0}. It expires in {1} minutes.	رمز التحقق الخاص بك هو {0}، وصالح لمدة {1} دقائق.
+Auth.InvalidOtp	The verification code is invalid or has expired.	رمز التحقق غير صحيح أو منتهي الصلاحية.
+Auth.OtpTooManyAttempts	Too many wrong attempts. Please request a new code.	محاولات خاطئة كثيرة، يرجى طلب رمز جديد.
+Auth.OtpCooldown	Please wait {0} seconds before requesting a new code.	يرجى الانتظار {0} ثانية قبل طلب رمز جديد.
+Auth.OtpHourlyLimit	You have requested too many codes. Please try again in an hour.	طلبت رموزاً كثيرة، يرجى المحاولة بعد ساعة.
+Auth.PhoneAlreadyRegistered	This phone number is already registered. Please sign in.	رقم الهاتف مسجل مسبقاً، يرجى تسجيل الدخول.
+Auth.EmailAlreadyRegistered	This email is already used by another account.	البريد الإلكتروني مستخدم في حساب آخر.
+Auth.InvalidVerificationToken	The verification session has expired. Please verify your phone again.	انتهت جلسة التحقق، يرجى التحقق من رقمك مرة أخرى.
+Auth.InvalidCredentials	Incorrect login details.	بيانات الدخول غير صحيحة.
+Auth.AccountLocked	Your account is temporarily locked. Please try again later.	حسابك مقفل مؤقتاً، يرجى المحاولة لاحقاً.
+Auth.AccountDisabled	This account is disabled.	هذا الحساب معطّل.
+Auth.InvalidRefreshToken	Your session has expired. Please sign in again.	انتهت جلستك، يرجى تسجيل الدخول مجدداً.
+Auth.Registered	Your account has been created.	تم إنشاء حسابك بنجاح.
+Auth.LoggedOut	You have been signed out.	تم تسجيل الخروج.
+Auth.PasswordChanged	Your password has been changed.	تم تغيير كلمة المرور.
+Auth.PasswordResetDone	Your password has been reset. Please sign in.	تم تعيين كلمة المرور الجديدة، يرجى تسجيل الدخول.
+Auth.PasswordResetSent	If the account exists, reset instructions have been sent.	إذا كان الحساب موجوداً فقد أُرسلت تعليمات إعادة التعيين.
+Auth.PasswordResetFailed	The reset request is invalid or has expired.	طلب إعادة التعيين غير صالح أو منتهي الصلاحية.
+Auth.WrongCurrentPassword	The current password is incorrect.	كلمة المرور الحالية غير صحيحة.
+Auth.ResetEmailSubject	Reset your password	إعادة تعيين كلمة المرور
+Auth.ResetEmailBody	Use this code to reset your password: {0}	استخدم هذا الرمز لإعادة تعيين كلمة المرور: {0}
+User.ProfileUpdated	Your profile has been updated.	تم تحديث ملفك الشخصي.
+Agency.AlreadyExists	You already have an agency.	لديك مكتب عقاري مسبقاً.
+Agency.Created	Your agency request has been submitted for verification.	تم إرسال طلب المكتب العقاري للتوثيق.
+Agency.NotOwner	Only the agency owner can do this.	هذا الإجراء متاح لمالك المكتب فقط.
+Agency.SlugTaken	This agency name is already in use.	اسم المكتب مستخدم مسبقاً.
+Listing.Created	The listing has been saved as a draft.	تم حفظ الإعلان كمسودة.
+Listing.Updated	The listing has been updated.	تم تحديث الإعلان.
+Listing.UpdatedNeedsReview	Your changes will appear after review.	ستظهر تعديلاتك بعد المراجعة.
+Listing.Deleted	The listing has been deleted.	تم حذف الإعلان.
+Listing.Submitted	The listing has been submitted for review.	تم إرسال الإعلان للمراجعة.
+Listing.Renewed	The listing has been renewed.	تم تجديد الإعلان.
+Listing.StatusChanged	The listing status has been updated.	تم تحديث حالة الإعلان.
+Listing.InvalidStatusTransition	This action is not allowed while the listing is {0}.	لا يمكن تنفيذ هذا الإجراء والإعلان في حالة {0}.
+Listing.NotEditable	This listing can no longer be edited.	لم يعد بالإمكان تعديل هذا الإعلان.
+Listing.NoPhotos	Add at least one photo before submitting.	أضف صورة واحدة على الأقل قبل الإرسال.
+Listing.QuotaExceeded	You have reached the limit of {0} active listings.	وصلت إلى الحد الأقصى للإعلانات النشطة ({0}).
+Listing.InvalidLocation	The selected location is inconsistent (city / neighborhood).	الموقع المحدد غير متناسق (المدينة / الحي).
+Listing.InvalidPropertyType	The selected property type is invalid.	نوع العقار المحدد غير صالح.
+Listing.InvalidCurrency	The selected currency is invalid.	العملة المحددة غير صالحة.
+Listing.InvalidOwnershipType	The selected ownership type is invalid.	نوع الملكية المحدد غير صالح.
+Listing.InvalidAmenities	One or more selected amenities are invalid.	بعض الميزات المحددة غير صالحة.
+Listing.RenewNotAllowed	The listing can be renewed only within {0} days of its expiry.	يمكن تجديد الإعلان فقط خلال {0} أيام من انتهائه.
+Listing.StatusNotAllowedForOffer	This status does not match the offer type (sale / rent).	هذه الحالة لا تتوافق مع نوع العرض (بيع / إيجار).
+Listing.NoExchangeRate	The exchange rate is not available yet. Please price in USD or try again later.	سعر الصرف غير متوفر حالياً، يرجى التسعير بالدولار أو المحاولة لاحقاً.
+Listing.ContactUnavailable	Contact details are not available for this listing.	بيانات التواصل غير متاحة لهذا الإعلان.
+Media.Uploaded	Images uploaded.	تم رفع الصور.
+Media.TooMany	A listing can have at most {0} images.	يمكن إضافة {0} صورة كحد أقصى للإعلان.
+Media.FileTooLarge	The file {0} exceeds {1} MB.	حجم الملف {0} يتجاوز {1} ميغابايت.
+Media.InvalidImage	The file {0} is not a valid image.	الملف {0} ليس صورة صالحة.
+Media.NoFiles	Select at least one image.	اختر صورة واحدة على الأقل.
+Media.OrderMismatch	The order must include every image of the listing exactly once.	يجب أن يتضمن الترتيب كل صور الإعلان مرة واحدة.
+Media.Deleted	The image has been deleted.	تم حذف الصورة.
+Favorite.Added	Added to favorites.	تمت الإضافة إلى المفضلة.
+Favorite.Removed	Removed from favorites.	تمت الإزالة من المفضلة.
+Favorite.ListingNotAvailable	This listing is not available.	هذا الإعلان غير متاح.
+SavedSearch.Limit	You can save at most {0} searches.	يمكنك حفظ {0} عملية بحث كحد أقصى.
+SavedSearch.Created	The search has been saved.	تم حفظ البحث.
+Report.Created	Thank you. Your report will be reviewed.	شكراً لك، ستتم مراجعة بلاغك.
+Report.Duplicate	You have already reported this and it is under review.	لقد أبلغت عن هذا مسبقاً وهو قيد المراجعة.
+Report.InvalidReason	The selected reason does not apply here.	السبب المحدد لا ينطبق هنا.
+Report.CannotReportSelf	You cannot report yourself or your own listing.	لا يمكنك الإبلاغ عن نفسك أو عن إعلانك.
+Admin.ListingApproved	The listing has been approved.	تمت الموافقة على الإعلان.
+Admin.ListingRejected	The listing has been rejected.	تم رفض الإعلان.
+Admin.ListingUnpublished	The listing has been unpublished.	تم إلغاء نشر الإعلان.
+Admin.UserBanned	The user has been banned.	تم حظر المستخدم.
+Admin.UserUnbanned	The ban has been lifted.	تم رفع الحظر.
+Admin.RolesUpdated	Roles have been updated.	تم تحديث الأدوار.
+Admin.CannotModifySelf	You cannot perform this action on your own account.	لا يمكنك تنفيذ هذا الإجراء على حسابك.
+Admin.InvalidRole	Invalid role: {0}.	دور غير صالح: {0}.
+Admin.AgencyVerified	The agency has been verified.	تم توثيق المكتب.
+Admin.AgencyRejected	The agency request has been rejected.	تم رفض طلب المكتب.
+Admin.ReportUpdated	The report has been updated.	تم تحديث البلاغ.
+Admin.RateSaved	The exchange rate has been saved.	تم حفظ سعر الصرف.
+Admin.RateUnlocked	Automatic exchange-rate sync has been resumed.	تم استئناف المزامنة الآلية لسعر الصرف.
+Admin.RateSyncFailed	Could not fetch a valid rate from the providers.	تعذّر جلب سعر صالح من المزوّدين.
+Admin.RateSyncUnchanged	The rate has not changed.	لم يتغير السعر.
+Moderation.OwnerBanned	The owner account was banned.	تم حظر حساب المعلن.
+Notification.ListingApproved.Title	Your listing has been approved	تمت الموافقة على إعلانك
+Notification.ListingApproved.Body	Listing #{0} is now visible to everyone.	الإعلان رقم {0} أصبح ظاهراً للجميع.
+Notification.ListingRejected.Title	Your listing needs changes	إعلانك يحتاج إلى تعديل
+Notification.ListingRejected.Body	Listing #{0} was rejected: {1}	تم رفض الإعلان رقم {0}: {1}
+Notification.AgencyVerified.Title	Your agency has been verified	تم توثيق مكتبك العقاري
+Notification.AgencyVerified.Body	{0} is now a verified agency.	أصبح {0} مكتباً موثقاً.
+Notification.AgencyRejected.Title	Your agency request was rejected	تم رفض طلب مكتبك العقاري
+Notification.AgencyRejected.Body	Reason: {0}	السبب: {0}
+Validation.PhoneInvalid	Enter a valid phone number (e.g. 0933123456).	أدخل رقم هاتف صحيحاً (مثال: 0933123456).
+Validation.PasswordPolicy	Password must be at least 8 characters and contain a letter and a digit.	يجب أن تتكون كلمة المرور من 8 أحرف على الأقل وتحتوي على حرف ورقم.
+Validation.TitleRequired	Enter a title in Arabic or English.	أدخل عنواناً بالعربية أو الإنجليزية.
+Validation.RentPeriodRequired	Rent period is required for rental listings.	فترة الإيجار مطلوبة لإعلانات الإيجار.
+Validation.RentPeriodNotAllowed	Rent period applies to rental listings only.	فترة الإيجار تخص إعلانات الإيجار فقط.
+Validation.LocationOutsideSyria	The location must be inside Syria.	يجب أن يكون الموقع داخل سوريا.
+Validation.LatLngTogether	Latitude and longitude must be provided together.	يجب إدخال خط العرض وخط الطول معاً.
+Validation.NearestNeedsLocation	Sorting by nearest requires your location.	الترتيب حسب الأقرب يتطلب تحديد موقعك.
+Validation.RangeOrder	The minimum must not exceed the maximum.	يجب ألا تتجاوز القيمة الدنيا القيمة العليا.
+Validation.BoundingBox	The map area is invalid.	منطقة الخريطة غير صالحة.
+Validation.EmailOrPhone	Provide either a phone number or an email.	أدخل رقم الهاتف أو البريد الإلكتروني.
+Validation.Url	Enter a valid URL.	أدخل رابطاً صحيحاً.
+Validation.SellAboveBuy	The sell rate must be greater than or equal to the buy rate.	يجب أن يكون سعر المبيع أكبر من أو يساوي سعر الشراء.
+Validation.FutureDate	The date must be in the future.	يجب أن يكون التاريخ في المستقبل.
+Validation.InvalidStatus	This status is not allowed here.	هذه الحالة غير مسموحة هنا.
+Field.PhoneNumber	Phone number	رقم الهاتف
+Field.Code	Verification code	رمز التحقق
+Field.Password	Password	كلمة المرور
+Field.NewPassword	New password	كلمة المرور الجديدة
+Field.CurrentPassword	Current password	كلمة المرور الحالية
+Field.FullName	Full name	الاسم الكامل
+Field.Email	Email	البريد الإلكتروني
+Field.Identifier	Phone or email	الهاتف أو البريد الإلكتروني
+Field.VerificationToken	Verification token	رمز جلسة التحقق
+Field.RefreshToken	Refresh token	رمز التجديد
+Field.WhatsAppNumber	WhatsApp number	رقم واتساب
+Field.CountryOfResidence	Country of residence	بلد الإقامة
+Field.TitleAr	Arabic title	العنوان بالعربية
+Field.TitleEn	English title	العنوان بالإنجليزية
+Field.DescriptionAr	Arabic description	الوصف بالعربية
+Field.DescriptionEn	English description	الوصف بالإنجليزية
+Field.PropertyTypeId	Property type	نوع العقار
+Field.OfferType	Offer type	نوع العرض
+Field.RentPeriod	Rent period	فترة الإيجار
+Field.Price	Price	السعر
+Field.CurrencyId	Currency	العملة
+Field.AdvancePaymentMonths	Advance payment months	أشهر الدفع المقدم
+Field.Area	Area	المساحة
+Field.PlotArea	Plot area	مساحة الأرض
+Field.Bedrooms	Bedrooms	غرف النوم
+Field.Bathrooms	Bathrooms	الحمامات
+Field.LivingRooms	Living rooms	الصالونات
+Field.Floor	Floor	الطابق
+Field.TotalFloors	Total floors	عدد الطوابق
+Field.BuildYear	Build year	سنة البناء
+Field.ElectricityHours	Electricity hours	ساعات الكهرباء
+Field.GovernorateId	Governorate	المحافظة
+Field.CityId	City	المدينة
+Field.NeighborhoodId	Neighborhood	الحي
+Field.AddressDetails	Address	العنوان
+Field.Location	Location	الموقع
+Field.VirtualTourUrl	Virtual tour link	رابط الجولة الافتراضية
+Field.AmenityIds	Amenities	الميزات
+Field.Name	Name	الاسم
+Field.NameAr	Arabic name	الاسم بالعربية
+Field.NameEn	English name	الاسم بالإنجليزية
+Field.LicenseNumber	License number	رقم الترخيص
+Field.ReasonId	Reason	السبب
+Field.Reason	Reason	السبب
+Field.Details	Details	التفاصيل
+Field.Note	Note	الملاحظة
+Field.BuyRate	Buy rate	سعر الشراء
+Field.SellRate	Sell rate	سعر المبيع
+Field.LockedUntil	Locked until	مقفل حتى
+Field.Status	Status	الحالة
+Field.Filters	Filters	معايير البحث
+Field.RadiusKm	Radius	نصف القطر
+Field.MediaIds	Images	الصور
+Field.Roles	Roles	الأدوار
+Field.Until	Until	حتى
+Field.Lat	Latitude	خط العرض
+Field.Lng	Longitude	خط الطول
+Field.Q	Search text	نص البحث
+Field.Days	Days	الأيام
+Status.Draft	Draft	مسودة
+Status.PendingReview	Pending review	قيد المراجعة
+Status.Published	Published	منشور
+Status.Rejected	Rejected	مرفوض
+Status.Sold	Sold	مباع
+Status.Rented	Rented	مؤجر
+Status.Expired	Expired	منتهي
+Contact.Sent	Thank you. Your message has been sent and we will reply soon.	شكراً لك، وصلتنا رسالتك وسنرد عليك قريباً.
+Validation.ContactMethodRequired	Please enter an email or a phone number so we can reply.	أدخل بريداً إلكترونياً أو رقم هاتف لنتمكن من الرد عليك.
+Field.Message	Message	الرسالة
+Field.Phone	Phone number	رقم الهاتف
+Field.Topic	Topic	الموضوع
+Entity.Conversation	Conversation	المحادثة
+Entity.Message	Message	الرسالة
+Entity.Attachment	Attachment	المرفق
+Chat.OwnListing	You cannot start a conversation about your own listing.	لا يمكنك بدء محادثة حول إعلانك.
+Chat.ListingUnavailable	This listing is no longer available for new conversations.	هذا الإعلان لم يعد متاحاً لبدء محادثات جديدة.
+Chat.Blocked	You cannot send messages in this conversation.	لا يمكنك إرسال رسائل في هذه المحادثة.
+Chat.RecipientUnavailable	This user can no longer receive messages.	هذا المستخدم لم يعد بإمكانه استقبال الرسائل.
+Chat.StartFailed	The conversation could not be started. Please try again.	تعذّر بدء المحادثة، يرجى المحاولة مرة أخرى.
+Chat.SendFailed	The message could not be sent. Please try again.	تعذّر إرسال الرسالة، يرجى المحاولة مرة أخرى.
+Chat.ClientIdRequired	The message is missing its client identifier.	الرسالة تفتقد معرّف العميل.
+Chat.EmptyMessage	The message is empty.	الرسالة فارغة.
+Chat.MessageTooLong	A message can be at most {0} characters.	الحد الأقصى لطول الرسالة {0} حرفاً.
+Chat.LinkNotAllowed	Links to other websites are not allowed in messages.	لا يُسمح بروابط لمواقع أخرى في الرسائل.
+Chat.ShortLinkNotAllowed	Shortened links are not allowed in messages.	لا يُسمح بالروابط المختصرة في الرسائل.
+Chat.SharedListingUnavailable	The shared listing is not available.	الإعلان المُشارَك غير متاح.
+Chat.ImageTooLarge	The image must not exceed {0} MB.	يجب ألا يتجاوز حجم الصورة {0} ميغابايت.
+Chat.InvalidImage	The file is not a valid image.	الملف ليس صورة صالحة.
+Chat.AttachmentLinkExpired	This image link has expired. Reopen the conversation.	انتهت صلاحية رابط الصورة، أعد فتح المحادثة.
+Chat.TooFast	You are sending messages too quickly. Please wait a moment.	أنت ترسل الرسائل بسرعة كبيرة، يرجى الانتظار قليلاً.
+Chat.HourlyLimit	You have reached the hourly message limit. Please try again later.	وصلت إلى الحد الأقصى للرسائل في الساعة، يرجى المحاولة لاحقاً.
+Chat.Archived	Conversation archived.	تمت أرشفة المحادثة.
+Chat.Unarchived	Conversation moved back to the inbox.	أُعيدت المحادثة إلى صندوق الوارد.
+Chat.Deleted	Conversation deleted.	تم حذف المحادثة.
+Chat.CannotBlockSelf	You cannot block yourself.	لا يمكنك حظر نفسك.
+Chat.UserBlocked	User blocked.	تم حظر المستخدم.
+Chat.UserUnblocked	User unblocked.	تم إلغاء حظر المستخدم.
+Entity.Notification	Notification	الإشعار
+Notification.NewMessage.Title	New message from {0}	رسالة جديدة من {0}
+Notification.NewMessage.GroupedTitle	{0} new messages from {1}	رسائل جديدة ({0}) من {1}
+Notification.NewMessage.Body	{0}	{0}
+Chat.Preview.Photo	Photo	صورة
+Chat.Preview.Listing	Shared a listing	شارك إعلاناً
+Notification.AllRead	All notifications marked as read.	تم تعليم كل الإشعارات كمقروءة.
+Notification.Deleted	Notification deleted.	تم حذف الإشعار.
+Notification.SettingsSaved	Notification settings saved.	تم حفظ إعدادات الإشعارات.
+Email.Brand	Dar	دار
+Email.Greeting	Hello {0},	مرحباً {0}،
+Email.OpenButton	View details	عرض التفاصيل
+Email.FooterReason	You received this email because you have an account on {0}.	وصلتك هذه الرسالة لأن لديك حساباً على منصة {0}.
+Email.ManageNotifications	Manage notification settings	إدارة إعدادات الإشعارات
+Sms.Notification	Dar: {0} - {1}	دار: {0} - {1}
+Field.QuietHoursStart	Quiet hours start	بداية ساعات الهدوء
+Field.QuietHoursEnd	Quiet hours end	نهاية ساعات الهدوء
+Field.TimeZone	Time zone	المنطقة الزمنية
+Field.Preferences	Preferences	التفضيلات
+Jobs.Disabled	Background jobs are disabled on this server.	المهام الخلفية معطّلة على هذا الخادم.
+Notification.ListingExpired.Title	Your listing has expired	انتهت مدة إعلانك
+Notification.ListingExpired.Body	Listing #{0} is no longer visible. You can renew it from your dashboard.	الإعلان رقم {0} لم يعد ظاهراً، ويمكنك تجديده من لوحة التحكم.
+Notification.ListingExpiringSoon.Title	Your listing expires soon	إعلانك سينتهي قريباً
+Notification.ListingExpiringSoon.Body	Listing #{0} expires in {1} day(s). Renew it to keep it visible.	ينتهي الإعلان رقم {0} خلال {1} يوم، جدّده ليبقى ظاهراً.
+Notification.SavedSearchMatch.Title	New listing for “{0}”	إعلان جديد يطابق «{0}»
+Notification.SavedSearchMatch.GroupedTitle	{0} new listings for “{1}”	إعلانات جديدة ({0}) تطابق «{1}»
+Notification.SavedSearchMatch.Body	{0} — {1}	{0} — {1}
+Notification.SavedSearchDigest.Body	Open to see the new results.	افتح لعرض النتائج الجديدة.
+Notification.PriceDrop.Title	Price dropped on a saved listing	انخفض سعر إعلان في مفضلتك
+Notification.PriceDrop.Body	{0}: now {1} (−{2}%)	{0}: السعر الآن {1} (−{2}%)
+Digest.Title	Your weekly summary on Dar	ملخصك الأسبوعي على دار
+Digest.ActiveListings	Active listings: {0}	إعلاناتك النشطة: {0}
+Digest.Views	Total views of your listings: {0}	إجمالي مشاهدات إعلاناتك: {0}
+Digest.Favorites	Times your listings were saved: {0}	عدد مرات حفظ إعلاناتك في المفضلة: {0}
+Digest.Expiring	Listings expiring within 7 days: {0}	إعلانات تنتهي خلال 7 أيام: {0}
+Digest.UnreadMessages	Unread messages: {0}	رسائل غير مقروءة: {0}
+Digest.NewMatches	New listings matching your saved searches this week: {0}	إعلانات جديدة تطابق بحوثك المحفوظة هذا الأسبوع: {0}
+SavedSearch.InvalidFilters	The search refers to a location or property type that does not exist.	البحث يشير إلى موقع أو نوع عقار غير موجود.
+Push.Disabled	Browser notifications are not available on this server.	إشعارات المتصفح غير متاحة على هذا الخادم.
+Push.InvalidEndpoint	This browser push address is not accepted.	عنوان إشعارات المتصفح هذا غير مقبول.
+Push.NoDevices	Enable browser notifications on this device first.	فعّل إشعارات المتصفح على هذا الجهاز أولاً.
+Push.Subscribed	Browser notifications are on for this device.	تم تفعيل إشعارات المتصفح على هذا الجهاز.
+Push.Unsubscribed	Browser notifications are off for this device.	تم إيقاف إشعارات المتصفح على هذا الجهاز.
+Push.TestSent	Test notification sent to {0} device(s).	أُرسل إشعار تجريبي إلى {0} جهاز.
+Push.Test.Title	Notifications are working	الإشعارات تعمل
+Push.Test.Body	This is how Dar notifications will look on this device.	هكذا ستظهر إشعارات دار على هذا الجهاز.

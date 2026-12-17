@@ -1,0 +1,12 @@
+:host ::ng-deep .filters-sheet {
+  height: 92dvh !important;
+  border-start-start-radius: 1.25rem;
+  border-start-end-radius: 1.25rem;
+}
+
+.sheet-body { padding-block-end: 1rem; }
+
+.sheet-footer {
+  padding-block: 0.75rem calc(0.75rem + env(safe-area-inset-bottom, 0px));
+  border-block-start: 1px solid var(--line);
+}

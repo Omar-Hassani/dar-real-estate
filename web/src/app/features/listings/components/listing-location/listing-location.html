@@ -1,0 +1,26 @@
+<section class="block" aria-labelledby="location-title">
+  <div class="head">
+    <h2 id="location-title">{{ 'listing.sections.location' | transloco }}</h2>
+    @if (directionsUrl(); as url) {
+      <a [href]="url" target="_blank" rel="noopener noreferrer" class="directions">
+        <re-icon name="external-link" [size]="15" /> {{ 'listing.location.directions' | transloco }}
+      </a>
+    }
+  </div>
+
+  <p class="address">
+    <re-icon name="map-pin" [size]="17" />
+    <span>
+      {{ address() }}
+      @if (listing().addressDetails; as details) { <span class="details" dir="auto">— {{ details }}</span> }
+    </span>
+  </p>
+
+  @if (point()) {
+    <div class="map">
+      <re-map-view [markers]="markers()" [circle]="circle()" [circleRadius]="approximateRadius" [center]="point()" />
+    </div>
+  } @else {
+    <p class="note"><re-icon name="info" [size]="15" /> {{ 'listing.location.noMap' | transloco }}</p>
+  }
+</section>

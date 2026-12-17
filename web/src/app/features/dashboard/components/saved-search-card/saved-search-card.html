@@ -1,0 +1,51 @@
+@let s = search();
+<article class="card box" [attr.aria-busy]="busy()">
+  <div class="head">
+    @if (editing()) {
+      <form class="rename" (ngSubmit)="saveName()">
+        <input pInputText name="name" [ngModel]="draftName()" (ngModelChange)="draftName.set($event)" maxlength="150" required
+               [attr.aria-label]="'dashboard.savedSearches.name' | transloco" (keydown.escape)="editing.set(false)" />
+        <button type="submit" class="icon-btn" [attr.aria-label]="'common.save' | transloco"><re-icon name="check" [size]="16" /></button>
+        <button type="button" class="icon-btn" (click)="editing.set(false)" [attr.aria-label]="'common.cancel' | transloco"><re-icon name="x" [size]="16" /></button>
+      </form>
+    } @else {
+      <h3 dir="auto">{{ s.name }}</h3>
+      <div class="head-actions">
+        <button type="button" class="icon-btn" (click)="startRename()" [disabled]="busy()" [attr.aria-label]="'dashboard.savedSearches.rename' | transloco">
+          <re-icon name="pencil" [size]="15" />
+        </button>
+        <button type="button" class="icon-btn danger" (click)="remove.emit()" [disabled]="busy()" [attr.aria-label]="'common.delete' | transloco">
+          <re-icon name="trash" [size]="15" />
+        </button>
+      </div>
+    }
+  </div>
+
+  <ul class="chips">
+    @for (c of chips(); track $index) { <li class="tnum">{{ c }}</li> }
+  </ul>
+
+  <div class="alerts">
+    <label class="switch">
+      <p-toggleswitch [ngModel]="s.notificationsEnabled" (ngModelChange)="setNotifications($event)" [disabled]="busy()"
+                      [ariaLabel]="'dashboard.savedSearches.alerts' | transloco" />
+      <span><re-icon name="bell" [size]="15" /> {{ 'dashboard.savedSearches.alerts' | transloco }}</span>
+    </label>
+    @if (s.notificationsEnabled) {
+      <p-selectbutton [options]="frequencies" [ngModel]="s.frequency" (ngModelChange)="setFrequency($event)" [allowEmpty]="false"
+                      [disabled]="busy()" size="small" [ariaLabel]="'dashboard.savedSearches.frequency' | transloco">
+        <ng-template #item let-f>{{ 'enums.NotificationFrequency.' + f | transloco }}</ng-template>
+      </p-selectbutton>
+    }
+  </div>
+
+  <div class="foot">
+    <small class="muted">
+      {{ 'dashboard.savedSearches.created' | transloco: { time: (s.createdAt | relativeTime) } }}
+      @if (s.lastNotifiedAt) { · {{ 'dashboard.savedSearches.lastAlert' | transloco: { time: (s.lastNotifiedAt | relativeTime) } }} }
+    </small>
+    <a [routerLink]="'search' | localize" [queryParams]="queryParams()" class="open">
+      {{ 'dashboard.savedSearches.open' | transloco }} <re-icon name="chevron-right" [size]="15" />
+    </a>
+  </div>
+</article>

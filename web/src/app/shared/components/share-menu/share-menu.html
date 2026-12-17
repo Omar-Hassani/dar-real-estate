@@ -1,0 +1,20 @@
+<button type="button" class="trigger" [class.icon-only]="iconOnly()" (click)="share($event)"
+        [attr.aria-label]="'common.share' | transloco" aria-haspopup="menu">
+  <re-icon name="share" [size]="18" />
+  @if (!iconOnly()) { <span>{{ 'common.share' | transloco }}</span> }
+</button>
+
+<p-popover>
+  <div class="menu" role="menu">
+    @for (t of targets(); track t.key) {
+      <a [href]="t.href" target="_blank" rel="noopener noreferrer" role="menuitem" class="item" (click)="close()">
+        <re-icon [name]="t.icon" [size]="17" />
+        <span>{{ 'components.share.' + t.key | transloco }}</span>
+      </a>
+    }
+    <button type="button" role="menuitem" class="item" (click)="copy()">
+      <re-icon name="copy" [size]="17" />
+      <span>{{ 'components.share.copyLink' | transloco }}</span>
+    </button>
+  </div>
+</p-popover>

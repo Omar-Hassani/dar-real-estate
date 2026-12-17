@@ -1,0 +1,13 @@
+.toggle {
+  display: inline-grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: var(--radius-ctl);
+  border: 0;
+  background: transparent;
+  color: var(--fg);
+  cursor: pointer;
+
+  &:hover { background: var(--surface-2); }
+}

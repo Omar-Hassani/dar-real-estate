@@ -1,0 +1,67 @@
+<header class="page-head">
+  <div>
+    <h1>{{ 'dashboard.overview.greeting' | transloco: { name: firstName() } }}</h1>
+    <p>{{ 'dashboard.overview.subtitle' | transloco }}</p>
+  </div>
+  <a [routerLink]="'add-listing' | localize" class="btn primary"><re-icon name="plus" [size]="16" /> {{ 'nav.addListing' | transloco }}</a>
+</header>
+
+@let s = summary();
+@if (s === undefined) {
+  <div class="stats">
+    @for (i of [1, 2, 3, 4, 5]; track i) { <div class="card skeleton stat-sk"></div> }
+  </div>
+} @else if (s) {
+  <section class="card section quota" aria-labelledby="quota-title">
+    <div class="quota-head">
+      <h2 id="quota-title">{{ 'dashboard.overview.quotaTitle' | transloco }}</h2>
+      <span class="num"><b>{{ active() }}</b> / {{ s.activeLimit }}</span>
+    </div>
+    <div class="bar" role="progressbar" [attr.aria-valuenow]="active()" aria-valuemin="0" [attr.aria-valuemax]="s.activeLimit"
+         [attr.aria-label]="'dashboard.overview.quotaTitle' | transloco" [class.full]="active() >= s.activeLimit">
+      <span [style.width.%]="quotaPercent()"></span>
+    </div>
+    <p class="sub">
+      {{ (active() >= s.activeLimit ? 'dashboard.overview.quotaFull' : 'dashboard.overview.quotaHint') | transloco: { left: s.activeLimit - active() } }}
+    </p>
+  </section>
+
+  <div class="stats">
+    @for (c of cards(); track c.status) {
+      <a class="card stat" [class]="'tone-' + c.tone" [routerLink]="'dashboard/listings' | localize" [queryParams]="{ status: c.status }">
+        <span class="stat-icon"><re-icon [name]="c.icon" [size]="20" /></span>
+        <span class="stat-count tnum">{{ c.count }}</span>
+        <span class="stat-label">{{ 'dashboard.status.' + c.status | transloco }}</span>
+      </a>
+    }
+  </div>
+}
+
+<div class="shortcuts">
+  <a class="card shortcut" [routerLink]="'dashboard/favorites' | localize">
+    <re-icon name="heart" [size]="22" />
+    <span><b>{{ 'dashboard.nav.favorites' | transloco }}</b><small class="num">{{ 'dashboard.overview.count' | transloco: { count: favorites.count() } }}</small></span>
+  </a>
+  <a class="card shortcut" [routerLink]="'dashboard/saved-searches' | localize">
+    <re-icon name="bookmark" [size]="22" />
+    <span>
+      <b>{{ 'dashboard.nav.savedSearches' | transloco }}</b>
+      <small class="num">{{ savedSearches() === null ? '—' : ('dashboard.overview.count' | transloco: { count: savedSearches() }) }}</small>
+    </span>
+  </a>
+  <a class="card shortcut" [routerLink]="'dashboard/agency' | localize">
+    <re-icon name="building" [size]="22" />
+    <span><b>{{ 'dashboard.nav.agency' | transloco }}</b><small>{{ (auth.user()?.agencyId ? 'dashboard.overview.agencyManage' : 'dashboard.overview.agencyCreate') | transloco }}</small></span>
+  </a>
+</div>
+
+@if (missing().length) {
+  <section class="card section" aria-labelledby="profile-title">
+    <h2 id="profile-title">{{ 'dashboard.overview.profileTitle' | transloco }}</h2>
+    <p class="sub">{{ 'dashboard.overview.profileHint' | transloco }}</p>
+    <ul class="todo">
+      @for (m of missing(); track m) { <li><re-icon name="info" [size]="15" /> {{ 'dashboard.overview.missing.' + m | transloco }}</li> }
+    </ul>
+    <div class="actions"><a [routerLink]="'dashboard/profile' | localize" class="btn">{{ 'dashboard.overview.completeProfile' | transloco }}</a></div>
+  </section>
+}

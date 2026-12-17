@@ -1,0 +1,20 @@
+@if (rows().length) {
+  <ul class="bars" [attr.aria-label]="title()">
+    @for (r of rows(); track r.key) {
+      <li class="bar-row" tabindex="0" (mouseenter)="active.set(r.key)" (mouseleave)="active.set(null)"
+          (focus)="active.set(r.key)" (blur)="active.set(null)"
+          [attr.aria-label]="'admin.charts.barLabel' | transloco: { label: r.label, value: r.text, share: r.share }">
+        <span class="label" dir="auto">{{ r.label }}</span>
+        <span class="track">
+          @if (r.value > 0) { <span class="bar" [style.width.%]="r.percent" [style.background]="color()"></span> }
+          <span class="value num">{{ r.text }}</span>
+        </span>
+        @if (active() === r.key) {
+          <span class="tooltip" role="status">{{ 'admin.charts.share' | transloco: { share: r.share } }}</span>
+        }
+      </li>
+    }
+  </ul>
+} @else {
+  <p class="empty">{{ 'admin.charts.noData' | transloco }}</p>
+}

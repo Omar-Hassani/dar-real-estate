@@ -1,0 +1,54 @@
+<re-auth-layout>
+  @switch (step()) {
+    @case ('phone') {
+      <header class="head">
+        <h1>{{ 'auth.loginTitle' | transloco }}</h1>
+        <p>{{ 'auth.loginSubtitle' | transloco }}</p>
+      </header>
+      <re-phone-step purpose="Login" [initialPhone]="sent()?.phone ?? ''" (sent)="onSent($event)" />
+      <div class="alt">
+        <span class="or">{{ 'common.or' | transloco }}</span>
+        <button type="button" class="link" (click)="step.set('password')">{{ 'auth.withPassword' | transloco }}</button>
+      </div>
+    }
+
+    @case ('code') {
+      @if (sent(); as s) {
+        <re-otp-step [phone]="s.phone" purpose="Login" [channel]="s.channel" [resendAfter]="s.resendAfter"
+                     (verified)="onVerified($event)" (changePhone)="step.set('phone')" />
+      }
+    }
+
+    @case ('password') {
+      <header class="head">
+        <h1>{{ 'auth.loginTitle' | transloco }}</h1>
+      </header>
+      <form [formGroup]="passwordForm" (ngSubmit)="loginWithPassword()" class="form" novalidate>
+        <div class="field">
+          <label for="identifier">{{ 'auth.identifier' | transloco }}</label>
+          <input pInputText id="identifier" formControlName="identifier" autocomplete="username" dir="auto" class="w-full" />
+          <re-field-error [control]="passwordForm.controls.identifier" />
+        </div>
+        <div class="field">
+          <div class="label-row">
+            <label for="password">{{ 'auth.password' | transloco }}</label>
+            <a [routerLink]="'auth/forgot-password' | localize" class="link small">{{ 'auth.forgotPassword' | transloco }}</a>
+          </div>
+          <p-password inputId="password" formControlName="password" [feedback]="false" [toggleMask]="true"
+                      autocomplete="current-password" styleClass="w-full" inputStyleClass="w-full" />
+          <re-field-error [control]="passwordForm.controls.password" />
+        </div>
+        <p-button type="submit" [label]="'auth.signIn' | transloco" [loading]="loading()" styleClass="w-full" size="large" />
+      </form>
+      <div class="alt">
+        <span class="or">{{ 'common.or' | transloco }}</span>
+        <button type="button" class="link" (click)="step.set('phone')">{{ 'auth.withOtp' | transloco }}</button>
+      </div>
+    }
+  }
+
+  <p class="switch">
+    {{ 'auth.noAccount' | transloco }}
+    <a [routerLink]="'auth/register' | localize" queryParamsHandling="preserve" class="link">{{ 'auth.createAccount' | transloco }}</a>
+  </p>
+</re-auth-layout>

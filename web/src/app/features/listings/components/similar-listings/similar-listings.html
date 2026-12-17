@@ -1,0 +1,13 @@
+@let list = listings();
+@if (list === null || list.length > 0) {
+  <section class="block" aria-labelledby="similar-title">
+    <h2 id="similar-title">{{ 'listing.sections.similar' | transloco }}</h2>
+    <div class="row">
+      @if (list === null) {
+        @for (p of placeholders; track p) { <re-skeleton-card /> }
+      } @else {
+        @for (item of list; track item.id) { <re-property-card [listing]="item" /> }
+      }
+    </div>
+  </section>
+}

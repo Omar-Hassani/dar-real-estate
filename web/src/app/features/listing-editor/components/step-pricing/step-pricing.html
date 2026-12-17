@@ -1,0 +1,96 @@
+<header class="step-head">
+  <h2>{{ 'editor.pricing.title' | transloco }}</h2>
+  <p>{{ 'editor.pricing.subtitle' | transloco }}</p>
+</header>
+
+<ng-container [formGroup]="group">
+  <!-- Price -->
+  <section class="card section">
+    <h3>{{ 'editor.pricing.priceTitle' | transloco }}</h3>
+    <div class="field">
+      <span class="label">{{ 'editor.pricing.currency' | transloco }}</span>
+      <re-choice-chips formControlName="currencyId" [options]="currencies()" [ariaLabel]="'editor.pricing.currency' | transloco" />
+    </div>
+
+    <label class="field price">
+      <span class="label">
+        {{ (editor.isRent() ? 'editor.pricing.rentPrice' : 'editor.pricing.salePrice') | transloco }}
+        @if (editor.isRent() && editor.value().basics.rentPeriod; as period) { <small>({{ 'enums.RentPeriodPer.' + period | transloco }})</small> }
+      </span>
+      <p-inputnumber formControlName="price" [min]="1" locale="en-US" [useGrouping]="true" [maxFractionDigits]="2"
+                     inputId="price" styleClass="w-full price-input" [placeholder]="'editor.pricing.pricePlaceholder' | transloco" />
+      @if (conversion(); as c) { <span class="conversion num">{{ c }}</span> }
+      @if (rateText(); as rate) { <span class="help">{{ 'editor.pricing.rateHelp' | transloco: { rate } }}</span> }
+      <re-field-error [control]="group.controls.price" [serverError]="editor.serverErrors()['price']" />
+    </label>
+
+    <label class="switch-row">
+      <span class="text"><b>{{ 'common.negotiable' | transloco }}</b><small>{{ 'editor.pricing.negotiableHelp' | transloco }}</small></span>
+      <p-toggleswitch formControlName="isNegotiable" />
+    </label>
+
+    @if (editor.isRent()) {
+      <div class="field">
+        <span class="label">{{ 'editor.pricing.advance' | transloco }} <small>({{ 'common.optional' | transloco }})</small></span>
+        <div class="inline">
+          <re-count-stepper formControlName="advancePaymentMonths" [min]="1" [max]="24" [start]="3" [label]="'editor.pricing.advance' | transloco" />
+          <span class="help">{{ 'editor.pricing.advanceHelp' | transloco }}</span>
+        </div>
+      </div>
+    }
+  </section>
+
+  <!-- Title & description -->
+  <section class="card section">
+    <div class="text-head">
+      <h3>{{ 'editor.pricing.textTitle' | transloco }}</h3>
+      <div class="lang-tabs" role="tablist" [attr.aria-label]="'editor.pricing.textLanguage' | transloco">
+        @for (l of textLangs; track l) {
+          <button type="button" role="tab" class="tab" [class.on]="textLang() === l" [attr.aria-selected]="textLang() === l"
+                  (click)="textLang.set(l)">
+            {{ 'editor.pricing.lang.' + l | transloco }}
+            @if (filled()[l]) { <re-icon name="check" [size]="14" /> }
+          </button>
+        }
+      </div>
+    </div>
+    <p class="sub">{{ 'editor.pricing.textHint' | transloco }}</p>
+
+    @let title = titleControl();
+    <label class="field">
+      <span class="label">{{ 'editor.pricing.listingTitle' | transloco }}</span>
+      <input pInputText [formControl]="title" [attr.dir]="textLang() === 'ar' ? 'rtl' : 'ltr'" [maxlength]="maxTitle"
+             [placeholder]="'editor.pricing.titlePlaceholder.' + textLang() | transloco" />
+      <span class="meta-row">
+        @if (suggestedTitle(); as s) {
+          <button type="button" class="suggest" (click)="useSuggestion()">
+            <re-icon name="pencil" [size]="14" /> {{ 'editor.pricing.useSuggestion' | transloco: { title: s } }}
+          </button>
+        }
+        <small class="counter num">{{ title.value.length }} / {{ maxTitle }}</small>
+      </span>
+      <re-field-error [control]="title" [serverError]="editor.serverErrors()[textLang() === 'ar' ? 'titleAr' : 'titleEn']" />
+      @if (group.errors?.['titleRequired'] && group.touched) {
+        <p class="group-error" role="alert">{{ 'validation.titleRequired' | transloco }}</p>
+      }
+    </label>
+
+    @let description = descriptionControl();
+    <label class="field">
+      <span class="label">{{ 'listing.sections.description' | transloco }} <small>({{ 'common.optional' | transloco }})</small></span>
+      <textarea pTextarea [formControl]="description" rows="7" [attr.dir]="textLang() === 'ar' ? 'rtl' : 'ltr'" [maxlength]="maxDescription"
+                [placeholder]="'editor.pricing.descriptionPlaceholder' | transloco"></textarea>
+      <small class="counter num">{{ description.value.length }} / {{ maxDescription }}</small>
+      <re-field-error [control]="description" />
+    </label>
+  </section>
+
+  <section class="card section">
+    <label class="field">
+      <span class="label"><re-icon name="camera" [size]="15" /> {{ 'editor.pricing.tour' | transloco }} <small>({{ 'common.optional' | transloco }})</small></span>
+      <input pInputText formControlName="virtualTourUrl" dir="ltr" inputmode="url" placeholder="https://" />
+      <span class="help">{{ 'editor.pricing.tourHelp' | transloco }}</span>
+      <re-field-error [control]="group.controls.virtualTourUrl" [serverError]="editor.serverErrors()['virtualTourUrl']" />
+    </label>
+  </section>
+</ng-container>

@@ -1,0 +1,22 @@
+<div class="advertiser">
+  <a [routerLink]="link() | localize" class="who">
+    <re-avatar [src]="image()" [name]="name()" [size]="52" [shape]="agency() ? 'rounded' : 'circle'" />
+    <span class="info">
+      <span class="label">{{ 'listing.advertiser.title' | transloco }}</span>
+      <span class="name">
+        <span class="text">{{ name() }}</span>
+        @if (verified()) { <re-verified-badge [kind]="agency() ? 'agency' : 'user'" [compact]="true" /> }
+      </span>
+      <span class="meta">
+        {{ (agency() ? 'enums.AccountType.Agency' : 'enums.AccountType.' + owner().accountType) | transloco }}
+        · <span class="num">{{ 'listing.advertiser.memberSince' | transloco: { year: memberSince() } }}</span>
+      </span>
+    </span>
+  </a>
+
+  <re-rating-stars [value]="owner().ratingAverage" [count]="owner().ratingCount" />
+
+  <a [routerLink]="link() | localize" class="all">
+    {{ 'listing.advertiser.allListings' | transloco }} <re-icon name="chevron-right" [size]="15" />
+  </a>
+</div>

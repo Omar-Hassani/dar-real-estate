@@ -1,0 +1,5 @@
+<button type="button" class="toggle" (click)="theme.toggle()"
+        [attr.aria-label]="'theme.toggle' | transloco" [attr.aria-pressed]="theme.isDark()"
+        [attr.title]="(theme.isDark() ? 'theme.light' : 'theme.dark') | transloco">
+  <re-icon [name]="theme.isDark() ? 'sun' : 'moon'" [size]="18" />
+</button>

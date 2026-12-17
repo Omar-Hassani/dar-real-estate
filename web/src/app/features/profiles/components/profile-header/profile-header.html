@@ -1,0 +1,22 @@
+<header class="card header">
+  <re-avatar [src]="image()" [name]="name()" [size]="88" [shape]="kind() === 'agency' ? 'rounded' : 'circle'" />
+
+  <div class="info">
+    <h1>
+      <span dir="auto">{{ name() }}</span>
+      @if (verified()) { <re-verified-badge [kind]="kind()" /> }
+    </h1>
+    @if (subtitle(); as s) { <p class="subtitle">{{ s }}</p> }
+    <re-rating-stars [value]="ratingAverage()" [count]="ratingCount()" />
+
+    @if (stats().length) {
+      <dl class="stats">
+        @for (s of stats(); track s.label) {
+          <div><dt>{{ s.label }}</dt><dd><bdi class="num">{{ s.value }}</bdi></dd></div>
+        }
+      </dl>
+    }
+  </div>
+
+  <div class="actions"><ng-content /></div>
+</header>

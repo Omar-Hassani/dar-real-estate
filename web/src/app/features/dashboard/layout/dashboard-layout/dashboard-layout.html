@@ -1,0 +1,32 @@
+<div class="container-page frame">
+  <aside class="side">
+    @if (auth.user(); as user) {
+      <div class="me card">
+        <re-avatar [src]="user.avatarUrl" [name]="user.fullName" [size]="48" />
+        <div class="me-text">
+          <b dir="auto">{{ user.fullName }}</b>
+          @if (phone()) { <small><bdi class="num" dir="ltr">{{ phone() }}</bdi></small> }
+        </div>
+      </div>
+    }
+
+    <nav class="nav" [attr.aria-label]="'dashboard.nav.label' | transloco">
+      @for (item of items(); track item.path) {
+        <a [routerLink]="item.path | localize" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: !!item.exact }"
+           #rla="routerLinkActive" [attr.aria-current]="rla.isActive ? 'page' : null">
+          <re-icon [name]="item.icon" [size]="18" />
+          <span>{{ item.label | transloco }}</span>
+          @if (item.badge) { <span class="badge num">{{ item.badge }}</span> }
+        </a>
+      }
+    </nav>
+
+    <a [routerLink]="'add-listing' | localize" class="add">
+      <re-icon name="plus" [size]="18" /> {{ 'nav.addListing' | transloco }}
+    </a>
+  </aside>
+
+  <main class="content">
+    <router-outlet />
+  </main>
+</div>

@@ -1,0 +1,72 @@
+{
+  "hero": {
+    "titleStart": "Your next home,",
+    "highlight": "with confidence",
+    "subtitle": "Reviewed listings, verified advertisers, and prices in USD and Syrian pounds at today's market rate.",
+    "count": "{{count}} properties available now across Syria",
+    "searchLabel": "Search for a property",
+    "governorate": "Governorate",
+    "anyGovernorate": "All governorates",
+    "propertyType": "Property type",
+    "anyType": "All types",
+    "maxPrice": "Max price",
+    "maxPricePlaceholder": "No limit",
+    "search": "Search",
+    "popular": "Popular searches:",
+    "popularItems": {
+      "damascusRent": "Apartments for rent in Damascus",
+      "aleppoSale": "Apartments for sale in Aleppo",
+      "land": "Land for sale",
+      "arabicHouse": "Arabic houses"
+    }
+  },
+  "featured": {
+    "title": "Featured properties",
+    "subtitle": "Listings promoted by their owners",
+    "empty": "No featured properties right now"
+  },
+  "latest": {
+    "title": "Latest properties",
+    "subtitle": "Recently added after review",
+    "empty": "No listings yet. Be the first to post!"
+  },
+  "viewAll": "View all",
+  "governorates": {
+    "title": "Browse by governorate",
+    "subtitle": "From Damascus to Al-Hasakah, every governorate in one place"
+  },
+  "why": {
+    "title": "Why Dar?",
+    "subtitle": "Built for the Syrian property market, not copied from a foreign site",
+    "verified": {
+      "title": "Reviewed listings, verified advertisers",
+      "text": "Every listing is reviewed before it goes live, every advertiser's phone is verified, and agencies are verified by license."
+    },
+    "prices": {
+      "title": "Both currencies, at today's rate",
+      "text": "See prices in USD or new Syrian pounds, converted automatically at the daily parallel-market rate."
+    },
+    "syrian": {
+      "title": "Details that matter in Syria",
+      "text": "Ownership type, electricity hours, solar and amperes, and water source, clear on every listing."
+    },
+    "map": {
+      "title": "Search on the map",
+      "text": "Draw the area on the map or search around you, with exact addresses hidden for owners who want privacy."
+    }
+  },
+  "agencies": {
+    "title": "Verified agencies",
+    "subtitle": "Work with licensed agencies whose documents we checked",
+    "all": "All agencies",
+    "empty": "The first verified agencies will appear here soon"
+  },
+  "cta": {
+    "title": "Have a property to sell or rent?",
+    "text": "Post your listing for free in minutes and track views and contacts from your dashboard.",
+    "button": "Post a free listing"
+  },
+  "seo": {
+    "description": "Find apartments, houses and land for sale and rent in Damascus, Aleppo, Homs and every Syrian governorate, priced in USD and SYP with verified advertisers."
+  }
+}

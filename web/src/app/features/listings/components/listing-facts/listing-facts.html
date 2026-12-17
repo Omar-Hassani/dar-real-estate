@@ -1,0 +1,26 @@
+<section class="block" aria-labelledby="facts-title">
+  <h2 id="facts-title">{{ 'listing.sections.specs' | transloco }}</h2>
+  <dl class="grid">
+    @for (f of specs(); track f.key) {
+      <div class="fact">
+        <dt><span class="icon" aria-hidden="true"><re-icon [name]="f.icon" [size]="20" /></span><span class="label">{{ f.label | transloco }}</span></dt>
+        <dd class="tnum">{{ f.value }}</dd>
+      </div>
+    }
+  </dl>
+</section>
+
+@if (syrian().length) {
+  <section class="block" aria-labelledby="syria-title">
+    <h2 id="syria-title">{{ 'listing.sections.services' | transloco }}</h2>
+    <p class="sub">{{ 'listing.sections.servicesHint' | transloco }}</p>
+    <dl class="grid">
+      @for (f of syrian(); track f.key) {
+        <div class="fact highlight">
+          <dt><span class="icon" aria-hidden="true"><re-icon [name]="f.icon" [size]="20" /></span><span class="label">{{ f.label | transloco }}</span></dt>
+          <dd class="tnum">{{ f.value }}</dd>
+        </div>
+      }
+    </dl>
+  </section>
+}

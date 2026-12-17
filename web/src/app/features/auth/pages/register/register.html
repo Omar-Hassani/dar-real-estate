@@ -1,0 +1,70 @@
+<re-auth-layout>
+  <div class="steps" aria-hidden="true">
+    <span class="on"></span>
+    <span [class.on]="step() !== 'phone'"></span>
+    <span [class.on]="step() === 'details'"></span>
+  </div>
+
+  @switch (step()) {
+    @case ('phone') {
+      <header class="head">
+        <h1>{{ 'auth.registerTitle' | transloco }}</h1>
+        <p>{{ 'auth.registerSubtitle' | transloco }}</p>
+      </header>
+      <re-phone-step purpose="Registration" [initialPhone]="sent()?.phone ?? ''" (sent)="onSent($event)" />
+    }
+
+    @case ('code') {
+      @if (sent(); as s) {
+        <re-otp-step [phone]="s.phone" purpose="Registration" [channel]="s.channel" [resendAfter]="s.resendAfter"
+                     (verified)="onVerified($event)" (changePhone)="step.set('phone')" />
+      }
+    }
+
+    @case ('details') {
+      <header class="head">
+        <h1>{{ 'auth.detailsTitle' | transloco }}</h1>
+      </header>
+      <form [formGroup]="form" (ngSubmit)="register()" class="form" novalidate>
+        <div class="field">
+          <label for="fullName">{{ 'auth.fullName' | transloco }}</label>
+          <input pInputText id="fullName" formControlName="fullName" autocomplete="name" [placeholder]="'auth.fullNamePlaceholder' | transloco" class="w-full" autofocus />
+          <re-field-error [control]="form.controls.fullName" [serverError]="serverErrors()['fullName']" />
+        </div>
+
+        <fieldset class="field">
+          <legend>{{ 'auth.countryOfResidence' | transloco }}</legend>
+          <div class="choice">
+            <label [class.on]="!form.controls.abroad.value"><input type="radio" formControlName="abroad" [value]="false" />{{ 'auth.livesInSyria' | transloco }}</label>
+            <label [class.on]="form.controls.abroad.value"><input type="radio" formControlName="abroad" [value]="true" />{{ 'auth.livesAbroad' | transloco }}</label>
+          </div>
+          @if (form.controls.abroad.value) {
+            <p-select [options]="countries()" optionLabel="name" optionValue="code" formControlName="countryOfResidence"
+                      [filter]="true" filterBy="name" [placeholder]="'auth.countryOfResidence' | transloco" appendTo="body" styleClass="w-full mt-2" />
+          }
+        </fieldset>
+
+        <div class="field">
+          <label for="email">{{ 'auth.email' | transloco }} <small class="opt">({{ 'common.optional' | transloco }})</small></label>
+          <input pInputText id="email" type="email" formControlName="email" autocomplete="email" dir="ltr" class="w-full" />
+          <re-field-error [control]="form.controls.email" [serverError]="serverErrors()['email']" />
+        </div>
+
+        <div class="field">
+          <label for="password">{{ 'auth.passwordOptional' | transloco }}</label>
+          <p-password inputId="password" formControlName="password" [feedback]="false" [toggleMask]="true"
+                      autocomplete="new-password" styleClass="w-full" inputStyleClass="w-full" />
+          <re-field-error [control]="form.controls.password" [serverError]="serverErrors()['password']" />
+        </div>
+
+        <p-button type="submit" [label]="'auth.finishRegistration' | transloco" [loading]="loading()" styleClass="w-full" size="large" />
+        <p class="agree">{{ 'auth.agree' | transloco }}</p>
+      </form>
+    }
+  }
+
+  <p class="switch">
+    {{ 'auth.haveAccount' | transloco }}
+    <a [routerLink]="'auth/login' | localize" queryParamsHandling="preserve" class="link">{{ 'nav.login' | transloco }}</a>
+  </p>
+</re-auth-layout>

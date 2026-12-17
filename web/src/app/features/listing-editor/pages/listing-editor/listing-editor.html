@@ -1,0 +1,139 @@
+@switch (state()) {
+  @case ('loading') {
+    <div class="container-page page" aria-busy="true">
+      <div class="layout">
+        <div class="skeleton sk-side"></div>
+        <div class="skeleton sk-main"></div>
+      </div>
+    </div>
+  }
+
+  @case ('notFound') { <re-not-found /> }
+
+  @case ('notEditable') {
+    <div class="container-page page">
+      <re-empty-state icon="lock" title="editor.notEditable.title" text="editor.notEditable.text">
+        <a [routerLink]="'dashboard/listings' | localize" class="btn primary">{{ 'nav.myListings' | transloco }}</a>
+      </re-empty-state>
+    </div>
+  }
+
+  @case ('error') {
+    <div class="container-page page">
+      <re-empty-state icon="cloud-off" title="editor.loadError.title" text="editor.loadError.text">
+        <button type="button" class="btn primary" (click)="retry()"><re-icon name="refresh" [size]="16" /> {{ 'common.retry' | transloco }}</button>
+      </re-empty-state>
+    </div>
+  }
+
+  @case ('submitted') {
+    <div class="container-page page">
+      <section class="card done" role="status">
+        <span class="done-icon"><re-icon name="circle-check" [size]="40" /></span>
+        <h1>{{ 'editor.submitted.title' | transloco }}</h1>
+        <p>{{ 'editor.submitted.text' | transloco }}</p>
+        @if (editor.referenceNumber(); as ref) {
+          <p class="ref tnum">{{ 'listing.meta.reference' | transloco: { ref } }}</p>
+        }
+        <div class="done-actions">
+          @if (listingLink(); as link) {
+            <a [routerLink]="link | localize" class="btn">{{ 'editor.submitted.preview' | transloco }}</a>
+          }
+          <a [routerLink]="'dashboard/listings' | localize" class="btn">{{ 'nav.myListings' | transloco }}</a>
+          <button type="button" class="btn primary" (click)="addAnother()"><re-icon name="plus" [size]="16" /> {{ 'editor.submitted.another' | transloco }}</button>
+        </div>
+      </section>
+    </div>
+  }
+
+  @case ('ready') {
+    <div class="container-page page">
+      <header class="top">
+        <div>
+          <h1>{{ (isEdit ? 'editor.editTitle' : 'editor.newTitle') | transloco }}</h1>
+          @if (editor.referenceNumber(); as ref) { <p class="muted tnum">{{ 'listing.meta.reference' | transloco: { ref } }}</p> }
+        </div>
+        <div class="save-state" aria-live="polite">
+          @switch (editor.saveState()) {
+            @case ('saving') { <span><re-icon name="refresh" [size]="14" class="spin" /> {{ 'editor.save.saving' | transloco }}</span> }
+            @case ('saved') {
+              @if (editor.unsaved()) {
+                <span class="pending">{{ (editor.autosaves() ? 'editor.save.pending' : 'editor.save.unsaved') | transloco }}</span>
+              } @else {
+                <span class="ok"><re-icon name="circle-check" [size]="14" /> {{ 'editor.save.saved' | transloco: { time: (editor.lastSavedAt() | relativeTime) } }}</span>
+              }
+            }
+            @case ('error') { <span class="err"><re-icon name="alert" [size]="14" /> {{ 'editor.save.error' | transloco }}</span> }
+            @default {
+              @if (editor.isNew()) { <span class="muted"><re-icon name="lock" [size]="14" /> {{ 'editor.save.local' | transloco }}</span> }
+            }
+          }
+        </div>
+      </header>
+
+      @if (!phoneVerified()) {
+        <div class="banner warn" role="alert">
+          <re-icon name="smartphone" [size]="18" />
+          <span>{{ 'editor.phoneRequired' | transloco }}</span>
+        </div>
+      }
+
+      @if (editor.localDraft(); as draft) {
+        <div class="banner info" role="status">
+          <re-icon name="info" [size]="18" />
+          <span>{{ 'editor.draft.found' | transloco: { time: (draft.savedAt | relativeTime) } }}</span>
+          <span class="banner-actions">
+            <button type="button" class="link" (click)="restoreDraft()">{{ 'editor.draft.restore' | transloco }}</button>
+            <button type="button" class="link muted" (click)="discardDraft()">{{ 'editor.draft.discard' | transloco }}</button>
+          </span>
+        </div>
+      }
+
+      @if (editor.status() === 'Rejected' && editor.rejectionReason(); as reason) {
+        <div class="banner danger" role="alert">
+          <re-icon name="alert" [size]="18" />
+          <span><b>{{ 'editor.rejected' | transloco }}</b> {{ reason }}</span>
+        </div>
+      }
+      @if (editor.status() === 'Published' || editor.status() === 'PendingReview') {
+        <div class="banner info">
+          <re-icon name="info" [size]="18" />
+          <span>{{ (editor.status() === 'Published' ? 'editor.publishedNote' : 'editor.pendingNote') | transloco }}</span>
+        </div>
+      }
+
+      <div class="layout">
+        <aside class="side">
+          <div class="side-sticky">
+            <re-editor-stepper [items]="stepperItems()" [current]="step()" (select)="select($event)" />
+          </div>
+        </aside>
+
+        <div class="main">
+          @switch (step()) {
+            @case ('basics') { <re-step-basics /> }
+            @case ('details') { <re-step-details /> }
+            @case ('location') { <re-step-location /> }
+            @case ('pricing') { <re-step-pricing /> }
+            @case ('photos') { <re-step-photos /> }
+            @case ('review') { <re-step-review (edit)="select($event)" /> }
+          }
+
+          <div class="nav">
+            <button type="button" class="btn" (click)="back()" [disabled]="isFirst() || editor.busy() !== null">
+              <re-icon name="chevron-left" [size]="18" /> {{ 'common.back' | transloco }}
+            </button>
+            <button type="button" class="btn primary" (click)="next()" [disabled]="editor.busy() !== null || (isLast() && editor.canSubmit() && !phoneVerified())">
+              @if (editor.busy(); as busy) {
+                <re-icon name="refresh" [size]="16" class="spin" /> {{ 'editor.busy.' + busy | transloco }}
+              } @else {
+                {{ primaryLabel() | transloco }}
+                @if (!isLast()) { <re-icon name="chevron-right" [size]="18" /> }
+              }
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  }
+}

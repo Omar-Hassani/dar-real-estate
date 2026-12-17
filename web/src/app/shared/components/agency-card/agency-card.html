@@ -1,0 +1,12 @@
+@let a = agency();
+<a [routerLink]="['agencies', a.slug] | localize" class="card agency">
+  <re-avatar [src]="a.logoUrl" [name]="a.name" [size]="56" shape="rounded" />
+  <span class="info">
+    <span class="name"><span class="text">{{ a.name }}</span> <re-verified-badge kind="agency" [compact]="true" /></span>
+    <span class="meta"><re-icon name="map-pin" [size]="13" /> {{ a.city ?? a.governorate }}</span>
+    <span class="meta num">{{ 'components.agencyCard.listings' | transloco: { count: a.activeListingsCount } }}</span>
+    @if (showRating()) {
+      <re-rating-stars [value]="a.ratingAverage" [count]="a.ratingCount" />
+    }
+  </span>
+</a>

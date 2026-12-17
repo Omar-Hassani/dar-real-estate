@@ -1,0 +1,29 @@
+<div class="page" [class]="'view-' + store.view()">
+  <div class="container-page head">
+    <re-search-toolbar [title]="title()" [filtersInSidebar]="sidebarVisible()"
+                       (openFilters)="filtersOpen.set(true)" (saveSearch)="openSave()" />
+  </div>
+
+  <div class="container-page body" [class.with-sidebar]="sidebarVisible()">
+    @if (sidebarVisible()) {
+      <aside class="sidebar card">
+        <re-filter-panel [filters]="store.filters()" (filtersChange)="onSidebarChange($event)" />
+      </aside>
+    }
+
+    @if (store.showsList()) {
+      <section class="results" [attr.aria-busy]="store.isLoading()">
+        <re-results-list [compact]="store.view() === 'split'" (saveSearch)="openSave()" />
+      </section>
+    }
+
+    @if (store.showsMap()) {
+      <section class="map-col">
+        <re-results-map />
+      </section>
+    }
+  </div>
+</div>
+
+<re-mobile-filters [(open)]="filtersOpen" />
+<re-save-search-dialog [(open)]="saveOpen" [filters]="store.filters()" [suggestedName]="title()" />

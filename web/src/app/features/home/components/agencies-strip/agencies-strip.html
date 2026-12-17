@@ -1,0 +1,24 @@
+<section class="section">
+  <header class="head">
+    <div>
+      <h2>{{ 'home.agencies.title' | transloco }}</h2>
+      <p>{{ 'home.agencies.subtitle' | transloco }}</p>
+    </div>
+    <a [routerLink]="'agencies' | localize" class="all">{{ 'home.agencies.all' | transloco }} <re-icon name="chevron-right" [size]="16" /></a>
+  </header>
+
+  @let list = agencies();
+  @if (list === null) {
+    <div class="row">
+      @for (p of placeholders; track p) { <div class="card skeleton placeholder"></div> }
+    </div>
+  } @else if (list.length === 0) {
+    <p class="empty">{{ 'home.agencies.empty' | transloco }}</p>
+  } @else {
+    <div class="row">
+      @for (a of list; track a.id) {
+        <re-agency-card [agency]="a" />
+      }
+    </div>
+  }
+</section>

@@ -1,0 +1,29 @@
+<div class="container-page frame">
+  <aside class="side">
+    <div class="brand">
+      <re-icon name="shield" [size]="18" />
+      <span>{{ (auth.isAdmin() ? 'admin.roleAdmin' : 'admin.roleModerator') | transloco }}</span>
+    </div>
+    <nav class="nav" [attr.aria-label]="'admin.nav.label' | transloco">
+      @for (item of items(); track item.path) {
+        <a [routerLink]="item.path | localize" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: !!item.exact }"
+           #rla="routerLinkActive" [attr.aria-current]="rla.isActive ? 'page' : null">
+          <re-icon [name]="item.icon" [size]="18" />
+          <span>{{ item.label | transloco }}</span>
+          @if (item.badge) { <span class="badge num" [attr.aria-label]="'admin.nav.waiting' | transloco: { count: item.badge }">{{ item.badge }}</span> }
+        </a>
+      }
+    </nav>
+    @if (auth.isAdmin()) {
+      <button type="button" class="jobs" (click)="openJobs()" [disabled]="openingJobs()">
+        <re-icon name="layers" [size]="17" />
+        <span>{{ (openingJobs() ? 'common.loading' : 'admin.nav.jobs') | transloco }}</span>
+        <re-icon name="external-link" [size]="14" class="ext" />
+      </button>
+    }
+  </aside>
+
+  <main class="content">
+    <router-outlet />
+  </main>
+</div>

@@ -1,0 +1,11 @@
+<span class="logo">
+  <svg [attr.width]="size()" [attr.height]="size()" viewBox="0 0 40 40" aria-hidden="true">
+    <rect width="40" height="40" rx="11" class="bg" />
+    <path d="M12 31V19a8 8 0 0 1 16 0v12" class="arch" />
+    <circle cx="20" cy="20" r="2.6" class="window" />
+    <path d="M9 31h22" class="arch" />
+  </svg>
+  @if (showName()) {
+    <span class="name">{{ 'app.name' | transloco }}</span>
+  }
+</span>

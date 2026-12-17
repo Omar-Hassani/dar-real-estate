@@ -1,0 +1,55 @@
+:host {
+  display: grid;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.banner {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.625rem 0.875rem;
+  border-radius: var(--radius-ctl);
+  background: color-mix(in srgb, var(--warn) 14%, var(--surface));
+  color: var(--fg);
+  font-size: 0.875rem;
+}
+
+/*
+ * Fills the viewport below the header (phones: also above the bottom navigation and the dashboard tabs),
+ * so only the message list scrolls — never the page.
+ */
+.chat {
+  --chat-h: calc(100dvh - var(--header-h) - var(--bottom-nav-h) - 5.5rem);
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  height: max(26rem, var(--chat-h));
+  padding: 0;
+  overflow: hidden;
+
+  @media (min-width: 64rem) {
+    /* dashboard frame: 1.5rem above + 3rem below */
+    --chat-h: calc(100dvh - var(--header-h) - 4.5rem);
+    grid-template-columns: minmax(17rem, 21rem) minmax(0, 1fr);
+  }
+}
+
+.inbox,
+.pane {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+.inbox {
+  border-inline-end: 1px solid var(--line);
+}
+
+/* Phones: inbox OR thread. */
+@media (max-width: 63.99rem) {
+  .chat:not(.has-thread) .pane { display: none; }
+  .chat.has-thread .inbox { display: none; }
+  .inbox { border-inline-end: 0; }
+}

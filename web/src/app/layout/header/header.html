@@ -1,0 +1,105 @@
+<header class="header">
+  <div class="container-page bar">
+    <!-- Start: menu (mobile) + logo -->
+    <div class="start">
+      <button type="button" class="icon-btn menu-btn" (click)="drawerOpen.set(true)" [attr.aria-label]="'nav.menu' | transloco">
+        <re-icon name="menu" [size]="22" />
+      </button>
+      <a [routerLink]="'' | localize" class="brand" [attr.aria-label]="'nav.home' | transloco">
+        <re-logo [size]="34" />
+      </a>
+
+      <nav class="nav hidden md:flex" [attr.aria-label]="'nav.menu' | transloco">
+        <a [routerLink]="'search' | localize" [queryParams]="{ offerType: 'Sale' }" routerLinkActive="active">{{ 'nav.buy' | transloco }}</a>
+        <a [routerLink]="'search' | localize" [queryParams]="{ offerType: 'Rent' }">{{ 'nav.rent' | transloco }}</a>
+        <a [routerLink]="'agencies' | localize" routerLinkActive="active">{{ 'nav.agencies' | transloco }}</a>
+      </nav>
+    </div>
+
+    <!-- End: preferences + account -->
+    <div class="end">
+      <re-currency-switcher class="hidden lg:inline-flex" />
+      <re-language-switcher [showLabel]="true" />
+      <re-theme-toggle />
+
+      @if (auth.isLoggedIn()) {
+        @let chatUnread = chat.unread().totalUnread;
+        <a [routerLink]="'dashboard/messages' | localize" class="icon-btn relative"
+           [attr.aria-label]="(chatUnread ? 'nav.messagesUnread' : 'nav.messages') | transloco: { count: chatUnread }">
+          <re-icon name="chat" [size]="20" />
+          @if (chatUnread) { <span class="badge num">{{ chatUnread > 99 ? '99+' : chatUnread }}</span> }
+        </a>
+        <re-notification-bell />
+        <a [routerLink]="'dashboard/favorites' | localize" class="icon-btn fav-link relative" [attr.aria-label]="'nav.favorites' | transloco">
+          <re-icon name="heart" [size]="20" />
+          @if (favorites.count() > 0) {
+            <span class="badge num">{{ favorites.count() }}</span>
+          }
+        </a>
+        <button type="button" class="user-btn hidden md:inline-flex" (click)="menu.toggle($event)" aria-haspopup="true">
+          <span class="avatar">
+            @if (auth.user()?.avatarUrl; as avatar) {
+              <img [src]="avatar" alt="" width="32" height="32" />
+            } @else {
+              <re-icon name="user" [size]="18" />
+            }
+          </span>
+          <span class="user-name">{{ auth.user()?.fullName }}</span>
+          <re-icon name="chevron-down" [size]="16" />
+        </button>
+        <p-menu #menu [model]="userMenu()" [popup]="true" appendTo="body">
+          <ng-template #item let-item>
+            <a class="menu-item" [routerLink]="item.routerLink">
+              @if (item.icon) { <re-icon [name]="item.icon" [size]="17" /> }
+              <span>{{ item.label }}</span>
+            </a>
+          </ng-template>
+        </p-menu>
+      } @else {
+        <a [routerLink]="'auth/login' | localize" class="login hidden md:inline-flex">{{ 'nav.login' | transloco }}</a>
+      }
+
+      <a [routerLink]="'add-listing' | localize" class="cta hidden md:inline-flex">
+        <re-icon name="plus" [size]="18" />
+        <span>{{ 'nav.addListing' | transloco }}</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<!-- Mobile drawer opens from the reading start side -->
+<p-drawer [visible]="drawerOpen()" (visibleChange)="drawerOpen.set($event)" [position]="drawerPosition()" styleClass="!w-[18rem]"
+          [modal]="true">
+  <ng-template #header><re-logo [size]="30" /></ng-template>
+
+  <nav class="drawer-nav" (click)="drawerOpen.set(false)">
+    <a [routerLink]="'' | localize"><re-icon name="home" />{{ 'nav.home' | transloco }}</a>
+    <a [routerLink]="'search' | localize" [queryParams]="{ offerType: 'Sale' }"><re-icon name="search" />{{ 'nav.buy' | transloco }}</a>
+    <a [routerLink]="'search' | localize" [queryParams]="{ offerType: 'Rent' }"><re-icon name="key" />{{ 'nav.rent' | transloco }}</a>
+    <a [routerLink]="'agencies' | localize"><re-icon name="building" />{{ 'nav.agencies' | transloco }}</a>
+    <hr />
+    @if (auth.isLoggedIn()) {
+      <a [routerLink]="'dashboard' | localize"><re-icon name="grid" />{{ 'nav.dashboard' | transloco }}</a>
+      <a [routerLink]="'dashboard/listings' | localize"><re-icon name="list" />{{ 'nav.myListings' | transloco }}</a>
+      <a [routerLink]="'dashboard/messages' | localize"><re-icon name="chat" />{{ 'nav.messages' | transloco }}
+        @if (chat.unread().totalUnread) { <span class="drawer-badge num">{{ chat.unread().totalUnread }}</span> }</a>
+      <a [routerLink]="'dashboard/notifications' | localize"><re-icon name="bell" />{{ 'nav.notifications' | transloco }}</a>
+      <a [routerLink]="'dashboard/favorites' | localize"><re-icon name="heart" />{{ 'nav.favorites' | transloco }}</a>
+      <a [routerLink]="'dashboard/saved-searches' | localize"><re-icon name="bookmark" />{{ 'nav.savedSearches' | transloco }}</a>
+      <a [routerLink]="'dashboard/profile' | localize"><re-icon name="user" />{{ 'nav.profile' | transloco }}</a>
+      <a [routerLink]="'dashboard/agency' | localize"><re-icon name="building" />{{ 'nav.myAgency' | transloco }}</a>
+      @if (auth.isStaff()) {
+        <a [routerLink]="'admin' | localize"><re-icon name="shield" />{{ 'nav.admin' | transloco }}</a>
+      }
+      <button type="button" (click)="auth.logout()"><re-icon name="logout" />{{ 'nav.logout' | transloco }}</button>
+    } @else {
+      <a [routerLink]="'auth/login' | localize"><re-icon name="user" />{{ 'nav.login' | transloco }}</a>
+      <a [routerLink]="'auth/register' | localize"><re-icon name="plus" />{{ 'nav.register' | transloco }}</a>
+    }
+  </nav>
+
+  <div class="drawer-prefs" (click)="$event.stopPropagation()">
+    <span class="label">{{ 'currency.label' | transloco }}</span>
+    <re-currency-switcher />
+  </div>
+</p-drawer>

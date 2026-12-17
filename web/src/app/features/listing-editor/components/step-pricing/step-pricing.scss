@@ -1,0 +1,70 @@
+@use '../step';
+
+input, textarea { width: 100%; }
+textarea { resize: vertical; line-height: 1.8; }
+
+.price { max-width: 24rem; }
+:host ::ng-deep .price-input input { font-size: 1.25rem; font-weight: 700; }
+
+.conversion { color: var(--primary); font-weight: 600; font-size: 0.875rem; }
+
+.text-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+
+  h3 { font-size: 1rem; font-weight: 700; }
+}
+
+.lang-tabs {
+  display: inline-flex;
+  padding: 0.25rem;
+  border-radius: 999px;
+  background: var(--surface-2);
+}
+
+.tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  height: 2rem;
+  padding-inline: 0.875rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  cursor: pointer;
+
+  &.on { background: var(--surface); color: var(--fg); box-shadow: var(--shadow-card); }
+  re-icon { color: var(--verified); }
+}
+
+.meta-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.suggest {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--primary);
+  font: inherit;
+  font-size: 0.8125rem;
+  text-align: start;
+  cursor: pointer;
+
+  &:hover { text-decoration: underline; }
+}
+
+.counter { margin-inline-start: auto; color: var(--muted); font-size: 0.75rem; white-space: nowrap; }

@@ -1,0 +1,32 @@
+.wrap {
+  display: grid;
+  justify-items: center;
+  gap: 1.25rem;
+  padding-block: 4rem;
+  text-align: center;
+}
+
+.arch {
+  width: 9rem;
+  height: 9rem;
+
+  path { fill: none; stroke: var(--primary); stroke-width: 5; stroke-linecap: round; }
+  text { fill: var(--accent-ink); font-size: 22px; font-weight: 700; font-family: var(--font-en); }
+}
+
+h1 { font-size: 1.75rem; font-weight: 700; }
+
+.actions { display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: center; }
+
+.btn-primary, .btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.625rem 1.125rem;
+  border-radius: var(--radius-ctl);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.btn-primary { background: var(--primary); color: var(--on-primary); }
+.btn-ghost { background: var(--surface-2); color: var(--fg); }

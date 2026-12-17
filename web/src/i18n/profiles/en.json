@@ -1,0 +1,50 @@
+{
+  "loadError": {
+    "title": "Couldn't load this page",
+    "text": "Check your internet connection and try again."
+  },
+  "stats": {
+    "activeListings": "Active listings",
+    "memberSince": "Member since"
+  },
+  "listings": {
+    "title": "Listings",
+    "more": "Show more ({{count}})",
+    "emptyTitle": "No published listings right now",
+    "emptyText": "Check back later — new listings may be posted soon.",
+    "errorTitle": "Couldn't load the listings",
+    "errorText": "Refresh the page and try again."
+  },
+  "advertiser": {
+    "memberOf": "{{type}} · works at {{agency}}",
+    "viewAgency": "Agency page",
+    "report": "Report",
+    "seoTitle": "{{name}} — property listings",
+    "seoDescription": "Browse {{count}} property listings published by {{name}} on Dar: apartments, houses and land for sale and rent in Syria."
+  },
+  "agency": {
+    "about": "About the agency",
+    "noDescription": "This agency hasn't added a description yet.",
+    "office": "Office address",
+    "directions": "Directions",
+    "seoTitle": "{{name}} — real estate agency in {{place}}",
+    "seoDescription": "{{name}} is a verified real estate agency in {{place}}. Browse {{count}} listings for sale and rent on Dar."
+  },
+  "directory": {
+    "title": "Real estate agencies in Syria",
+    "titleIn": "Real estate agencies in {{place}}",
+    "subtitle": "Verified agencies: we checked the commercial register and the owner's ID before granting the verified badge.",
+    "searchPlaceholder": "Search by agency name",
+    "governorate": "Governorate",
+    "allGovernorates": "All governorates",
+    "count": "{{count}} agencies",
+    "more": "Show more",
+    "emptyTitle": "No verified agencies yet",
+    "emptyText": "We're verifying real estate agencies in every governorate.",
+    "emptyFiltered": "No agencies match your search. Try another name or governorate.",
+    "errorTitle": "Couldn't load the agencies",
+    "errorText": "Check your internet connection and try again.",
+    "syria": "Syria",
+    "seoDescription": "Directory of {{count}} verified real estate agencies in {{place}}: reach trusted agencies to buy, sell and rent property."
+  }
+}

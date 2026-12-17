@@ -1,0 +1,38 @@
+:host { display: block; min-width: 0; }
+
+.tile {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-areas: "icon label" "value value" "hint hint";
+  align-items: center;
+  gap: 0.25rem 0.5rem;
+  height: 100%;
+  padding: 1rem;
+  color: var(--fg);
+  text-decoration: none;
+}
+
+a.tile:hover { border-color: var(--primary); }
+a.tile:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+
+.icon {
+  grid-area: icon;
+  display: grid;
+  place-items: center;
+  width: 1.875rem;
+  height: 1.875rem;
+  border-radius: 0.5rem;
+  background: var(--surface-2);
+  color: var(--muted);
+}
+
+.label { grid-area: label; color: var(--muted); font-size: 0.8125rem; }
+/* Proportional figures for a standalone headline number */
+.value { grid-area: value; font-size: 1.75rem; font-weight: 700; line-height: 1.2; }
+.hint { grid-area: hint; color: var(--muted); font-size: 0.75rem; }
+
+.attention {
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--line));
+
+  .icon { background: var(--accent-soft); color: var(--accent-ink); }
+}

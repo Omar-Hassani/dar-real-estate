@@ -1,0 +1,86 @@
+<div class="container-page page">
+  <header class="head">
+    <h1>{{ 'pages.contact.title' | transloco }}</h1>
+    <p>{{ 'pages.contact.lead' | transloco }}</p>
+  </header>
+
+  <div class="layout">
+    <section class="card form-card" aria-labelledby="form-title">
+      @if (sent()) {
+        <div class="done" role="status">
+          <span class="done-icon"><re-icon name="circle-check" [size]="36" /></span>
+          <h2 id="form-title">{{ 'pages.contact.sentTitle' | transloco }}</h2>
+          <p>{{ 'pages.contact.sentText' | transloco }}</p>
+          <button type="button" class="link" (click)="another()">{{ 'pages.contact.another' | transloco }}</button>
+        </div>
+      } @else {
+        <h2 id="form-title">{{ 'pages.contact.formTitle' | transloco }}</h2>
+        <form [formGroup]="form" (ngSubmit)="submit()" class="form" novalidate>
+          <label class="field">
+            <span class="label">{{ 'pages.contact.name' | transloco }}</span>
+            <input pInputText formControlName="name" autocomplete="name" dir="auto" />
+            <re-field-error [control]="form.controls.name" [serverError]="serverErrors()['name']" />
+          </label>
+
+          <div class="row">
+            <label class="field">
+              <span class="label">{{ 'pages.contact.email' | transloco }}</span>
+              <input pInputText formControlName="email" type="email" dir="ltr" autocomplete="email" />
+              <re-field-error [control]="form.controls.email" [serverError]="serverErrors()['email']" />
+            </label>
+            <label class="field">
+              <span class="label">{{ 'pages.contact.phone' | transloco }}</span>
+              <input pInputText formControlName="phone" type="tel" dir="ltr" inputmode="tel" autocomplete="tel" placeholder="0933 123 456" />
+              <re-field-error [control]="form.controls.phone" [serverError]="serverErrors()['phone']" />
+            </label>
+          </div>
+          @if (form.errors?.['contactMethodRequired'] && (form.controls.email.touched || form.controls.phone.touched)) {
+            <p class="group-error" role="alert">{{ 'pages.contact.replyChannel' | transloco }}</p>
+          }
+
+          <div class="field">
+            <label class="label" for="topic">{{ 'pages.contact.topic' | transloco }}</label>
+            <p-select inputId="topic" formControlName="topic" [options]="topics()" optionLabel="label" optionValue="value" styleClass="w-full" appendTo="body" />
+          </div>
+
+          <label class="field">
+            <span class="label">{{ 'pages.contact.message' | transloco }}</span>
+            <textarea pTextarea formControlName="message" rows="6" dir="auto" [maxlength]="maxMessage"
+                      [placeholder]="'pages.contact.messagePlaceholder' | transloco"></textarea>
+            <small class="counter num">{{ form.controls.message.value.length }} / {{ maxMessage }}</small>
+            <re-field-error [control]="form.controls.message" [serverError]="serverErrors()['message']" />
+          </label>
+
+          <p class="privacy">
+            {{ 'pages.contact.privacyNote' | transloco }}
+            <a [routerLink]="'privacy' | localize">{{ 'pages.privacy.title' | transloco }}</a>
+          </p>
+
+          <div class="actions">
+            <p-button type="submit" [label]="'pages.contact.send' | transloco" [loading]="sending()" />
+          </div>
+        </form>
+      }
+    </section>
+
+    <aside class="side">
+      <section class="card help" aria-labelledby="help-title">
+        <h2 id="help-title">{{ 'pages.contact.helpTitle' | transloco }}</h2>
+        <ul>
+          @for (h of help; track h.key) {
+            <li>
+              <a [routerLink]="h.path | localize">
+                <re-icon [name]="h.icon" [size]="18" />
+                <span>
+                  <b>{{ 'pages.contact.help.' + h.key + '.title' | transloco }}</b>
+                  <small>{{ 'pages.contact.help.' + h.key + '.text' | transloco }}</small>
+                </span>
+              </a>
+            </li>
+          }
+        </ul>
+      </section>
+      <p class="card response"><re-icon name="clock" [size]="17" /> {{ 'pages.contact.responseTime' | transloco }}</p>
+    </aside>
+  </div>
+</div>

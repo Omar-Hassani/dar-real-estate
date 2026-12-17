@@ -1,0 +1,36 @@
+.block { display: grid; gap: 0.75rem; }
+
+h2 { font-size: 1.25rem; font-weight: 700; }
+
+.text {
+  white-space: pre-line;
+  line-height: 1.85;
+  overflow-wrap: anywhere;
+
+  &.folded {
+    display: -webkit-box;
+    -webkit-line-clamp: 8;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    mask-image: linear-gradient(to bottom, #000 70%, transparent);
+  }
+}
+
+.toggle {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--primary);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+
+  re-icon { display: inline-flex; transition: transform 0.2s; }
+  .up { transform: rotate(180deg); }
+}
+
+.empty { color: var(--muted); }

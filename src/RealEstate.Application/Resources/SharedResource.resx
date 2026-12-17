@@ -1,0 +1,272 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- GENERATED from messages.tsv by generate-resx.sh. Edit messages.tsv, not this file. -->
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Error.Internal" xml:space="preserve"><value>An unexpected error occurred. Please try again later.</value></data>
+  <data name="Error.Validation" xml:space="preserve"><value>One or more fields are invalid.</value></data>
+  <data name="Error.NotFound" xml:space="preserve"><value>{0} was not found.</value></data>
+  <data name="Error.Unauthorized" xml:space="preserve"><value>You need to sign in to continue.</value></data>
+  <data name="Error.Forbidden" xml:space="preserve"><value>You do not have permission to perform this action.</value></data>
+  <data name="Error.TooManyRequests" xml:space="preserve"><value>Too many requests. Please try again later.</value></data>
+  <data name="Error.BadRequest" xml:space="preserve"><value>The request is invalid.</value></data>
+  <data name="Entity.Listing" xml:space="preserve"><value>Listing</value></data>
+  <data name="Entity.User" xml:space="preserve"><value>User</value></data>
+  <data name="Entity.Agency" xml:space="preserve"><value>Agency</value></data>
+  <data name="Entity.Media" xml:space="preserve"><value>Image</value></data>
+  <data name="Entity.SavedSearch" xml:space="preserve"><value>Saved search</value></data>
+  <data name="Entity.Report" xml:space="preserve"><value>Report</value></data>
+  <data name="Entity.Governorate" xml:space="preserve"><value>Governorate</value></data>
+  <data name="Entity.City" xml:space="preserve"><value>City</value></data>
+  <data name="Entity.Neighborhood" xml:space="preserve"><value>Neighborhood</value></data>
+  <data name="Entity.Document" xml:space="preserve"><value>Document</value></data>
+  <data name="Entity.ExchangeRate" xml:space="preserve"><value>Exchange rate</value></data>
+  <data name="Entity.ReportReason" xml:space="preserve"><value>Report reason</value></data>
+  <data name="Auth.OtpSent" xml:space="preserve"><value>A verification code has been sent.</value></data>
+  <data name="Auth.OtpMessage" xml:space="preserve"><value>Your verification code is {0}. It expires in {1} minutes.</value></data>
+  <data name="Auth.InvalidOtp" xml:space="preserve"><value>The verification code is invalid or has expired.</value></data>
+  <data name="Auth.OtpTooManyAttempts" xml:space="preserve"><value>Too many wrong attempts. Please request a new code.</value></data>
+  <data name="Auth.OtpCooldown" xml:space="preserve"><value>Please wait {0} seconds before requesting a new code.</value></data>
+  <data name="Auth.OtpHourlyLimit" xml:space="preserve"><value>You have requested too many codes. Please try again in an hour.</value></data>
+  <data name="Auth.PhoneAlreadyRegistered" xml:space="preserve"><value>This phone number is already registered. Please sign in.</value></data>
+  <data name="Auth.EmailAlreadyRegistered" xml:space="preserve"><value>This email is already used by another account.</value></data>
+  <data name="Auth.InvalidVerificationToken" xml:space="preserve"><value>The verification session has expired. Please verify your phone again.</value></data>
+  <data name="Auth.InvalidCredentials" xml:space="preserve"><value>Incorrect login details.</value></data>
+  <data name="Auth.AccountLocked" xml:space="preserve"><value>Your account is temporarily locked. Please try again later.</value></data>
+  <data name="Auth.AccountDisabled" xml:space="preserve"><value>This account is disabled.</value></data>
+  <data name="Auth.InvalidRefreshToken" xml:space="preserve"><value>Your session has expired. Please sign in again.</value></data>
+  <data name="Auth.Registered" xml:space="preserve"><value>Your account has been created.</value></data>
+  <data name="Auth.LoggedOut" xml:space="preserve"><value>You have been signed out.</value></data>
+  <data name="Auth.PasswordChanged" xml:space="preserve"><value>Your password has been changed.</value></data>
+  <data name="Auth.PasswordResetDone" xml:space="preserve"><value>Your password has been reset. Please sign in.</value></data>
+  <data name="Auth.PasswordResetSent" xml:space="preserve"><value>If the account exists, reset instructions have been sent.</value></data>
+  <data name="Auth.PasswordResetFailed" xml:space="preserve"><value>The reset request is invalid or has expired.</value></data>
+  <data name="Auth.WrongCurrentPassword" xml:space="preserve"><value>The current password is incorrect.</value></data>
+  <data name="Auth.ResetEmailSubject" xml:space="preserve"><value>Reset your password</value></data>
+  <data name="Auth.ResetEmailBody" xml:space="preserve"><value>Use this code to reset your password: {0}</value></data>
+  <data name="User.ProfileUpdated" xml:space="preserve"><value>Your profile has been updated.</value></data>
+  <data name="Agency.AlreadyExists" xml:space="preserve"><value>You already have an agency.</value></data>
+  <data name="Agency.Created" xml:space="preserve"><value>Your agency request has been submitted for verification.</value></data>
+  <data name="Agency.NotOwner" xml:space="preserve"><value>Only the agency owner can do this.</value></data>
+  <data name="Agency.SlugTaken" xml:space="preserve"><value>This agency name is already in use.</value></data>
+  <data name="Listing.Created" xml:space="preserve"><value>The listing has been saved as a draft.</value></data>
+  <data name="Listing.Updated" xml:space="preserve"><value>The listing has been updated.</value></data>
+  <data name="Listing.UpdatedNeedsReview" xml:space="preserve"><value>Your changes will appear after review.</value></data>
+  <data name="Listing.Deleted" xml:space="preserve"><value>The listing has been deleted.</value></data>
+  <data name="Listing.Submitted" xml:space="preserve"><value>The listing has been submitted for review.</value></data>
+  <data name="Listing.Renewed" xml:space="preserve"><value>The listing has been renewed.</value></data>
+  <data name="Listing.StatusChanged" xml:space="preserve"><value>The listing status has been updated.</value></data>
+  <data name="Listing.InvalidStatusTransition" xml:space="preserve"><value>This action is not allowed while the listing is {0}.</value></data>
+  <data name="Listing.NotEditable" xml:space="preserve"><value>This listing can no longer be edited.</value></data>
+  <data name="Listing.NoPhotos" xml:space="preserve"><value>Add at least one photo before submitting.</value></data>
+  <data name="Listing.QuotaExceeded" xml:space="preserve"><value>You have reached the limit of {0} active listings.</value></data>
+  <data name="Listing.InvalidLocation" xml:space="preserve"><value>The selected location is inconsistent (city / neighborhood).</value></data>
+  <data name="Listing.InvalidPropertyType" xml:space="preserve"><value>The selected property type is invalid.</value></data>
+  <data name="Listing.InvalidCurrency" xml:space="preserve"><value>The selected currency is invalid.</value></data>
+  <data name="Listing.InvalidOwnershipType" xml:space="preserve"><value>The selected ownership type is invalid.</value></data>
+  <data name="Listing.InvalidAmenities" xml:space="preserve"><value>One or more selected amenities are invalid.</value></data>
+  <data name="Listing.RenewNotAllowed" xml:space="preserve"><value>The listing can be renewed only within {0} days of its expiry.</value></data>
+  <data name="Listing.StatusNotAllowedForOffer" xml:space="preserve"><value>This status does not match the offer type (sale / rent).</value></data>
+  <data name="Listing.NoExchangeRate" xml:space="preserve"><value>The exchange rate is not available yet. Please price in USD or try again later.</value></data>
+  <data name="Listing.ContactUnavailable" xml:space="preserve"><value>Contact details are not available for this listing.</value></data>
+  <data name="Media.Uploaded" xml:space="preserve"><value>Images uploaded.</value></data>
+  <data name="Media.TooMany" xml:space="preserve"><value>A listing can have at most {0} images.</value></data>
+  <data name="Media.FileTooLarge" xml:space="preserve"><value>The file {0} exceeds {1} MB.</value></data>
+  <data name="Media.InvalidImage" xml:space="preserve"><value>The file {0} is not a valid image.</value></data>
+  <data name="Media.NoFiles" xml:space="preserve"><value>Select at least one image.</value></data>
+  <data name="Media.OrderMismatch" xml:space="preserve"><value>The order must include every image of the listing exactly once.</value></data>
+  <data name="Media.Deleted" xml:space="preserve"><value>The image has been deleted.</value></data>
+  <data name="Favorite.Added" xml:space="preserve"><value>Added to favorites.</value></data>
+  <data name="Favorite.Removed" xml:space="preserve"><value>Removed from favorites.</value></data>
+  <data name="Favorite.ListingNotAvailable" xml:space="preserve"><value>This listing is not available.</value></data>
+  <data name="SavedSearch.Limit" xml:space="preserve"><value>You can save at most {0} searches.</value></data>
+  <data name="SavedSearch.Created" xml:space="preserve"><value>The search has been saved.</value></data>
+  <data name="Report.Created" xml:space="preserve"><value>Thank you. Your report will be reviewed.</value></data>
+  <data name="Report.Duplicate" xml:space="preserve"><value>You have already reported this and it is under review.</value></data>
+  <data name="Report.InvalidReason" xml:space="preserve"><value>The selected reason does not apply here.</value></data>
+  <data name="Report.CannotReportSelf" xml:space="preserve"><value>You cannot report yourself or your own listing.</value></data>
+  <data name="Admin.ListingApproved" xml:space="preserve"><value>The listing has been approved.</value></data>
+  <data name="Admin.ListingRejected" xml:space="preserve"><value>The listing has been rejected.</value></data>
+  <data name="Admin.ListingUnpublished" xml:space="preserve"><value>The listing has been unpublished.</value></data>
+  <data name="Admin.UserBanned" xml:space="preserve"><value>The user has been banned.</value></data>
+  <data name="Admin.UserUnbanned" xml:space="preserve"><value>The ban has been lifted.</value></data>
+  <data name="Admin.RolesUpdated" xml:space="preserve"><value>Roles have been updated.</value></data>
+  <data name="Admin.CannotModifySelf" xml:space="preserve"><value>You cannot perform this action on your own account.</value></data>
+  <data name="Admin.InvalidRole" xml:space="preserve"><value>Invalid role: {0}.</value></data>
+  <data name="Admin.AgencyVerified" xml:space="preserve"><value>The agency has been verified.</value></data>
+  <data name="Admin.AgencyRejected" xml:space="preserve"><value>The agency request has been rejected.</value></data>
+  <data name="Admin.ReportUpdated" xml:space="preserve"><value>The report has been updated.</value></data>
+  <data name="Admin.RateSaved" xml:space="preserve"><value>The exchange rate has been saved.</value></data>
+  <data name="Admin.RateUnlocked" xml:space="preserve"><value>Automatic exchange-rate sync has been resumed.</value></data>
+  <data name="Admin.RateSyncFailed" xml:space="preserve"><value>Could not fetch a valid rate from the providers.</value></data>
+  <data name="Admin.RateSyncUnchanged" xml:space="preserve"><value>The rate has not changed.</value></data>
+  <data name="Moderation.OwnerBanned" xml:space="preserve"><value>The owner account was banned.</value></data>
+  <data name="Notification.ListingApproved.Title" xml:space="preserve"><value>Your listing has been approved</value></data>
+  <data name="Notification.ListingApproved.Body" xml:space="preserve"><value>Listing #{0} is now visible to everyone.</value></data>
+  <data name="Notification.ListingRejected.Title" xml:space="preserve"><value>Your listing needs changes</value></data>
+  <data name="Notification.ListingRejected.Body" xml:space="preserve"><value>Listing #{0} was rejected: {1}</value></data>
+  <data name="Notification.AgencyVerified.Title" xml:space="preserve"><value>Your agency has been verified</value></data>
+  <data name="Notification.AgencyVerified.Body" xml:space="preserve"><value>{0} is now a verified agency.</value></data>
+  <data name="Notification.AgencyRejected.Title" xml:space="preserve"><value>Your agency request was rejected</value></data>
+  <data name="Notification.AgencyRejected.Body" xml:space="preserve"><value>Reason: {0}</value></data>
+  <data name="Validation.PhoneInvalid" xml:space="preserve"><value>Enter a valid phone number (e.g. 0933123456).</value></data>
+  <data name="Validation.PasswordPolicy" xml:space="preserve"><value>Password must be at least 8 characters and contain a letter and a digit.</value></data>
+  <data name="Validation.TitleRequired" xml:space="preserve"><value>Enter a title in Arabic or English.</value></data>
+  <data name="Validation.RentPeriodRequired" xml:space="preserve"><value>Rent period is required for rental listings.</value></data>
+  <data name="Validation.RentPeriodNotAllowed" xml:space="preserve"><value>Rent period applies to rental listings only.</value></data>
+  <data name="Validation.LocationOutsideSyria" xml:space="preserve"><value>The location must be inside Syria.</value></data>
+  <data name="Validation.LatLngTogether" xml:space="preserve"><value>Latitude and longitude must be provided together.</value></data>
+  <data name="Validation.NearestNeedsLocation" xml:space="preserve"><value>Sorting by nearest requires your location.</value></data>
+  <data name="Validation.RangeOrder" xml:space="preserve"><value>The minimum must not exceed the maximum.</value></data>
+  <data name="Validation.BoundingBox" xml:space="preserve"><value>The map area is invalid.</value></data>
+  <data name="Validation.EmailOrPhone" xml:space="preserve"><value>Provide either a phone number or an email.</value></data>
+  <data name="Validation.Url" xml:space="preserve"><value>Enter a valid URL.</value></data>
+  <data name="Validation.SellAboveBuy" xml:space="preserve"><value>The sell rate must be greater than or equal to the buy rate.</value></data>
+  <data name="Validation.FutureDate" xml:space="preserve"><value>The date must be in the future.</value></data>
+  <data name="Validation.InvalidStatus" xml:space="preserve"><value>This status is not allowed here.</value></data>
+  <data name="Field.PhoneNumber" xml:space="preserve"><value>Phone number</value></data>
+  <data name="Field.Code" xml:space="preserve"><value>Verification code</value></data>
+  <data name="Field.Password" xml:space="preserve"><value>Password</value></data>
+  <data name="Field.NewPassword" xml:space="preserve"><value>New password</value></data>
+  <data name="Field.CurrentPassword" xml:space="preserve"><value>Current password</value></data>
+  <data name="Field.FullName" xml:space="preserve"><value>Full name</value></data>
+  <data name="Field.Email" xml:space="preserve"><value>Email</value></data>
+  <data name="Field.Identifier" xml:space="preserve"><value>Phone or email</value></data>
+  <data name="Field.VerificationToken" xml:space="preserve"><value>Verification token</value></data>
+  <data name="Field.RefreshToken" xml:space="preserve"><value>Refresh token</value></data>
+  <data name="Field.WhatsAppNumber" xml:space="preserve"><value>WhatsApp number</value></data>
+  <data name="Field.CountryOfResidence" xml:space="preserve"><value>Country of residence</value></data>
+  <data name="Field.TitleAr" xml:space="preserve"><value>Arabic title</value></data>
+  <data name="Field.TitleEn" xml:space="preserve"><value>English title</value></data>
+  <data name="Field.DescriptionAr" xml:space="preserve"><value>Arabic description</value></data>
+  <data name="Field.DescriptionEn" xml:space="preserve"><value>English description</value></data>
+  <data name="Field.PropertyTypeId" xml:space="preserve"><value>Property type</value></data>
+  <data name="Field.OfferType" xml:space="preserve"><value>Offer type</value></data>
+  <data name="Field.RentPeriod" xml:space="preserve"><value>Rent period</value></data>
+  <data name="Field.Price" xml:space="preserve"><value>Price</value></data>
+  <data name="Field.CurrencyId" xml:space="preserve"><value>Currency</value></data>
+  <data name="Field.AdvancePaymentMonths" xml:space="preserve"><value>Advance payment months</value></data>
+  <data name="Field.Area" xml:space="preserve"><value>Area</value></data>
+  <data name="Field.PlotArea" xml:space="preserve"><value>Plot area</value></data>
+  <data name="Field.Bedrooms" xml:space="preserve"><value>Bedrooms</value></data>
+  <data name="Field.Bathrooms" xml:space="preserve"><value>Bathrooms</value></data>
+  <data name="Field.LivingRooms" xml:space="preserve"><value>Living rooms</value></data>
+  <data name="Field.Floor" xml:space="preserve"><value>Floor</value></data>
+  <data name="Field.TotalFloors" xml:space="preserve"><value>Total floors</value></data>
+  <data name="Field.BuildYear" xml:space="preserve"><value>Build year</value></data>
+  <data name="Field.ElectricityHours" xml:space="preserve"><value>Electricity hours</value></data>
+  <data name="Field.GovernorateId" xml:space="preserve"><value>Governorate</value></data>
+  <data name="Field.CityId" xml:space="preserve"><value>City</value></data>
+  <data name="Field.NeighborhoodId" xml:space="preserve"><value>Neighborhood</value></data>
+  <data name="Field.AddressDetails" xml:space="preserve"><value>Address</value></data>
+  <data name="Field.Location" xml:space="preserve"><value>Location</value></data>
+  <data name="Field.VirtualTourUrl" xml:space="preserve"><value>Virtual tour link</value></data>
+  <data name="Field.AmenityIds" xml:space="preserve"><value>Amenities</value></data>
+  <data name="Field.Name" xml:space="preserve"><value>Name</value></data>
+  <data name="Field.NameAr" xml:space="preserve"><value>Arabic name</value></data>
+  <data name="Field.NameEn" xml:space="preserve"><value>English name</value></data>
+  <data name="Field.LicenseNumber" xml:space="preserve"><value>License number</value></data>
+  <data name="Field.ReasonId" xml:space="preserve"><value>Reason</value></data>
+  <data name="Field.Reason" xml:space="preserve"><value>Reason</value></data>
+  <data name="Field.Details" xml:space="preserve"><value>Details</value></data>
+  <data name="Field.Note" xml:space="preserve"><value>Note</value></data>
+  <data name="Field.BuyRate" xml:space="preserve"><value>Buy rate</value></data>
+  <data name="Field.SellRate" xml:space="preserve"><value>Sell rate</value></data>
+  <data name="Field.LockedUntil" xml:space="preserve"><value>Locked until</value></data>
+  <data name="Field.Status" xml:space="preserve"><value>Status</value></data>
+  <data name="Field.Filters" xml:space="preserve"><value>Filters</value></data>
+  <data name="Field.RadiusKm" xml:space="preserve"><value>Radius</value></data>
+  <data name="Field.MediaIds" xml:space="preserve"><value>Images</value></data>
+  <data name="Field.Roles" xml:space="preserve"><value>Roles</value></data>
+  <data name="Field.Until" xml:space="preserve"><value>Until</value></data>
+  <data name="Field.Lat" xml:space="preserve"><value>Latitude</value></data>
+  <data name="Field.Lng" xml:space="preserve"><value>Longitude</value></data>
+  <data name="Field.Q" xml:space="preserve"><value>Search text</value></data>
+  <data name="Field.Days" xml:space="preserve"><value>Days</value></data>
+  <data name="Status.Draft" xml:space="preserve"><value>Draft</value></data>
+  <data name="Status.PendingReview" xml:space="preserve"><value>Pending review</value></data>
+  <data name="Status.Published" xml:space="preserve"><value>Published</value></data>
+  <data name="Status.Rejected" xml:space="preserve"><value>Rejected</value></data>
+  <data name="Status.Sold" xml:space="preserve"><value>Sold</value></data>
+  <data name="Status.Rented" xml:space="preserve"><value>Rented</value></data>
+  <data name="Status.Expired" xml:space="preserve"><value>Expired</value></data>
+  <data name="Contact.Sent" xml:space="preserve"><value>Thank you. Your message has been sent and we will reply soon.</value></data>
+  <data name="Validation.ContactMethodRequired" xml:space="preserve"><value>Please enter an email or a phone number so we can reply.</value></data>
+  <data name="Field.Message" xml:space="preserve"><value>Message</value></data>
+  <data name="Field.Phone" xml:space="preserve"><value>Phone number</value></data>
+  <data name="Field.Topic" xml:space="preserve"><value>Topic</value></data>
+  <data name="Entity.Conversation" xml:space="preserve"><value>Conversation</value></data>
+  <data name="Entity.Message" xml:space="preserve"><value>Message</value></data>
+  <data name="Entity.Attachment" xml:space="preserve"><value>Attachment</value></data>
+  <data name="Chat.OwnListing" xml:space="preserve"><value>You cannot start a conversation about your own listing.</value></data>
+  <data name="Chat.ListingUnavailable" xml:space="preserve"><value>This listing is no longer available for new conversations.</value></data>
+  <data name="Chat.Blocked" xml:space="preserve"><value>You cannot send messages in this conversation.</value></data>
+  <data name="Chat.RecipientUnavailable" xml:space="preserve"><value>This user can no longer receive messages.</value></data>
+  <data name="Chat.StartFailed" xml:space="preserve"><value>The conversation could not be started. Please try again.</value></data>
+  <data name="Chat.SendFailed" xml:space="preserve"><value>The message could not be sent. Please try again.</value></data>
+  <data name="Chat.ClientIdRequired" xml:space="preserve"><value>The message is missing its client identifier.</value></data>
+  <data name="Chat.EmptyMessage" xml:space="preserve"><value>The message is empty.</value></data>
+  <data name="Chat.MessageTooLong" xml:space="preserve"><value>A message can be at most {0} characters.</value></data>
+  <data name="Chat.LinkNotAllowed" xml:space="preserve"><value>Links to other websites are not allowed in messages.</value></data>
+  <data name="Chat.ShortLinkNotAllowed" xml:space="preserve"><value>Shortened links are not allowed in messages.</value></data>
+  <data name="Chat.SharedListingUnavailable" xml:space="preserve"><value>The shared listing is not available.</value></data>
+  <data name="Chat.ImageTooLarge" xml:space="preserve"><value>The image must not exceed {0} MB.</value></data>
+  <data name="Chat.InvalidImage" xml:space="preserve"><value>The file is not a valid image.</value></data>
+  <data name="Chat.AttachmentLinkExpired" xml:space="preserve"><value>This image link has expired. Reopen the conversation.</value></data>
+  <data name="Chat.TooFast" xml:space="preserve"><value>You are sending messages too quickly. Please wait a moment.</value></data>
+  <data name="Chat.HourlyLimit" xml:space="preserve"><value>You have reached the hourly message limit. Please try again later.</value></data>
+  <data name="Chat.Archived" xml:space="preserve"><value>Conversation archived.</value></data>
+  <data name="Chat.Unarchived" xml:space="preserve"><value>Conversation moved back to the inbox.</value></data>
+  <data name="Chat.Deleted" xml:space="preserve"><value>Conversation deleted.</value></data>
+  <data name="Chat.CannotBlockSelf" xml:space="preserve"><value>You cannot block yourself.</value></data>
+  <data name="Chat.UserBlocked" xml:space="preserve"><value>User blocked.</value></data>
+  <data name="Chat.UserUnblocked" xml:space="preserve"><value>User unblocked.</value></data>
+  <data name="Entity.Notification" xml:space="preserve"><value>Notification</value></data>
+  <data name="Notification.NewMessage.Title" xml:space="preserve"><value>New message from {0}</value></data>
+  <data name="Notification.NewMessage.GroupedTitle" xml:space="preserve"><value>{0} new messages from {1}</value></data>
+  <data name="Notification.NewMessage.Body" xml:space="preserve"><value>{0}</value></data>
+  <data name="Chat.Preview.Photo" xml:space="preserve"><value>Photo</value></data>
+  <data name="Chat.Preview.Listing" xml:space="preserve"><value>Shared a listing</value></data>
+  <data name="Notification.AllRead" xml:space="preserve"><value>All notifications marked as read.</value></data>
+  <data name="Notification.Deleted" xml:space="preserve"><value>Notification deleted.</value></data>
+  <data name="Notification.SettingsSaved" xml:space="preserve"><value>Notification settings saved.</value></data>
+  <data name="Email.Brand" xml:space="preserve"><value>Dar</value></data>
+  <data name="Email.Greeting" xml:space="preserve"><value>Hello {0},</value></data>
+  <data name="Email.OpenButton" xml:space="preserve"><value>View details</value></data>
+  <data name="Email.FooterReason" xml:space="preserve"><value>You received this email because you have an account on {0}.</value></data>
+  <data name="Email.ManageNotifications" xml:space="preserve"><value>Manage notification settings</value></data>
+  <data name="Sms.Notification" xml:space="preserve"><value>Dar: {0} - {1}</value></data>
+  <data name="Field.QuietHoursStart" xml:space="preserve"><value>Quiet hours start</value></data>
+  <data name="Field.QuietHoursEnd" xml:space="preserve"><value>Quiet hours end</value></data>
+  <data name="Field.TimeZone" xml:space="preserve"><value>Time zone</value></data>
+  <data name="Field.Preferences" xml:space="preserve"><value>Preferences</value></data>
+  <data name="Jobs.Disabled" xml:space="preserve"><value>Background jobs are disabled on this server.</value></data>
+  <data name="Notification.ListingExpired.Title" xml:space="preserve"><value>Your listing has expired</value></data>
+  <data name="Notification.ListingExpired.Body" xml:space="preserve"><value>Listing #{0} is no longer visible. You can renew it from your dashboard.</value></data>
+  <data name="Notification.ListingExpiringSoon.Title" xml:space="preserve"><value>Your listing expires soon</value></data>
+  <data name="Notification.ListingExpiringSoon.Body" xml:space="preserve"><value>Listing #{0} expires in {1} day(s). Renew it to keep it visible.</value></data>
+  <data name="Notification.SavedSearchMatch.Title" xml:space="preserve"><value>New listing for “{0}”</value></data>
+  <data name="Notification.SavedSearchMatch.GroupedTitle" xml:space="preserve"><value>{0} new listings for “{1}”</value></data>
+  <data name="Notification.SavedSearchMatch.Body" xml:space="preserve"><value>{0} — {1}</value></data>
+  <data name="Notification.SavedSearchDigest.Body" xml:space="preserve"><value>Open to see the new results.</value></data>
+  <data name="Notification.PriceDrop.Title" xml:space="preserve"><value>Price dropped on a saved listing</value></data>
+  <data name="Notification.PriceDrop.Body" xml:space="preserve"><value>{0}: now {1} (−{2}%)</value></data>
+  <data name="Digest.Title" xml:space="preserve"><value>Your weekly summary on Dar</value></data>
+  <data name="Digest.ActiveListings" xml:space="preserve"><value>Active listings: {0}</value></data>
+  <data name="Digest.Views" xml:space="preserve"><value>Total views of your listings: {0}</value></data>
+  <data name="Digest.Favorites" xml:space="preserve"><value>Times your listings were saved: {0}</value></data>
+  <data name="Digest.Expiring" xml:space="preserve"><value>Listings expiring within 7 days: {0}</value></data>
+  <data name="Digest.UnreadMessages" xml:space="preserve"><value>Unread messages: {0}</value></data>
+  <data name="Digest.NewMatches" xml:space="preserve"><value>New listings matching your saved searches this week: {0}</value></data>
+  <data name="SavedSearch.InvalidFilters" xml:space="preserve"><value>The search refers to a location or property type that does not exist.</value></data>
+  <data name="Push.Disabled" xml:space="preserve"><value>Browser notifications are not available on this server.</value></data>
+  <data name="Push.InvalidEndpoint" xml:space="preserve"><value>This browser push address is not accepted.</value></data>
+  <data name="Push.NoDevices" xml:space="preserve"><value>Enable browser notifications on this device first.</value></data>
+  <data name="Push.Subscribed" xml:space="preserve"><value>Browser notifications are on for this device.</value></data>
+  <data name="Push.Unsubscribed" xml:space="preserve"><value>Browser notifications are off for this device.</value></data>
+  <data name="Push.TestSent" xml:space="preserve"><value>Test notification sent to {0} device(s).</value></data>
+  <data name="Push.Test.Title" xml:space="preserve"><value>Notifications are working</value></data>
+  <data name="Push.Test.Body" xml:space="preserve"><value>This is how Dar notifications will look on this device.</value></data>
+</root>

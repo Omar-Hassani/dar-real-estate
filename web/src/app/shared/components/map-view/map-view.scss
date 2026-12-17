@@ -1,0 +1,36 @@
+:host { display: block; height: 100%; min-height: 16rem; }
+
+.wrap {
+  position: relative;
+  height: 100%;
+  min-height: inherit;
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.map { position: absolute; inset: 0; z-index: 0; }
+
+.placeholder {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 0;
+  color: var(--muted);
+  font-size: 0.875rem;
+  z-index: 1;
+}
+
+.note {
+  position: absolute;
+  inset-block-end: 0.75rem;
+  inset-inline: 0.75rem;
+  z-index: 500;
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--radius-ctl);
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  font-size: 0.8125rem;
+  color: var(--fg);
+  box-shadow: var(--shadow-card);
+}

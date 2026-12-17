@@ -1,0 +1,501 @@
+{
+  "app": {
+    "name": "دار",
+    "tagline": "بيتك القادم، بثقة",
+    "description": "منصة عقارية سورية للبيع والشراء والإيجار: شقق ومنازل عربية وفلل وأراضٍ ومحلات في كل المحافظات، بأسعار بالدولار والليرة السورية."
+  },
+  "nav": {
+    "home": "الرئيسية",
+    "buy": "شراء",
+    "rent": "إيجار",
+    "search": "بحث",
+    "agencies": "المكاتب العقارية",
+    "favorites": "المفضلة",
+    "addListing": "أضف إعلانك",
+    "add": "أضف",
+    "account": "حسابي",
+    "login": "تسجيل الدخول",
+    "register": "إنشاء حساب",
+    "logout": "تسجيل الخروج",
+    "dashboard": "لوحتي",
+    "myListings": "إعلاناتي",
+    "savedSearches": "عمليات البحث المحفوظة",
+    "profile": "الملف الشخصي",
+    "admin": "لوحة الإدارة",
+    "menu": "القائمة",
+    "closeMenu": "إغلاق القائمة",
+    "skipToContent": "انتقل إلى المحتوى",
+    "myAgency": "مكتبي العقاري",
+    "messages": "الرسائل",
+    "messagesUnread": "الرسائل ({{count}} غير مقروءة)",
+    "notifications": "الإشعارات"
+  },
+  "footer": {
+    "about": "من نحن",
+    "contact": "اتصل بنا",
+    "terms": "الشروط والأحكام",
+    "privacy": "سياسة الخصوصية",
+    "rights": "جميع الحقوق محفوظة © {{year}} {{name}}",
+    "explore": "تصفّح",
+    "company": "المنصة",
+    "rate": "سعر الدولار في السوق الموازية: {{rate}} ل.س",
+    "rateUpdated": "آخر تحديث {{time}}"
+  },
+  "common": {
+    "loading": "جارٍ التحميل…",
+    "save": "حفظ",
+    "saved": "تم الحفظ",
+    "cancel": "إلغاء",
+    "confirm": "تأكيد",
+    "delete": "حذف",
+    "edit": "تعديل",
+    "close": "إغلاق",
+    "back": "رجوع",
+    "next": "التالي",
+    "previous": "السابق",
+    "submit": "إرسال",
+    "search": "بحث",
+    "reset": "إعادة تعيين",
+    "apply": "تطبيق",
+    "clear": "مسح",
+    "retry": "إعادة المحاولة",
+    "share": "مشاركة",
+    "copy": "نسخ",
+    "copied": "تم النسخ",
+    "more": "المزيد",
+    "less": "أقل",
+    "showAll": "عرض الكل",
+    "yes": "نعم",
+    "no": "لا",
+    "or": "أو",
+    "optional": "اختياري",
+    "required": "مطلوب",
+    "any": "الكل",
+    "from": "من",
+    "to": "إلى",
+    "min": "الحد الأدنى",
+    "max": "الحد الأقصى",
+    "sqm": "م²",
+    "perMonth": "شهرياً",
+    "results": "{{count}} نتيجة",
+    "page": "صفحة {{page}} من {{total}}",
+    "notAvailable": "غير محدد",
+    "new": "جديد",
+    "featured": "مميز",
+    "negotiable": "قابل للتفاوض",
+    "verified": "موثّق",
+    "today": "اليوم",
+    "yesterday": "أمس",
+    "daysAgo": "منذ {{count}} أيام",
+    "hoursAgo": "منذ {{count}} ساعة",
+    "minutesAgo": "منذ {{count}} دقيقة",
+    "justNow": "الآن",
+    "loggedOut": "تم تسجيل الخروج"
+  },
+  "language": {
+    "label": "اللغة",
+    "ar": "العربية",
+    "en": "English",
+    "switchTo": "English"
+  },
+  "theme": {
+    "label": "المظهر",
+    "light": "فاتح",
+    "dark": "داكن",
+    "system": "حسب الجهاز",
+    "toggle": "تبديل المظهر"
+  },
+  "currency": {
+    "label": "العملة",
+    "USD": "دولار",
+    "SYP": "ليرة",
+    "symbolUSD": "$",
+    "symbolSYP": "ل.س",
+    "approx": "≈ {{value}}",
+    "rateHint": "حسب سعر السوق الموازية: 1$ = {{rate}} ل.س"
+  },
+  "errors": {
+    "network": "تعذّر الاتصال بالخادم. تحقق من اتصالك بالإنترنت.",
+    "unknown": "حدث خطأ غير متوقع، حاول مرة أخرى.",
+    "sessionExpired": "انتهت جلستك، يرجى تسجيل الدخول مجدداً.",
+    "forbidden": "ليس لديك صلاحية للوصول إلى هذه الصفحة.",
+    "notFound": "الصفحة غير موجودة",
+    "offline": "أنت غير متصل بالإنترنت. تعرض الصفحة آخر بيانات محفوظة.",
+    "backOnline": "عاد الاتصال بالإنترنت."
+  },
+  "validation": {
+    "required": "هذا الحقل مطلوب",
+    "phone": "أدخل رقم هاتف صحيحاً، مثل 0933123456",
+    "email": "أدخل بريداً إلكترونياً صحيحاً",
+    "minlength": "يجب أن يكون {{requiredLength}} أحرف على الأقل",
+    "maxlength": "يجب ألا يتجاوز {{requiredLength}} حرفاً",
+    "min": "القيمة الدنيا {{min}}",
+    "max": "القيمة العليا {{max}}",
+    "password": "8 أحرف على الأقل، وتحتوي على حرف ورقم",
+    "passwordMismatch": "كلمتا المرور غير متطابقتين",
+    "otp": "أدخل الرمز المكوّن من 6 أرقام",
+    "pattern": "الصيغة غير صحيحة",
+    "url": "أدخل رابطاً صحيحاً يبدأ بـ https://",
+    "placeRequired": "اختر المحافظة والمدينة",
+    "titleRequired": "اكتب عنواناً للإعلان بالعربية أو بالإنجليزية",
+    "floorOrder": "رقم الطابق أكبر من عدد طوابق البناء"
+  },
+  "enums": {
+    "OfferType": {
+      "Sale": "للبيع",
+      "Rent": "للإيجار"
+    },
+    "OfferTypeShort": {
+      "Sale": "بيع",
+      "Rent": "إيجار"
+    },
+    "RentPeriod": {
+      "Daily": "يومي",
+      "Monthly": "شهري",
+      "Yearly": "سنوي"
+    },
+    "RentPeriodPer": {
+      "Daily": "/ يوم",
+      "Monthly": "/ شهر",
+      "Yearly": "/ سنة"
+    },
+    "ListingStatus": {
+      "Draft": "مسودة",
+      "PendingReview": "قيد المراجعة",
+      "Published": "منشور",
+      "Rejected": "مرفوض",
+      "Sold": "مباع",
+      "Rented": "مؤجر",
+      "Expired": "منتهي"
+    },
+    "FinishingType": {
+      "Shell": "عظم",
+      "Regular": "عادي",
+      "Good": "جيد",
+      "Deluxe": "ديلوكس",
+      "SuperDeluxe": "سوبر ديلوكس"
+    },
+    "FurnishingStatus": {
+      "Unfurnished": "غير مفروش",
+      "SemiFurnished": "نصف مفروش",
+      "Furnished": "مفروش"
+    },
+    "Direction": {
+      "North": "شمالي",
+      "South": "جنوبي",
+      "East": "شرقي",
+      "West": "غربي"
+    },
+    "PowerBackup": {
+      "Solar": "طاقة شمسية",
+      "Amperes": "أمبيرات",
+      "Generator": "مولدة خاصة",
+      "Ups": "بطاريات / UPS"
+    },
+    "WaterSource": {
+      "Mains": "نظامية",
+      "Tank": "خزان",
+      "Well": "بئر"
+    },
+    "PriceIndicator": {
+      "GreatDeal": "صفقة ممتازة",
+      "BelowMarket": "أقل من السوق",
+      "Fair": "سعر عادل",
+      "AboveMarket": "أعلى من السوق",
+      "Overpriced": "مبالغ فيه"
+    },
+    "AccountType": {
+      "Individual": "فرد",
+      "Agency": "مكتب عقاري",
+      "Admin": "إدارة"
+    },
+    "VerificationStatus": {
+      "Unverified": "غير موثّق",
+      "Pending": "قيد التوثيق",
+      "Verified": "موثّق",
+      "Rejected": "مرفوض"
+    },
+    "ListingSort": {
+      "Newest": "الأحدث",
+      "PriceAsc": "الأقل سعراً",
+      "PriceDesc": "الأعلى سعراً",
+      "Nearest": "الأقرب",
+      "AreaDesc": "الأكبر مساحة"
+    },
+    "NotificationFrequency": {
+      "Instant": "فوري",
+      "Daily": "يومي",
+      "Weekly": "أسبوعي"
+    },
+    "Language": {
+      "Arabic": "العربية",
+      "English": "English"
+    },
+    "AmenityCategory": {
+      "Interior": "داخلية",
+      "Building": "البناء",
+      "Exterior": "خارجية",
+      "Security": "الأمان",
+      "Services": "خدمات قريبة"
+    },
+    "NotificationType": {
+      "System": "إشعار من دار",
+      "NewMessage": "رسالة جديدة",
+      "ListingApproved": "قبول الإعلان",
+      "ListingRejected": "رفض الإعلان",
+      "ListingExpiringSoon": "قرب انتهاء الإعلان",
+      "ListingExpired": "انتهاء الإعلان",
+      "SavedSearchMatch": "إعلانات تطابق بحثك",
+      "PriceDrop": "انخفاض السعر",
+      "ViewingRequestUpdate": "طلب المعاينة",
+      "PaymentUpdate": "الدفع",
+      "NewReview": "تقييم جديد",
+      "VerificationUpdate": "نتيجة التوثيق",
+      "ReportUpdate": "تحديث البلاغ",
+      "WeeklyDigest": "الملخص الأسبوعي"
+    },
+    "NotificationChannel": {
+      "InApp": "داخل الموقع",
+      "Push": "إشعارات المتصفح",
+      "Email": "البريد الإلكتروني",
+      "Sms": "رسالة نصية"
+    }
+  },
+  "components": {
+    "propertyCard": {
+      "photos": "{{count}} صورة",
+      "addFavorite": "إضافة إلى المفضلة",
+      "removeFavorite": "إزالة من المفضلة",
+      "bedrooms": "{{count}} غرف",
+      "bathrooms": "{{count}} حمام",
+      "details": "التفاصيل",
+      "distance": "على بعد {{km}} كم"
+    },
+    "price": {
+      "onRequest": "السعر عند الطلب"
+    },
+    "location": {
+      "governorate": "المحافظة",
+      "city": "المدينة / المنطقة",
+      "neighborhood": "الحي",
+      "selectGovernorate": "اختر المحافظة",
+      "selectCity": "اختر المدينة",
+      "selectNeighborhood": "اختر الحي",
+      "allNeighborhoods": "كل الأحياء",
+      "searchPlaceholder": "ابحث عن محافظة أو مدينة أو حي"
+    },
+    "map": {
+      "loading": "جارٍ تحميل الخريطة…",
+      "approximate": "الموقع تقريبي حفاظاً على خصوصية المعلن",
+      "pickHint": "اسحب الدبوس أو انقر على الخريطة لتحديد موقع العقار",
+      "useMyLocation": "استخدم موقعي",
+      "searchThisArea": "ابحث في هذه المنطقة",
+      "truncated": "تظهر أول {{count}} نتيجة، قرّب الخريطة لرؤية المزيد"
+    },
+    "gallery": {
+      "openFullscreen": "عرض الصور بملء الشاشة",
+      "counter": "{{index}} / {{total}}",
+      "noPhotos": "لا توجد صور",
+      "close": "إغلاق المعرض",
+      "thumb": "الصورة {{index}} من {{total}}"
+    },
+    "uploader": {
+      "dropHere": "اسحب الصور إلى هنا أو انقر للاختيار",
+      "hint": "حتى {{max}} صورة، JPG أو PNG أو WebP. تُضغط تلقائياً قبل الرفع.",
+      "compressing": "جارٍ ضغط الصور…",
+      "uploading": "جارٍ الرفع {{percent}}٪",
+      "primary": "الصورة الرئيسية",
+      "setPrimary": "اجعلها الرئيسية",
+      "remove": "حذف الصورة",
+      "dragToReorder": "اسحب لإعادة الترتيب",
+      "tooMany": "يمكنك رفع {{max}} صورة كحد أقصى",
+      "invalidType": "الملف {{name}} ليس صورة مدعومة"
+    },
+    "filters": {
+      "title": "الفلاتر",
+      "show": "الفلاتر",
+      "offerType": "نوع العرض",
+      "propertyType": "نوع العقار",
+      "location": "الموقع",
+      "price": "السعر",
+      "area": "المساحة (م²)",
+      "rooms": "الغرف",
+      "bedrooms": "غرف النوم",
+      "bathrooms": "الحمامات",
+      "anyRooms": "الكل",
+      "plus": "{{count}}+",
+      "rentPeriod": "فترة الإيجار",
+      "finishing": "الإكساء (حد أدنى)",
+      "furnishing": "الفرش",
+      "ownership": "نوع الملكية",
+      "electricity": "الكهرباء",
+      "minElectricityHours": "{{hours}} ساعات وصل يومياً على الأقل",
+      "powerBackup": "مصادر الطاقة البديلة",
+      "water": "مصدر المياه",
+      "amenities": "الميزات",
+      "more": "المزيد من الفلاتر",
+      "onlyWithPhotos": "مع صور فقط",
+      "onlyVerified": "معلنون موثّقون فقط",
+      "negotiable": "قابل للتفاوض",
+      "publishedWithin": "تاريخ النشر",
+      "anyTime": "أي وقت",
+      "lastDays": "آخر {{days}} أيام",
+      "keyword": "كلمة مفتاحية",
+      "keywordPlaceholder": "مثلاً: إطلالة، قرب الجامعة",
+      "showResults": "عرض {{count}} نتيجة",
+      "clearAll": "مسح الكل",
+      "activeCount": "{{count}} فلاتر"
+    },
+    "emptyState": {
+      "defaultTitle": "لا يوجد شيء هنا بعد",
+      "defaultText": "عندما تتوفر بيانات ستظهر هنا."
+    },
+    "confirm": {
+      "title": "تأكيد",
+      "deleteTitle": "تأكيد الحذف",
+      "deleteText": "هل أنت متأكد؟ لا يمكن التراجع عن هذا الإجراء."
+    },
+    "verified": {
+      "user": "معلن موثّق",
+      "agency": "مكتب موثّق"
+    },
+    "rating": {
+      "label": "التقييم {{value}} من 5 ({{count}} تقييم)",
+      "count": "{{count}} تقييم",
+      "none": "لا توجد تقييمات بعد"
+    },
+    "agencyCard": {
+      "listings": "{{count}} إعلان نشط"
+    },
+    "share": {
+      "whatsapp": "واتساب",
+      "telegram": "تيليغرام",
+      "facebook": "فيسبوك",
+      "x": "X (تويتر)",
+      "copyLink": "نسخ الرابط",
+      "copyFailed": "تعذّر نسخ الرابط"
+    },
+    "report": {
+      "title": {
+        "listing": "الإبلاغ عن الإعلان",
+        "user": "الإبلاغ عن المعلن",
+        "conversation": "الإبلاغ عن المحادثة"
+      },
+      "hint": "بلاغك سرّي ويراجعه فريق الإشراف خلال 24 ساعة. لا يعرف المعلن من أبلغ عنه.",
+      "reason": "سبب البلاغ",
+      "details": "تفاصيل إضافية",
+      "detailsPlaceholder": "مثال: الصور مأخوذة من إعلان آخر، أو العقار مؤجّر منذ مدة…",
+      "submit": "إرسال البلاغ",
+      "sent": "شكراً لك، وصلنا بلاغك وسنراجعه قريباً."
+    },
+    "stepper": {
+      "increase": "زيادة",
+      "decrease": "إنقاص"
+    }
+  },
+  "seo": {
+    "defaultTitle": "دار | عقارات للبيع والإيجار في سوريا",
+    "titleTemplate": "{{title}} | دار"
+  },
+  "pwa": {
+    "updateTitle": "نسخة جديدة من دار",
+    "updateText": "أعد التحميل لتحصل على آخر التحسينات.",
+    "reload": "تحديث",
+    "installTitle": "ثبّت دار على هاتفك",
+    "installText": "وصول أسرع، وتعمل المفضلة حتى بدون إنترنت.",
+    "install": "تثبيت",
+    "notNow": "ليس الآن",
+    "iosText": "اضغط زر المشاركة ثم «إضافة إلى الشاشة الرئيسية»."
+  },
+  "notifications": {
+    "title": "الإشعارات",
+    "bell": "الإشعارات",
+    "bellUnread": "الإشعارات ({{count}} غير مقروءة)",
+    "markAll": "تعليم الكل كمقروء",
+    "empty": "لا توجد إشعارات بعد.",
+    "unread": "غير مقروء",
+    "seeAll": "عرض كل الإشعارات",
+    "settings": "الإعدادات",
+    "chat": {
+      "newFrom": "رسالة جديدة من {{name}}",
+      "photo": "صورة",
+      "listing": "شارك إعلاناً"
+    },
+    "page": {
+      "subtitle": "كل ما يخص إعلاناتك ورسائلك وبحوثك المحفوظة.",
+      "filters": {
+        "label": "تصفية الإشعارات",
+        "all": "الكل",
+        "unread": "غير المقروءة"
+      },
+      "allTypes": "كل الأنواع",
+      "type": "نوع الإشعار",
+      "emptyTitle": "لا توجد إشعارات",
+      "emptyText": "ستظهر هنا تحديثات إعلاناتك والرسائل والإعلانات التي تطابق بحوثك.",
+      "emptyUnread": "قرأت كل إشعاراتك.",
+      "delete": "حذف الإشعار",
+      "deleted": "حُذف الإشعار",
+      "allRead": "عُلّمت كل الإشعارات كمقروءة"
+    },
+    "prefs": {
+      "title": "إعدادات الإشعارات",
+      "subtitle": "اختر ما يصلك وكيف يصلك. الإشعارات داخل الموقع تبقى مفعّلة دائماً.",
+      "back": "العودة إلى الإشعارات",
+      "matrix": "أنواع الإشعارات والقنوات",
+      "matrixHint": "القيم الافتراضية مختارة لتجنب الإزعاج، والرسائل النصية للنتائج المهمة فقط.",
+      "type": "النوع",
+      "locked": "دائماً مفعّل",
+      "cell": "{{type}}: {{channel}}",
+      "noEmail": "لا يوجد بريد إلكتروني في حسابك، فلن تصلك رسائل البريد. أضفه من الملف الشخصي.",
+      "noPhone": "رقم هاتفك غير موثّق، فلن تصلك الرسائل النصية.",
+      "pushDevices": "متصفحات مسجّلة لإشعارات المتصفح: {{count}}",
+      "noPush": "لم تفعّل إشعارات المتصفح على أي جهاز بعد.",
+      "quiet": "ساعات الهدوء",
+      "quietHint": "لا تصلك إشعارات المتصفح والبريد والرسائل النصية خلالها، وتُرسل بعد انتهائها. إشعارات المحادثات تُلغى لأن الرسائل تنتظرك في صندوقك.",
+      "quietEnabled": "تفعيل ساعات الهدوء",
+      "from": "من",
+      "to": "إلى",
+      "timeZone": "المنطقة الزمنية",
+      "timeZones": {
+        "Asia/Damascus": "دمشق",
+        "Asia/Beirut": "بيروت",
+        "Asia/Amman": "عمّان",
+        "Europe/Istanbul": "إسطنبول",
+        "Asia/Riyadh": "الرياض",
+        "Asia/Dubai": "دبي",
+        "Europe/Berlin": "برلين",
+        "Europe/Stockholm": "ستوكهولم",
+        "Europe/London": "لندن",
+        "America/Toronto": "تورنتو"
+      },
+      "sound": "صوت عند وصول رسالة جديدة",
+      "soundHint": "أثناء فتح الموقع.",
+      "digest": "الملخص الأسبوعي بالبريد",
+      "digestHint": "كل جمعة: أداء إعلاناتك، والرسائل غير المقروءة، والإعلانات الجديدة التي تطابق بحوثك.",
+      "save": "حفظ الإعدادات",
+      "saved": "حُفظت الإعدادات",
+      "invalidTime": "أدخل وقتي البداية والنهاية.",
+      "general": "عام"
+    },
+    "push": {
+      "title": "إشعارات المتصفح على هذا الجهاز",
+      "hint": "تصلك تنبيهات الرسائل والإعلانات حتى عندما يكون الموقع مغلقاً. يُفعَّل لكل جهاز ومتصفح على حدة.",
+      "enable": "تفعيل إشعارات المتصفح",
+      "disable": "إيقاف على هذا الجهاز",
+      "test": "إرسال إشعار تجريبي",
+      "enabled": "تم تفعيل إشعارات المتصفح على هذا الجهاز",
+      "disabled": "تم إيقاف إشعارات المتصفح على هذا الجهاز",
+      "testSent": "أُرسل إشعار تجريبي إلى {{count}} جهاز",
+      "failed": "تعذّر تفعيل إشعارات المتصفح. حاول مرة أخرى.",
+      "state": {
+        "loading": "جارٍ التحقق…",
+        "on": "مفعّلة على هذا الجهاز.",
+        "off": "غير مفعّلة على هذا الجهاز.",
+        "denied": "حظرت الإشعارات لهذا الموقع. فعّلها من إعدادات المتصفح (رمز القفل بجانب العنوان) ثم أعد تحميل الصفحة.",
+        "unsupported": "هذا المتصفح لا يدعم إشعارات المتصفح.",
+        "server-off": "إشعارات المتصفح غير متاحة حالياً.",
+        "ios-install": "على آيفون وآيباد: أضف الموقع إلى الشاشة الرئيسية (زر المشاركة ثم «إضافة إلى الشاشة الرئيسية») وافتحه من هناك لتفعيل الإشعارات."
+      }
+    }
+  }
+}

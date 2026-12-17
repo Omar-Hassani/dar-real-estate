@@ -1,0 +1,28 @@
+@let l = listing();
+<div class="bar" role="region" [attr.aria-label]="'listing.contact.barLabel' | transloco">
+  <div class="price">
+    @if (price(); as p) {
+      <bdi class="num main">{{ p.primary }}</bdi>
+      @if (l.rentPeriod) { <small>{{ 'enums.RentPeriodPer.' + l.rentPeriod | transloco }}</small> }
+    }
+  </div>
+  <div class="actions">
+    @if (contact.contact()?.phoneNumber; as phone) {
+      <a [href]="'tel:' + phone" class="btn call" [attr.aria-label]="'listing.contact.call' | transloco">
+        <re-icon name="phone" [size]="18" /> <span>{{ 'listing.contact.call' | transloco }}</span>
+      </a>
+    } @else {
+      <button type="button" class="btn call" (click)="contact.call()" [disabled]="contact.loading() !== null">
+        <re-icon name="phone" [size]="18" /> <span>{{ 'listing.contact.call' | transloco }}</span>
+      </button>
+    }
+    <button type="button" class="btn whatsapp" (click)="contact.whatsApp(l)" [disabled]="contact.loading() !== null"
+            [attr.aria-label]="'listing.contact.whatsApp' | transloco">
+      <re-icon name="whatsapp" [size]="18" /> <span>{{ 'listing.contact.whatsAppShort' | transloco }}</span>
+    </button>
+    <button type="button" class="btn chat" (click)="contact.openChat(l)" [disabled]="contact.starting()"
+            [attr.aria-label]="'listing.contact.message' | transloco" [attr.title]="'listing.contact.message' | transloco">
+      <re-icon name="chat" [size]="19" />
+    </button>
+  </div>
+</div>

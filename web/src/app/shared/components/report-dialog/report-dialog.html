@@ -1,0 +1,31 @@
+<p-dialog [visible]="open()" (visibleChange)="open.set($event)" [modal]="true" [dismissableMask]="true" [draggable]="false"
+          [header]="'components.report.title.' + target().kind | transloco" [style]="{ width: 'min(32rem, calc(100vw - 2rem))' }">
+  <form [formGroup]="form" (ngSubmit)="submit()" class="form" novalidate>
+    <p class="hint">{{ 'components.report.hint' | transloco }}</p>
+
+    <fieldset class="reasons">
+      <legend>{{ 'components.report.reason' | transloco }}</legend>
+      @for (r of reasons(); track r.id) {
+        <label class="reason" [class.checked]="form.controls.reasonId.value === r.id">
+          <p-radiobutton formControlName="reasonId" [value]="r.id" [inputId]="'reason-' + r.id" />
+          <span>{{ r.name }}</span>
+        </label>
+      } @empty {
+        <span class="skeleton reasons-sk"></span>
+      }
+      <re-field-error [control]="form.controls.reasonId" />
+    </fieldset>
+
+    <label class="field">
+      <span>{{ 'components.report.details' | transloco }} <small>({{ 'common.optional' | transloco }})</small></span>
+      <textarea pTextarea formControlName="details" rows="3" [maxlength]="maxDetails"
+                [placeholder]="'components.report.detailsPlaceholder' | transloco"></textarea>
+      <small class="counter num">{{ form.controls.details.value.length }} / {{ maxDetails }}</small>
+    </label>
+
+    <div class="actions">
+      <p-button type="button" [label]="'common.cancel' | transloco" severity="secondary" [text]="true" (onClick)="open.set(false)" />
+      <p-button type="submit" [label]="'components.report.submit' | transloco" severity="danger" [loading]="sending()" />
+    </div>
+  </form>
+</p-dialog>

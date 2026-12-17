@@ -1,0 +1,194 @@
+.header {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 50;
+  background: color-mix(in srgb, var(--bg) 90%, transparent);
+  backdrop-filter: saturate(140%) blur(10px);
+  border-block-end: 1px solid var(--line);
+  padding-block-start: env(safe-area-inset-top, 0px);
+}
+
+.bar {
+  height: var(--header-h);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.start, .end {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.brand { display: inline-flex; text-decoration: none; }
+
+.nav {
+  align-items: center;
+  gap: 0.25rem;
+  margin-inline-start: 1.5rem;
+
+  a {
+    padding: 0.5rem 0.75rem;
+    border-radius: var(--radius-ctl);
+    color: var(--muted);
+    font-weight: 500;
+    text-decoration: none;
+
+    &:hover { color: var(--fg); background: var(--surface-2); }
+    &.active { color: var(--primary); }
+  }
+}
+
+.icon-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: var(--radius-ctl);
+  border: 0;
+  background: transparent;
+  color: var(--fg);
+  cursor: pointer;
+
+  &:hover { background: var(--surface-2); }
+}
+
+.badge {
+  position: absolute;
+  inset-block-start: 2px;
+  inset-inline-end: 2px;
+  min-width: 1.125rem;
+  height: 1.125rem;
+  padding-inline: 0.25rem;
+  border-radius: 999px;
+  background: var(--fav);
+  color: var(--on-fav);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+}
+
+.user-btn {
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.25rem 0.5rem 0.25rem 0.25rem;
+  padding-inline: 0.25rem 0.5rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--fg);
+  cursor: pointer;
+  max-width: 13rem;
+}
+
+.avatar {
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  background: var(--primary-soft);
+  color: var(--primary);
+  flex: none;
+
+  img { width: 100%; height: 100%; object-fit: cover; }
+}
+
+.user-name {
+  font-size: 0.875rem;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.login {
+  align-items: center;
+  padding: 0.5rem 0.875rem;
+  border-radius: var(--radius-ctl);
+  color: var(--primary);
+  font-weight: 600;
+  text-decoration: none;
+
+  &:hover { background: var(--primary-soft); }
+}
+
+.cta {
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius-ctl);
+  background: var(--primary);
+  color: var(--on-primary);
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+
+  &:hover { background: var(--primary-hover); }
+}
+
+.drawer-nav {
+  display: grid;
+  gap: 0.125rem;
+
+  a, button {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 0.5rem;
+    border-radius: var(--radius-ctl);
+    color: var(--fg);
+    text-decoration: none;
+    font: inherit;
+    background: transparent;
+    border: 0;
+    text-align: start;
+    cursor: pointer;
+
+    &:hover { background: var(--surface-2); }
+  }
+
+  hr { border: 0; border-block-start: 1px solid var(--line); margin-block: 0.5rem; }
+}
+
+.drawer-prefs {
+  margin-block-start: 1.5rem;
+  display: grid;
+  gap: 0.5rem;
+
+  .label { font-size: 0.8125rem; color: var(--muted); }
+}
+
+:host ::ng-deep .menu-item {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0.5rem 0.75rem;
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Unlayered component CSS beats Tailwind utilities: responsive visibility lives here. */
+.fav-link { display: none; }
+@media (min-width: 48rem) {
+  .menu-btn { display: none; }
+  .fav-link { display: inline-grid; }
+}
+
+.drawer-badge {
+  margin-inline-start: auto;
+  min-width: 1.375rem;
+  padding-inline: 0.375rem;
+  border-radius: 999px;
+  background: var(--fav);
+  color: var(--on-fav);
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.375rem;
+  text-align: center;
+}

@@ -1,0 +1,197 @@
+@let f = filters();
+<div class="panel">
+  <div class="panel-head">
+    <h2>{{ 'components.filters.title' | transloco }}</h2>
+    @if (activeCount() > 0) {
+      <button type="button" class="link" (click)="clearAll()">{{ 'components.filters.clearAll' | transloco }}</button>
+    }
+  </div>
+
+  <!-- Offer type -->
+  <fieldset class="group">
+    <legend>{{ 'components.filters.offerType' | transloco }}</legend>
+    <div class="seg">
+      <button type="button" [class.on]="!f.offerType" (click)="set('offerType', null)">{{ 'common.any' | transloco }}</button>
+      @for (o of offerTypes; track o) {
+        <button type="button" [class.on]="f.offerType === o" (click)="set('offerType', o)">{{ 'enums.OfferTypeShort.' + o | transloco }}</button>
+      }
+    </div>
+    @if (f.offerType === 'Rent') {
+      <div class="chips mt">
+        @for (p of rentPeriods; track p) {
+          <button type="button" class="chip" [class.on]="f.rentPeriod === p" (click)="set('rentPeriod', f.rentPeriod === p ? null : p)">
+            {{ 'enums.RentPeriod.' + p | transloco }}
+          </button>
+        }
+      </div>
+    }
+  </fieldset>
+
+  <!-- Property type -->
+  <fieldset class="group">
+    <legend>{{ 'components.filters.propertyType' | transloco }}</legend>
+    <div class="chips">
+      @for (t of reference.propertyTypes(); track t.id) {
+        <button type="button" class="chip" [class.on]="has('propertyTypeIds', t.id)" (click)="toggleIn('propertyTypeIds', t.id)">
+          <re-icon [name]="t.slug" [size]="15" /> {{ t.name }}
+        </button>
+      }
+    </div>
+  </fieldset>
+
+  <!-- Location -->
+  <fieldset class="group">
+    <legend>{{ 'components.filters.location' | transloco }}</legend>
+    <re-location-selector [ngModel]="location()" (ngModelChange)="setLocation($event)" />
+  </fieldset>
+
+  <!-- Price -->
+  <fieldset class="group">
+    <legend>{{ 'components.filters.price' | transloco }}</legend>
+    <div class="seg small">
+      <button type="button" [class.on]="(f.currency ?? 'USD') === 'USD'" (click)="set('currency', 'USD')">{{ 'currency.USD' | transloco }}</button>
+      <button type="button" [class.on]="f.currency === 'SYP'" (click)="set('currency', 'SYP')">{{ 'currency.SYP' | transloco }}</button>
+    </div>
+    <div class="range mt">
+      <p-inputnumber [ngModel]="f.minPrice" (ngModelChange)="set('minPrice', $event)" [placeholder]="'common.min' | transloco"
+                     [useGrouping]="true" locale="en-US" [min]="0" inputStyleClass="w-full" styleClass="w-full" [ariaLabel]="'common.min' | transloco" />
+      <span class="dash">–</span>
+      <p-inputnumber [ngModel]="f.maxPrice" (ngModelChange)="set('maxPrice', $event)" [placeholder]="'common.max' | transloco"
+                     [useGrouping]="true" locale="en-US" [min]="0" inputStyleClass="w-full" styleClass="w-full" [ariaLabel]="'common.max' | transloco" />
+    </div>
+  </fieldset>
+
+  <!-- Area -->
+  <fieldset class="group">
+    <legend>{{ 'components.filters.area' | transloco }}</legend>
+    <div class="range">
+      <p-inputnumber [ngModel]="f.minArea" (ngModelChange)="set('minArea', $event)" [placeholder]="'common.min' | transloco"
+                     locale="en-US" [min]="0" inputStyleClass="w-full" styleClass="w-full" [ariaLabel]="'common.min' | transloco" />
+      <span class="dash">–</span>
+      <p-inputnumber [ngModel]="f.maxArea" (ngModelChange)="set('maxArea', $event)" [placeholder]="'common.max' | transloco"
+                     locale="en-US" [min]="0" inputStyleClass="w-full" styleClass="w-full" [ariaLabel]="'common.max' | transloco" />
+    </div>
+  </fieldset>
+
+  <!-- Rooms -->
+  <fieldset class="group">
+    <legend>{{ 'components.filters.bedrooms' | transloco }}</legend>
+    <div class="seg">
+      <button type="button" [class.on]="!f.minBedrooms" (click)="set('minBedrooms', null)">{{ 'components.filters.anyRooms' | transloco }}</button>
+      @for (n of roomOptions; track n) {
+        <button type="button" class="num" [class.on]="f.minBedrooms === n" (click)="set('minBedrooms', n)">{{ 'components.filters.plus' | transloco: { count: n } }}</button>
+      }
+    </div>
+  </fieldset>
+
+  <fieldset class="group">
+    <legend>{{ 'components.filters.bathrooms' | transloco }}</legend>
+    <div class="seg">
+      <button type="button" [class.on]="!f.minBathrooms" (click)="set('minBathrooms', null)">{{ 'components.filters.anyRooms' | transloco }}</button>
+      @for (n of roomOptions.slice(0, 4); track n) {
+        <button type="button" class="num" [class.on]="f.minBathrooms === n" (click)="set('minBathrooms', n)">{{ 'components.filters.plus' | transloco: { count: n } }}</button>
+      }
+    </div>
+  </fieldset>
+
+  <label class="switch-row">
+    <span>{{ 'components.filters.onlyWithPhotos' | transloco }}</span>
+    <p-toggleswitch [ngModel]="!!f.onlyWithPhotos" (ngModelChange)="set('onlyWithPhotos', $event)" />
+  </label>
+
+  <!-- Advanced / Syrian market -->
+  <button type="button" class="more" (click)="showMore.set(!moreOpen())" [attr.aria-expanded]="moreOpen()">
+    <re-icon name="sliders" [size]="17" />
+    <span>{{ 'components.filters.more' | transloco }}</span>
+    <re-icon name="chevron-down" [size]="17" [class.rot]="moreOpen()" />
+  </button>
+
+  @if (moreOpen()) {
+    <fieldset class="group">
+      <legend><re-icon name="zap" [size]="15" /> {{ 'components.filters.electricity' | transloco }}</legend>
+      <p class="hint tnum">{{ 'components.filters.minElectricityHours' | transloco: { hours: f.minElectricityHours ?? 0 } }}</p>
+      <p-slider [ngModel]="f.minElectricityHours ?? 0" (ngModelChange)="set('minElectricityHours', $event || null)" [min]="0" [max]="24" [step]="2"
+                [ariaLabel]="'components.filters.electricity' | transloco" styleClass="mx-2" />
+    </fieldset>
+
+    <fieldset class="group">
+      <legend>{{ 'components.filters.powerBackup' | transloco }}</legend>
+      <div class="chips">
+        @for (p of powerBackups; track p) {
+          <button type="button" class="chip" [class.on]="has('powerBackup', p)" (click)="toggleIn('powerBackup', p)">{{ 'enums.PowerBackup.' + p | transloco }}</button>
+        }
+      </div>
+    </fieldset>
+
+    <fieldset class="group">
+      <legend><re-icon name="droplet" [size]="15" /> {{ 'components.filters.water' | transloco }}</legend>
+      <div class="chips">
+        @for (w of waterSources; track w) {
+          <button type="button" class="chip" [class.on]="has('waterSource', w)" (click)="toggleIn('waterSource', w)">{{ 'enums.WaterSource.' + w | transloco }}</button>
+        }
+      </div>
+    </fieldset>
+
+    <fieldset class="group">
+      <legend><re-icon name="file-check" [size]="15" /> {{ 'components.filters.ownership' | transloco }}</legend>
+      <p-multiselect [options]="reference.ownershipTypes()" optionLabel="name" optionValue="id" display="chip"
+                     [ngModel]="f.ownershipTypeIds ?? []" (ngModelChange)="set('ownershipTypeIds', $event)"
+                     [placeholder]="'common.any' | transloco" [showToggleAll]="false" appendTo="body" styleClass="w-full" />
+    </fieldset>
+
+    <div class="two">
+      <fieldset class="group">
+        <legend>{{ 'components.filters.finishing' | transloco }}</legend>
+        <p-select [options]="finishingTypes" [ngModel]="f.minFinishing" (ngModelChange)="set('minFinishing', $event)"
+                  [placeholder]="'common.any' | transloco" [showClear]="true" appendTo="body" styleClass="w-full">
+          <ng-template #selectedItem let-v>{{ 'enums.FinishingType.' + v | transloco }}</ng-template>
+          <ng-template #item let-v>{{ 'enums.FinishingType.' + v | transloco }}</ng-template>
+        </p-select>
+      </fieldset>
+      <fieldset class="group">
+        <legend>{{ 'components.filters.furnishing' | transloco }}</legend>
+        <p-select [options]="furnishingStatuses" [ngModel]="f.furnishing" (ngModelChange)="set('furnishing', $event)"
+                  [placeholder]="'common.any' | transloco" [showClear]="true" appendTo="body" styleClass="w-full">
+          <ng-template #selectedItem let-v>{{ 'enums.FurnishingStatus.' + v | transloco }}</ng-template>
+          <ng-template #item let-v>{{ 'enums.FurnishingStatus.' + v | transloco }}</ng-template>
+        </p-select>
+      </fieldset>
+    </div>
+
+    @for (group of reference.amenityGroups(); track group.category) {
+      @if ($first) {
+        <span class="group-title">{{ 'components.filters.amenities' | transloco }}</span>
+      }
+      <div class="chips">
+        @for (a of group.items; track a.id) {
+          <button type="button" class="chip" [class.on]="has('amenityIds', a.id)" (click)="toggleIn('amenityIds', a.id)">{{ a.name }}</button>
+        }
+      </div>
+    }
+
+    <fieldset class="group">
+      <legend>{{ 'components.filters.publishedWithin' | transloco }}</legend>
+      <div class="chips">
+        <button type="button" class="chip" [class.on]="!f.publishedWithinDays" (click)="set('publishedWithinDays', null)">{{ 'components.filters.anyTime' | transloco }}</button>
+        @for (d of publishedOptions; track d) {
+          <button type="button" class="chip num" [class.on]="f.publishedWithinDays === d" (click)="set('publishedWithinDays', d)">{{ 'components.filters.lastDays' | transloco: { days: d } }}</button>
+        }
+      </div>
+    </fieldset>
+
+    <label class="switch-row">
+      <span>{{ 'components.filters.onlyVerified' | transloco }}</span>
+      <p-toggleswitch [ngModel]="!!f.onlyVerifiedAdvertisers" (ngModelChange)="set('onlyVerifiedAdvertisers', $event)" />
+    </label>
+    <label class="switch-row">
+      <span>{{ 'components.filters.negotiable' | transloco }}</span>
+      <p-toggleswitch [ngModel]="!!f.isNegotiable" (ngModelChange)="set('isNegotiable', $event || null)" />
+    </label>
+
+    <fieldset class="group">
+      <legend>{{ 'components.filters.keyword' | transloco }}</legend>
+      <input pInputText type="search" class="w-full" [ngModel]="f.q ?? ''" (ngModelChange)="set('q', $event || null)"
+             [placeholder]="'components.filters.keywordPlaceholder' | transloco" [ngModelOptions]="{ updateOn: 'blur' }" />
+    </fieldset>
+  }
+</div>

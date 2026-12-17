@@ -1,0 +1,39 @@
+@switch (state().status) {
+  @case ('loading') {
+    <div class="container-page page" aria-busy="true">
+      <div class="skeleton sk-header"></div>
+    </div>
+  }
+  @case ('notFound') {
+    <re-not-found />
+  }
+  @case ('error') {
+    <div class="container-page page">
+      <re-empty-state icon="cloud-off" title="profiles.loadError.title" text="profiles.loadError.text">
+        <button type="button" class="retry" (click)="retry()"><re-icon name="refresh" [size]="16" /> {{ 'common.retry' | transloco }}</button>
+      </re-empty-state>
+    </div>
+  }
+  @case ('success') {
+    @if (profile(); as p) {
+      <div class="container-page page">
+        <re-profile-header [name]="p.fullName" [image]="p.avatarUrl" kind="user" [verified]="p.isVerified" [subtitle]="subtitle()"
+                           [ratingAverage]="p.ratingAverage" [ratingCount]="p.ratingCount" [stats]="stats()">
+          @if (p.agency; as agency) {
+            <a [routerLink]="['agencies', agency.slug] | localize" class="action">
+              <re-icon name="building" [size]="17" /> {{ 'profiles.advertiser.viewAgency' | transloco }}
+            </a>
+          }
+          <re-share-menu [path]="path()" [title]="p.fullName" />
+          <button type="button" class="action danger" (click)="openReport()">
+            <re-icon name="flag" [size]="16" /> {{ 'profiles.advertiser.report' | transloco }}
+          </button>
+        </re-profile-header>
+
+        <re-profile-listings [endpoint]="listingsEndpoint()" />
+      </div>
+
+      <re-report-dialog [(open)]="reportOpen" [target]="reportTarget()" />
+    }
+  }
+}

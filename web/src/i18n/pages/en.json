@@ -1,0 +1,259 @@
+{
+  "legal": {
+    "toc": "Contents",
+    "updated": "Last updated: {{date}}",
+    "questions": "Questions about this page? Write to us from the “Contact us” page."
+  },
+  "about": {
+    "eyebrow": "About us",
+    "title": "Dar: your next home, with confidence",
+    "lead": "A Syrian platform to buy, sell and rent property, built for the Syrian market: prices in USD and the new pound, electricity, water and title-deed details, and verified agencies.",
+    "storyTitle": "Why Dar?",
+    "story1": "Finding a home in Syria often means dozens of calls, photos that don't match reality, and prices in an unclear currency. We wanted one trusted place where Syrians at home and abroad find real properties at clear prices.",
+    "story2": "Every listing is reviewed before it goes live, prices show in both currencies at the daily exchange rate, advertisers choose whether to show their exact location, and phone numbers are only shown to signed-in users.",
+    "numbersTitle": "Dar in numbers",
+    "numbers": {
+      "listings": "published listings",
+      "agencies": "verified agencies",
+      "governorates": "governorates"
+    },
+    "valuesTitle": "What makes us different",
+    "values": {
+      "verified": {
+        "title": "Reviewed and verified",
+        "text": "Our team reviews every listing before publishing and checks agency licenses before granting the verified badge."
+      },
+      "prices": {
+        "title": "Clear prices in two currencies",
+        "text": "Enter your price in USD or the new Syrian pound — visitors see both, at today's parallel-market rate."
+      },
+      "syria": {
+        "title": "Details that matter in Syria",
+        "text": "Hours of state electricity, backup power, water source and title-deed type (green Tabu, court ruling…) on every listing."
+      },
+      "privacy": {
+        "title": "Advertiser privacy",
+        "text": "Hide the exact location of your property; your phone number is only shown to signed-in users, with protection against scraping."
+      }
+    },
+    "ctaTitle": "Get started",
+    "ctaSearch": "Find a property"
+  },
+  "contact": {
+    "title": "Contact us",
+    "lead": "A question, a problem with a listing, or a suggestion? Write to us and our support team will reply.",
+    "formTitle": "Send a message",
+    "name": "Name",
+    "email": "Email",
+    "phone": "Phone or WhatsApp",
+    "replyChannel": "Enter an email or a phone number so we can reply.",
+    "topic": "Topic",
+    "topics": {
+      "General": "General question",
+      "ListingIssue": "Problem with a listing",
+      "Account": "My account & sign-in",
+      "Agencies": "Agencies & verification",
+      "Feedback": "Suggestion or feedback"
+    },
+    "message": "Your message",
+    "messagePlaceholder": "Tell us what you need, and add the listing reference number if it's about a specific listing.",
+    "privacyNote": "We only use your details to reply to your message.",
+    "send": "Send message",
+    "sentTitle": "We got your message",
+    "sentText": "Thank you. Our support team will reply by the email or phone you entered.",
+    "another": "Send another message",
+    "helpTitle": "You may find the answer here",
+    "help": {
+      "report": {
+        "title": "Report a listing",
+        "text": "Open the listing and tap “Report this listing” — it goes straight to our moderators."
+      },
+      "agency": {
+        "title": "Verify an agency",
+        "text": "Register your agency and upload the license from “My agency”."
+      },
+      "listing": {
+        "title": "Rejected or expired listing",
+        "text": "The rejection reason and the renew button are on “My listings”."
+      }
+    },
+    "responseTime": "We usually reply within one working day."
+  },
+  "terms": {
+    "title": "Terms of use",
+    "intro": "These terms govern your use of the Dar website and app. By using the platform you agree to them, so please read them carefully.",
+    "updatedOn": "2026-11-18",
+    "sections": [
+      {
+        "id": "service",
+        "title": "The service",
+        "paragraphs": [
+          "Dar is a listings platform connecting property owners and agencies with people who want to buy or rent. We are not a party to any sale or rental contract, we do not own the advertised properties, and we take no commission on deals.",
+          "The advertiser and the interested party are responsible for the accuracy of the listing and for the deal. We always recommend visiting the property and checking the title deed at the land registry before paying anything."
+        ]
+      },
+      {
+        "id": "account",
+        "title": "Your account",
+        "paragraphs": [
+          "Accounts are created with a phone number verified by a one-time code. You are responsible for everything done through your account and for keeping your password and codes secret."
+        ],
+        "items": [
+          "You must be at least 18 years old.",
+          "One account per person; an agency registers in the name of its owner or legal representative.",
+          "We may suspend or ban accounts that break these terms."
+        ]
+      },
+      {
+        "id": "listings",
+        "title": "Listing rules",
+        "paragraphs": [
+          "Every listing is reviewed before it is published. We may reject or unpublish a listing, without compensation, if it breaks these rules:"
+        ],
+        "items": [
+          "The property is real and available, and you have the right — or the owner's authorisation — to advertise it.",
+          "Photos show the property itself, without phone numbers, logos or third-party watermarks.",
+          "The price is real and entered in the correct currency.",
+          "The same listing is not posted more than once.",
+          "No offensive, discriminatory or unlawful content."
+        ]
+      },
+      {
+        "id": "limits",
+        "title": "Usage limits",
+        "paragraphs": [
+          "Each free account can have a limited number of active listings at the same time. Listings expire after a set period and can be renewed. These limits may change and will be announced on the site."
+        ]
+      },
+      {
+        "id": "prices",
+        "title": "Prices and exchange rate",
+        "paragraphs": [
+          "Prices are shown in US dollars and the new Syrian pound. The price in the second currency is approximate, calculated from the parallel-market rate we update daily from public sources, and may differ from the actual rate at the time of the deal. The binding price is the one agreed by the parties."
+        ]
+      },
+      {
+        "id": "contact",
+        "title": "Contact between users",
+        "paragraphs": [
+          "An advertiser's number is only shown to signed-in users. Using phone numbers or user data for advertising or harassment, or collecting them automatically, is forbidden."
+        ]
+      },
+      {
+        "id": "prohibited",
+        "title": "Prohibited uses",
+        "paragraphs": [],
+        "items": [
+          "Posting fake or misleading listings, or asking for advance payments without a viewing.",
+          "Impersonating another person or agency.",
+          "Attempting unauthorised access to, or disruption of, our systems, or scraping data.",
+          "Any activity that breaks applicable law."
+        ]
+      },
+      {
+        "id": "content",
+        "title": "Content and ownership",
+        "paragraphs": [
+          "Photos and texts remain the advertiser's property. You grant Dar a non-exclusive licence to display and process them (e.g. compress photos) to operate the service and promote the listing. The platform's design and logo belong to Dar."
+        ]
+      },
+      {
+        "id": "liability",
+        "title": "Limitation of liability",
+        "paragraphs": [
+          "We do our best to review listings and verify agencies, but we do not guarantee the accuracy of every published detail and are not liable for losses from relying on it or from deals between users. The service is provided “as is” and may be paused for maintenance."
+        ]
+      },
+      {
+        "id": "changes",
+        "title": "Changes to these terms",
+        "paragraphs": [
+          "We may update these terms and will announce important changes on the site. Continuing to use the platform after a change means you accept it."
+        ]
+      }
+    ]
+  },
+  "privacy": {
+    "title": "Privacy policy",
+    "intro": "This policy explains what data we collect, why, how we protect it, and what your rights are.",
+    "updatedOn": "2026-11-18",
+    "sections": [
+      {
+        "id": "collect",
+        "title": "Data we collect",
+        "paragraphs": [],
+        "items": [
+          "Account data: name and phone number; optionally email, WhatsApp number, country of residence and profile picture.",
+          "Listing content: texts, photos, location and price.",
+          "Agency verification documents: license and commercial register, stored privately and only accessible to the review team.",
+          "Usage data: saved searches and favorites, and IP address and browser type for security."
+        ]
+      },
+      {
+        "id": "use",
+        "title": "How we use it",
+        "paragraphs": [],
+        "items": [
+          "To run your account and publish and review listings.",
+          "To send verification codes and the notifications you choose (e.g. new properties matching a search).",
+          "To detect fraud and duplicate listings and protect users.",
+          "To improve the service through aggregated statistics that don't identify you."
+        ]
+      },
+      {
+        "id": "visible",
+        "title": "What others can see",
+        "paragraphs": [
+          "Visitors see your name, picture and published listings. Your phone number is only shown to a signed-in user who asks to contact you about a listing, and this is counted in your listing's statistics.",
+          "If you turn on “Hide exact location”, an approximate area is shown inside a circle instead of the building."
+        ]
+      },
+      {
+        "id": "share",
+        "title": "Sharing",
+        "paragraphs": [
+          "We don't sell your data. We only share it with service providers working for us (hosting, SMS, email) as far as needed, or when legally required."
+        ]
+      },
+      {
+        "id": "cookies",
+        "title": "Cookies and local storage",
+        "paragraphs": [
+          "We use essential cookies for sign-in (secure and not readable by the page) and to remember your choices such as language, currency and dark mode, and we store your favorites and listing draft on your device so they work offline. We use no third-party advertising cookies."
+        ]
+      },
+      {
+        "id": "security",
+        "title": "Security",
+        "paragraphs": [
+          "We use encrypted connections, passwords are stored with secure hashing, verification codes expire quickly, access to documents is limited to the review team, and administrative changes are kept in an audit log."
+        ]
+      },
+      {
+        "id": "retention",
+        "title": "Retention",
+        "paragraphs": [
+          "We keep account data while the account is in use. Deleted listings or accounts are hidden immediately; a limited copy is kept for a short period for security and disputes, then removed."
+        ]
+      },
+      {
+        "id": "rights",
+        "title": "Your rights",
+        "paragraphs": [],
+        "items": [
+          "View and edit your data on the Profile page.",
+          "Delete your listings at any time, and ask us to delete your account via Contact us.",
+          "Turn off alerts in your saved-search settings.",
+          "Sign out of all devices if you suspect your account is being used."
+        ]
+      },
+      {
+        "id": "changes",
+        "title": "Changes",
+        "paragraphs": [
+          "We may update this policy and will announce important changes on the site, updating the “Last updated” date above."
+        ]
+      }
+    ]
+  }
+}

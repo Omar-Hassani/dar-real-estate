@@ -1,0 +1,48 @@
+<section class="hero">
+  <div class="container-page hero-inner">
+    <p class="eyebrow">{{ 'pages.about.eyebrow' | transloco }}</p>
+    <h1>{{ 'pages.about.title' | transloco }}</h1>
+    <p class="lead">{{ 'pages.about.lead' | transloco }}</p>
+  </div>
+</section>
+
+<div class="container-page body">
+  <section class="story" aria-labelledby="story-title">
+    <h2 id="story-title">{{ 'pages.about.storyTitle' | transloco }}</h2>
+    <p>{{ 'pages.about.story1' | transloco }}</p>
+    <p>{{ 'pages.about.story2' | transloco }}</p>
+  </section>
+
+  <section aria-labelledby="numbers-title">
+    <h2 id="numbers-title" class="visually-hidden">{{ 'pages.about.numbersTitle' | transloco }}</h2>
+    <dl class="numbers">
+      @for (n of numbers(); track n.key) {
+        <div class="card number">
+          <dt>{{ 'pages.about.numbers.' + n.key | transloco }}</dt>
+          <dd>{{ n.text }}</dd>
+        </div>
+      }
+    </dl>
+  </section>
+
+  <section aria-labelledby="values-title">
+    <h2 id="values-title">{{ 'pages.about.valuesTitle' | transloco }}</h2>
+    <div class="values">
+      @for (v of values; track v.key) {
+        <article class="card value">
+          <span class="icon"><re-icon [name]="v.icon" [size]="22" /></span>
+          <h3>{{ 'pages.about.values.' + v.key + '.title' | transloco }}</h3>
+          <p>{{ 'pages.about.values.' + v.key + '.text' | transloco }}</p>
+        </article>
+      }
+    </div>
+  </section>
+
+  <section class="cta card" aria-labelledby="cta-title">
+    <h2 id="cta-title">{{ 'pages.about.ctaTitle' | transloco }}</h2>
+    <div class="cta-actions">
+      <a [routerLink]="'search' | localize" class="btn primary"><re-icon name="search" [size]="17" /> {{ 'pages.about.ctaSearch' | transloco }}</a>
+      <a [routerLink]="'add-listing' | localize" class="btn"><re-icon name="plus" [size]="17" /> {{ 'nav.addListing' | transloco }}</a>
+    </div>
+  </section>
+</div>

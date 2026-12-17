@@ -1,0 +1,103 @@
+<header class="page-head">
+  <div>
+    <h1>{{ 'admin.reports.title' | transloco }}</h1>
+    <p>{{ 'admin.reports.subtitle' | transloco }}</p>
+  </div>
+</header>
+
+<div class="chips" role="group" [attr.aria-label]="'admin.reports.filter' | transloco">
+  @for (s of statuses; track s) {
+    <button type="button" class="chip" [class.on]="query().status === s" [attr.aria-pressed]="query().status === s" (click)="setStatus(s)">
+      {{ 'admin.reports.status.' + s | transloco }}
+    </button>
+  }
+</div>
+
+@let r = result();
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">{{ 'admin.reports.reason' | transloco }}</th>
+        <th scope="col">{{ 'admin.reports.target' | transloco }}</th>
+        <th scope="col">{{ 'admin.reports.reporter' | transloco }}</th>
+        <th scope="col">{{ 'admin.reports.date' | transloco }}</th>
+        <th scope="col"><span class="visually-hidden">{{ 'admin.reports.handle' | transloco }}</span></th>
+      </tr>
+    </thead>
+    <tbody>
+      @if (r === undefined) {
+        @for (i of [1, 2, 3]; track i) { <tr><td colspan="5"><div class="skeleton row-sk"></div></td></tr> }
+      } @else if (r === null) {
+        <tr class="empty-row"><td colspan="5">{{ 'admin.loadError' | transloco }}</td></tr>
+      } @else {
+        @for (rep of r.items; track rep.id) {
+          <tr>
+            <td class="reason">
+              <b>{{ rep.reason }}</b>
+              @if (rep.details) { <p class="small muted" dir="auto">{{ rep.details }}</p> }
+              @if (rep.adminNote) { <p class="small" dir="auto"><re-icon name="lock" [size]="12" /> {{ rep.adminNote }}</p> }
+              @if (rep.status !== 'Open' && rep.actionTaken && rep.actionTaken !== 'None') {
+                <span class="pill">{{ 'admin.reports.action.' + rep.actionTaken | transloco }}</span>
+              }
+            </td>
+            <td>
+              @if (rep.listingId) {
+                <span class="pill"><re-icon name="home" [size]="12" /> {{ 'admin.reports.listing' | transloco }}</span>
+                <a [routerLink]="['admin', 'moderation', rep.listingId] | localize" class="target" dir="auto">
+                  <span class="num">#{{ rep.listingReference }}</span> {{ rep.listingTitle }}
+                </a>
+              } @else if (rep.reportedUserId) {
+                <span class="pill"><re-icon name="user" [size]="12" /> {{ 'admin.reports.user' | transloco }}</span>
+                @if (auth.isAdmin()) {
+                  <a [routerLink]="'admin/users' | localize" [queryParams]="{ q: rep.reportedUserName }" class="target">{{ rep.reportedUserName }}</a>
+                } @else {
+                  <span class="target">{{ rep.reportedUserName }}</span>
+                }
+              }
+            </td>
+            <td class="small">{{ rep.reporterName }}</td>
+            <td class="small muted nowrap">{{ rep.createdAt | relativeTime }}</td>
+            <td><button type="button" class="btn" [class.primary]="rep.status === 'Open'" (click)="openHandle(rep)">{{ 'admin.reports.handle' | transloco }}</button></td>
+          </tr>
+        } @empty {
+          <tr class="empty-row"><td colspan="5">{{ 'admin.reports.empty' | transloco }}</td></tr>
+        }
+      }
+    </tbody>
+  </table>
+</div>
+
+@if (r && r.totalPages > 1) {
+  <nav class="pager" [attr.aria-label]="'admin.pager' | transloco">
+    <button type="button" class="btn" [disabled]="!r.hasPrevious" (click)="goPage(r.page - 1)">{{ 'common.previous' | transloco }}</button>
+    <span class="num">{{ 'common.page' | transloco: { page: r.page, total: r.totalPages } }}</span>
+    <button type="button" class="btn" [disabled]="!r.hasNext" (click)="goPage(r.page + 1)">{{ 'common.next' | transloco }}</button>
+  </nav>
+}
+
+<p-dialog [visible]="handling() !== null" (visibleChange)="$event || handling.set(null)" [modal]="true" [dismissableMask]="true" [draggable]="false"
+          [header]="'admin.reports.handleTitle' | transloco" [style]="{ width: 'min(32rem, calc(100vw - 2rem))' }">
+  @if (handling(); as rep) {
+    <form [formGroup]="form" (ngSubmit)="save()" class="form" novalidate>
+      <p class="small muted"><b>{{ rep.reason }}</b> @if (rep.details) { — <span dir="auto">{{ rep.details }}</span> }</p>
+      <div class="field">
+        <label class="label" for="repStatus">{{ 'admin.reports.decisionLabel' | transloco }}</label>
+        <p-select inputId="repStatus" formControlName="status" [options]="statusOptions()" optionLabel="label" optionValue="value" styleClass="w-full" appendTo="body" />
+      </div>
+      <div class="field">
+        <label class="label" for="repAction">{{ 'admin.reports.actionLabel' | transloco }}</label>
+        <p-select inputId="repAction" formControlName="actionTaken" [options]="actionOptions()" optionLabel="label" optionValue="value" styleClass="w-full" appendTo="body" />
+        <span class="help">{{ 'admin.reports.actionHelp' | transloco }}</span>
+      </div>
+      <label class="field">
+        <span class="label">{{ 'admin.reports.note' | transloco }} <small>({{ 'common.optional' | transloco }})</small></span>
+        <textarea pTextarea formControlName="adminNote" rows="3" dir="auto" maxlength="1000"></textarea>
+      </label>
+      <div class="actions">
+        <p-button type="button" [label]="'common.cancel' | transloco" severity="secondary" [text]="true" (onClick)="handling.set(null)" />
+        <p-button type="submit" [label]="'common.save' | transloco" [loading]="saving()" />
+      </div>
+    </form>
+  }
+</p-dialog>

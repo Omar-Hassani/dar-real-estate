@@ -1,0 +1,32 @@
+@if (quickReplies()) {
+  <div class="quick" role="group" [attr.aria-label]="'messages.thread.startTitle' | transloco">
+    @for (r of replies; track r) {
+      @let line = 'messages.thread.quick.' + r | transloco;
+      <button type="button" (click)="quick(line)">{{ line }}</button>
+    }
+  </div>
+}
+
+<form class="bar" (submit)="$event.preventDefault(); submit()">
+  <label class="attach" [attr.title]="'messages.composer.attach' | transloco">
+    <re-icon name="camera" [size]="20" />
+    <span class="visually-hidden">{{ 'messages.composer.attach' | transloco }}</span>
+    <input #file type="file" accept="image/jpeg,image/png,image/webp,image/heic" class="visually-hidden" (change)="onFile(file)" />
+  </label>
+
+  <div class="field">
+    <label for="chat-composer" class="visually-hidden">{{ 'messages.composer.label' | transloco }}</label>
+    <textarea #box id="chat-composer" rows="1" dir="auto" [maxLength]="max + 200"
+              [placeholder]="'messages.composer.placeholder' | transloco"
+              (input)="onInput(box.value)" (keydown)="onKeydown($event)"></textarea>
+    @if (showCounter()) {
+      <span class="counter tnum" [class.over]="length() > max" aria-live="polite">
+        {{ 'messages.composer.counter' | transloco: { used: length(), max: max } }}
+      </span>
+    }
+  </div>
+
+  <button type="submit" class="send" [disabled]="!canSend()" [attr.aria-label]="'messages.composer.send' | transloco">
+    <re-icon name="send" [size]="19" class="flip-rtl" />
+  </button>
+</form>

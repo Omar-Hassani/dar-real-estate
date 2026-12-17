@@ -1,0 +1,21 @@
+<a class="skip-link" href="#main">{{ 'nav.skipToContent' | transloco }}</a>
+<re-top-loading-bar />
+<re-header />
+
+@if (!network.online()) {
+  <div class="offline" role="status">
+    <re-icon name="cloud-off" [size]="16" />
+    <span>{{ 'errors.offline' | transloco }}</span>
+  </div>
+}
+
+<main id="main" class="pb-bottom-nav" tabindex="-1">
+  <router-outlet />
+</main>
+
+<re-footer class="pb-bottom-nav block" />
+<re-mobile-bottom-nav />
+<re-pwa-banner />
+
+<p-toast key="app" position="top-center" [breakpoints]="{ '640px': { width: 'calc(100% - 2rem)', insetInlineStart: '1rem' } }" />
+<p-confirmdialog [closeOnEscape]="true" [dismissableMask]="true" />
